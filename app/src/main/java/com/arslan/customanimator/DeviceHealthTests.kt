@@ -1,5 +1,6 @@
 package com.arslan.customanimator
 
+import android.hardware.Sensor
 import android.media.AudioTrack
 import android.os.Build
 import android.view.KeyEvent
@@ -18,6 +19,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -63,6 +66,9 @@ import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import com.arslan.customanimator.ui.components.ConnectedChoiceGroup
 import com.arslan.customanimator.ui.theme.AppShapes
 import com.arslan.customanimator.utils.DeviceHealthManager
@@ -91,6 +97,7 @@ fun DeviceHealthTestHost(test: DeviceHealthTest, onClose: () -> Unit) {
         DeviceHealthTest.VIBRATION -> TestDialog(test, onClose) { VibrationTest() }
         DeviceHealthTest.FLASHLIGHT -> TestDialog(test, onClose) { FlashlightTest() }
         DeviceHealthTest.BUTTONS -> TestDialog(test, onClose) { ButtonTest() }
+        DeviceHealthTest.SENSORS -> TestDialog(test, onClose) { SensorTest() }
     }
 }
 
@@ -410,5 +417,51 @@ private fun KeyCounter(@StringRes labelRes: Int, presses: Int) {
     ) {
         Text(stringResource(labelRes), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
         Text(presses.toString(), style = MaterialTheme.typography.titleSmall)
+    }
+}
+
+private val SENSOR_LABELS = mapOf(
+    Sensor.TYPE_ACCELEROMETER to (R.string.dh_sensor_accelerometer to R.string.dh_unit_acceleration),
+    Sensor.TYPE_GYROSCOPE to (R.string.dh_sensor_gyroscope to R.string.dh_unit_rotation),
+    Sensor.TYPE_MAGNETIC_FIELD to (R.string.dh_sensor_magnetometer to R.string.dh_unit_magnetic),
+    Sensor.TYPE_GRAVITY to (R.string.dh_sensor_gravity to R.string.dh_unit_acceleration),
+    Sensor.TYPE_LIGHT to (R.string.dh_sensor_light to R.string.dh_unit_light),
+    Sensor.TYPE_PROXIMITY to (R.string.dh_sensor_proximity to R.string.dh_unit_distance),
+    Sensor.TYPE_PRESSURE to (R.string.dh_sensor_pressure to R.string.dh_unit_pressure)
+)
+
+@Composable
+private fun SensorTest() {
+    val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val available = remember { DeviceHealthManager.availableSensorTypes(context) }
+    val readings = remember { mutableStateMapOf<Int, List<Float>>() }
+    LaunchedEffect(lifecycleOwner) {
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            DeviceHealthManager.sensorReadings(context).collect { readings[it.type] = it.values }
+        }
+    }
+    Column(
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.verticalScroll(rememberScrollState())
+    ) {
+        DeviceHealthManager.sensorTypes.forEach { type ->
+            SensorRow(type, type in available, readings[type])
+        }
+    }
+}
+
+@Composable
+private fun SensorRow(type: Int, isAvailable: Boolean, values: List<Float>?) {
+    val (labelRes, unitRes) = SENSOR_LABELS.getValue(type)
+    val unit = stringResource(unitRes)
+    val reading = when {
+        !isAvailable -> stringResource(R.string.dh_sensor_missing)
+        values == null -> stringResource(R.string.dh_sensor_waiting)
+        else -> values.take(3).joinToString("  ") { "%.2f".format(it) } + " $unit"
+    }
+    Column {
+        Text(stringResource(labelRes), style = MaterialTheme.typography.titleSmall)
+        Text(reading, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

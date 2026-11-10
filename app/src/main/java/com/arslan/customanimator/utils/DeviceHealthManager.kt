@@ -1,6 +1,10 @@
 package com.arslan.customanimator.utils
 
 import android.content.Context
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
@@ -8,6 +12,9 @@ import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
 import kotlin.math.PI
 import kotlin.math.sin
 
@@ -21,11 +28,23 @@ enum class VibrationKind(val pattern: LongArray) {
     PATTERN(longArrayOf(0, 100, 120, 100, 120, 400))
 }
 
+data class SensorReading(val type: Int, val values: List<Float>)
+
 object DeviceHealthManager {
 
     private const val SAMPLE_RATE = 48_000
     private const val TONE_HZ = 1_000
     private const val AMPLITUDE = 0.6 * Short.MAX_VALUE
+
+    val sensorTypes = listOf(
+        Sensor.TYPE_ACCELEROMETER,
+        Sensor.TYPE_GYROSCOPE,
+        Sensor.TYPE_MAGNETIC_FIELD,
+        Sensor.TYPE_GRAVITY,
+        Sensor.TYPE_LIGHT,
+        Sensor.TYPE_PROXIMITY,
+        Sensor.TYPE_PRESSURE
+    )
 
     fun startTone(channel: SpeakerChannel): AudioTrack? = runCatching {
         val samples = toneSamples(channel)
@@ -89,4 +108,24 @@ object DeviceHealthManager {
         } else {
             context.getSystemService(Vibrator::class.java)
         }
+
+    fun availableSensorTypes(context: Context): Set<Int> {
+        val sensorManager = context.getSystemService(SensorManager::class.java) ?: return emptySet()
+        return sensorTypes.filter { sensorManager.getDefaultSensor(it) != null }.toSet()
+    }
+
+    fun sensorReadings(context: Context): Flow<SensorReading> = callbackFlow {
+        val sensorManager = context.getSystemService(SensorManager::class.java)
+        val listener = object : SensorEventListener {
+            override fun onSensorChanged(event: SensorEvent) {
+                trySend(SensorReading(event.sensor.type, event.values.toList()))
+            }
+
+            override fun onAccuracyChanged(sensor: Sensor, accuracy: Int) = Unit
+        }
+        sensorTypes.mapNotNull { sensorManager?.getDefaultSensor(it) }.forEach { sensor ->
+            sensorManager?.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_UI)
+        }
+        awaitClose { sensorManager?.unregisterListener(listener) }
+    }
 }
