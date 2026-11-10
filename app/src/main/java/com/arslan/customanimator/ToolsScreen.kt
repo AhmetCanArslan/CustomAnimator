@@ -319,7 +319,7 @@ fun ToolsScreenContent(
                         icon = if (isPremium) Icons.Filled.Storage else Icons.Filled.Lock,
                         title = stringResource(R.string.settings_database),
                         description = stringResource(R.string.settings_database_desc),
-                        onClick = { runWithSettingsDatabasePremium(context, onNavigateToSettingsDatabase) }
+                        onClick = { runWithPremium(context, R.string.premium_settings_database_required, onNavigateToSettingsDatabase) }
                     )
                 }
             )

@@ -2,6 +2,7 @@ package com.arslan.customanimator
 
 import android.content.Context
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -64,12 +65,12 @@ fun runWithButtonPremium(context: Context, alreadySet: Boolean, action: () -> Un
     showPremiumLimit(context, context.getString(R.string.premium_button_required))
 }
 
-fun runWithSettingsDatabasePremium(context: Context, action: () -> Unit) {
+fun runWithPremium(context: Context, @StringRes messageRes: Int, action: () -> Unit) {
     if (isPremiumNow()) {
         action()
         return
     }
-    showPremiumLimit(context, context.getString(R.string.premium_settings_database_required))
+    showPremiumLimit(context, context.getString(messageRes))
 }
 
 private fun showPremiumLimit(context: Context, message: String) {
