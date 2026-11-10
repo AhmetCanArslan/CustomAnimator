@@ -25,6 +25,7 @@ object SettingsManager {
     private const val KEY_LAST_TAB = "last_tab"
     private const val KEY_LAST_SCREEN = "last_screen"
     private const val KEY_THEME_MODE = "theme_mode"
+    private const val KEY_COLLAPSED_TOOL_SECTIONS = "collapsed_tool_sections"
 
     private fun getPrefs(context: Context): SharedPreferences {
         return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -37,6 +38,13 @@ object SettingsManager {
 
     fun setThemeMode(context: Context, mode: ThemeMode) {
         getPrefs(context).edit().putString(KEY_THEME_MODE, mode.name).apply()
+    }
+
+    fun getCollapsedToolSections(context: Context): Set<String> =
+        getPrefs(context).getStringSet(KEY_COLLAPSED_TOOL_SECTIONS, null)?.toSet().orEmpty()
+
+    fun setCollapsedToolSections(context: Context, sections: Set<String>) {
+        getPrefs(context).edit().putStringSet(KEY_COLLAPSED_TOOL_SECTIONS, sections).apply()
     }
 
     fun getInputMode(context: Context): String {

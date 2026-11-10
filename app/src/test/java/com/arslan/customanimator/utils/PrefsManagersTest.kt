@@ -166,6 +166,15 @@ class PrefsManagersTest {
     }
 
     @Test
+    fun collapsedToolSectionsRoundTrip() {
+        assertEquals(emptySet<String>(), SettingsManager.getCollapsedToolSections(context))
+        SettingsManager.setCollapsedToolSections(context, setOf("apps", "developer"))
+        assertEquals(setOf("apps", "developer"), SettingsManager.getCollapsedToolSections(context))
+        SettingsManager.setCollapsedToolSections(context, setOf("developer"))
+        assertEquals(setOf("developer"), SettingsManager.getCollapsedToolSections(context))
+    }
+
+    @Test
     fun animationPresetsRoundTrip() {
         val manager = PresetManager(context)
         assertTrue(manager.savePreset("Fast", 0.5f, 0.5f, 0.5f))
