@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.automirrored.filled.AddToHomeScreen
 import androidx.compose.material.icons.filled.Alarm
 import androidx.compose.material.icons.filled.HealthAndSafety
+import androidx.compose.material.icons.filled.Snooze
 import androidx.compose.material.icons.filled.AppShortcut
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.BatteryAlert
@@ -204,6 +205,7 @@ private fun searchEntries(): List<SearchEntry> = listOf(
     HomeTab.TOOLS.screen(HomeScreen.ACTIVITY_MANAGER, R.string.activity_manager, R.string.activity_manager_desc, Icons.Filled.Layers),
     HomeTab.TOOLS.screen(HomeScreen.SETTINGS_DATABASE, R.string.settings_database, R.string.settings_database_desc, Icons.Filled.Storage),
     HomeTab.TOOLS.screen(HomeScreen.DEVICE_HEALTH, R.string.device_health, R.string.device_health_desc, Icons.Filled.HealthAndSafety),
+    HomeTab.TOOLS.screen(HomeScreen.STANDBY_BUCKETS, R.string.standby_buckets, R.string.standby_buckets_desc, Icons.Filled.Snooze),
     HomeTab.TOOLS.screen(HomeScreen.DEBLOATER, R.string.debloater, R.string.debloater_desc, Icons.Filled.DeleteSweep),
     HomeTab.TOOLS.screen(HomeScreen.COMPILE_BOOSTER, R.string.compile_booster, R.string.more_compile_booster_desc, Icons.Filled.Speed),
     HomeTab.TOOLS.screen(HomeScreen.AUTO_FORCE_STOP, R.string.auto_force_stop, R.string.auto_force_stop_desc, Icons.Filled.PlaylistRemove),
