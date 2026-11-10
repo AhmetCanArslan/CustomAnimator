@@ -13,6 +13,7 @@ import androidx.compose.material.icons.filled.Alarm
 import androidx.compose.material.icons.filled.Brush
 import androidx.compose.material.icons.filled.Unarchive
 import androidx.compose.material.icons.filled.InstallMobile
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.Downloading
@@ -86,6 +87,7 @@ fun ToolsScreenContent(
     listState: LazyListState = rememberLazyListState()
 ) {
     val context = LocalContext.current
+    val isPremium by rememberIsPremium()
     val resources = LocalResources.current
     val openSetup = LocalOpenSetupGuide.current
     val contentResolver = context.contentResolver
@@ -314,10 +316,10 @@ fun ToolsScreenContent(
                 },
                 {
                     NavigationRow(
-                        icon = Icons.Filled.Storage,
+                        icon = if (isPremium) Icons.Filled.Storage else Icons.Filled.Lock,
                         title = stringResource(R.string.settings_database),
                         description = stringResource(R.string.settings_database_desc),
-                        onClick = onNavigateToSettingsDatabase
+                        onClick = { runWithSettingsDatabasePremium(context, onNavigateToSettingsDatabase) }
                     )
                 }
             )
