@@ -9,6 +9,7 @@ import com.arslan.customanimator.AlarmRevealerScreen
 import com.arslan.customanimator.ActivityManagerScreen
 import com.arslan.customanimator.SettingsDatabaseScreen
 import com.arslan.customanimator.DeviceHealthScreen
+import com.arslan.customanimator.NfcToolsScreen
 import com.arslan.customanimator.StandbyBucketScreen
 import com.arslan.customanimator.ApkExtractorScreen
 import com.arslan.customanimator.ApkInstallerScreen
@@ -132,6 +133,11 @@ class ScreenLayoutTest {
     @Test
     fun deviceHealthScreenFitsSmallPhones() = screenFits(R.string.device_health) {
         DeviceHealthScreen(onBack = {})
+    }
+
+    @Test
+    fun nfcToolsScreenFitsSmallPhones() = screenFits(R.string.nfc_tools) {
+        NfcToolsScreen(onBack = {}, hasShizukuPermission = false)
     }
 
     @Test
