@@ -29,6 +29,7 @@ import androidx.compose.material.icons.filled.ScreenLockRotation
 import androidx.compose.material.icons.filled.ScreenRotation
 import androidx.compose.material.icons.filled.Screenshot
 import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.Snooze
 import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.SignalCellularAlt
 import androidx.compose.material.icons.filled.WebAsset
@@ -84,6 +85,7 @@ fun ToolsScreenContent(
     onNavigateToActivityManager: () -> Unit,
     onNavigateToSettingsDatabase: () -> Unit,
     onNavigateToDeviceHealth: () -> Unit,
+    onNavigateToStandbyBuckets: () -> Unit,
     onNavigateToAutoForceStop: () -> Unit,
     onNavigateToAutoPermissionDisabler: () -> Unit,
     listState: LazyListState = rememberLazyListState()
@@ -191,6 +193,14 @@ fun ToolsScreenContent(
                         title = stringResource(R.string.auto_permission_disabler),
                         description = stringResource(R.string.auto_permission_disabler_desc),
                         onClick = onNavigateToAutoPermissionDisabler
+                    )
+                },
+                {
+                    NavigationRow(
+                        icon = Icons.Filled.Snooze,
+                        title = stringResource(R.string.standby_buckets),
+                        description = stringResource(R.string.standby_buckets_desc),
+                        onClick = onNavigateToStandbyBuckets
                     )
                 }
             )
