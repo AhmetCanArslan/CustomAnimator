@@ -23,11 +23,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,7 +55,11 @@ import androidx.core.view.WindowInsetsControllerCompat
 import com.arslan.customanimator.ui.components.ConnectedChoiceGroup
 import com.arslan.customanimator.utils.DeviceHealthManager
 import com.arslan.customanimator.utils.SpeakerChannel
+import com.arslan.customanimator.utils.TorchToggle
 import com.arslan.customanimator.utils.VibrationKind
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlin.math.ceil
 import kotlin.math.max
 
@@ -71,6 +77,7 @@ fun DeviceHealthTestHost(test: DeviceHealthTest, onClose: () -> Unit) {
         DeviceHealthTest.MULTI_TOUCH -> FullScreenTest(onClose) { MultiTouchTest() }
         DeviceHealthTest.SPEAKER -> TestDialog(test, onClose) { SpeakerTest() }
         DeviceHealthTest.VIBRATION -> TestDialog(test, onClose) { VibrationTest() }
+        DeviceHealthTest.FLASHLIGHT -> TestDialog(test, onClose) { FlashlightTest() }
     }
 }
 
@@ -301,6 +308,40 @@ private fun VibrationTest() {
                 shapes = ButtonDefaults.shapes()
             ) {
                 Text(stringResource(labelRes))
+            }
+        }
+    }
+}
+
+@Composable
+private fun FlashlightTest() {
+    val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+    var hasFlash by remember { mutableStateOf<Boolean?>(null) }
+    var isOn by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        hasFlash = withContext(Dispatchers.IO) { TorchToggle.hasFlash(context) }
+    }
+    DisposableEffect(Unit) {
+        onDispose { if (isOn) TorchToggle.setEnabled(context.applicationContext, false) }
+    }
+    when (hasFlash) {
+        null -> Unit
+        false -> UnsupportedCard(stringResource(R.string.dh_no_flash))
+        true -> Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Text(stringResource(R.string.dh_flashlight_desc), style = MaterialTheme.typography.bodyMedium)
+            Button(
+                onClick = {
+                    val target = !isOn
+                    coroutineScope.launch {
+                        val success = withContext(Dispatchers.IO) { TorchToggle.setEnabled(context, target) }
+                        if (success) isOn = target else Toast.makeText(context, R.string.action_failed, Toast.LENGTH_SHORT).show()
+                    }
+                },
+                modifier = Modifier.fillMaxWidth(),
+                shapes = ButtonDefaults.shapes()
+            ) {
+                Text(stringResource(if (isOn) R.string.dh_turn_off else R.string.dh_turn_on))
             }
         }
     }
