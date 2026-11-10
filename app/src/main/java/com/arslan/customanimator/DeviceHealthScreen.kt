@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Gradient
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBarDefaults
@@ -28,7 +29,8 @@ import androidx.compose.ui.unit.dp
 import com.arslan.customanimator.ui.components.ScreenTopBar
 
 enum class DeviceHealthSection(@StringRes val titleRes: Int) {
-    DISPLAY(R.string.dh_section_display)
+    DISPLAY(R.string.dh_section_display),
+    TOUCH(R.string.dh_section_touch)
 }
 
 enum class DeviceHealthTest(
@@ -38,7 +40,8 @@ enum class DeviceHealthTest(
     val icon: ImageVector
 ) {
     COLORS(DeviceHealthSection.DISPLAY, R.string.dh_colors, R.string.dh_colors_desc, Icons.Filled.Palette),
-    GRADIENT(DeviceHealthSection.DISPLAY, R.string.dh_gradient, R.string.dh_gradient_desc, Icons.Filled.Gradient)
+    GRADIENT(DeviceHealthSection.DISPLAY, R.string.dh_gradient, R.string.dh_gradient_desc, Icons.Filled.Gradient),
+    TOUCH_GRID(DeviceHealthSection.TOUCH, R.string.dh_touch_grid, R.string.dh_touch_grid_desc, Icons.Filled.TouchApp)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
