@@ -14,6 +14,7 @@ import androidx.compose.material.icons.filled.Gradient
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.PanTool
 import androidx.compose.material.icons.filled.TouchApp
+import androidx.compose.material.icons.filled.Vibration
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBarDefaults
@@ -46,7 +47,8 @@ enum class DeviceHealthTest(
     GRADIENT(DeviceHealthSection.DISPLAY, R.string.dh_gradient, R.string.dh_gradient_desc, Icons.Filled.Gradient),
     TOUCH_GRID(DeviceHealthSection.TOUCH, R.string.dh_touch_grid, R.string.dh_touch_grid_desc, Icons.Filled.TouchApp),
     MULTI_TOUCH(DeviceHealthSection.TOUCH, R.string.dh_multi_touch, R.string.dh_multi_touch_desc, Icons.Filled.PanTool),
-    SPEAKER(DeviceHealthSection.AUDIO, R.string.dh_speaker, R.string.dh_speaker_desc, Icons.AutoMirrored.Filled.VolumeUp)
+    SPEAKER(DeviceHealthSection.AUDIO, R.string.dh_speaker, R.string.dh_speaker_desc, Icons.AutoMirrored.Filled.VolumeUp),
+    VIBRATION(DeviceHealthSection.AUDIO, R.string.dh_vibration, R.string.dh_vibration_desc, Icons.Filled.Vibration)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

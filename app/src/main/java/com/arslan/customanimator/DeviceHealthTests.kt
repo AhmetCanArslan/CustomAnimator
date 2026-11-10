@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -52,6 +53,7 @@ import androidx.core.view.WindowInsetsControllerCompat
 import com.arslan.customanimator.ui.components.ConnectedChoiceGroup
 import com.arslan.customanimator.utils.DeviceHealthManager
 import com.arslan.customanimator.utils.SpeakerChannel
+import com.arslan.customanimator.utils.VibrationKind
 import kotlin.math.ceil
 import kotlin.math.max
 
@@ -68,6 +70,7 @@ fun DeviceHealthTestHost(test: DeviceHealthTest, onClose: () -> Unit) {
         DeviceHealthTest.TOUCH_GRID -> FullScreenTest(onClose) { TouchGridTest(onClose) }
         DeviceHealthTest.MULTI_TOUCH -> FullScreenTest(onClose) { MultiTouchTest() }
         DeviceHealthTest.SPEAKER -> TestDialog(test, onClose) { SpeakerTest() }
+        DeviceHealthTest.VIBRATION -> TestDialog(test, onClose) { VibrationTest() }
     }
 }
 
@@ -273,6 +276,32 @@ private fun SpeakerTest() {
             shapes = ButtonDefaults.shapes()
         ) {
             Text(stringResource(if (track == null) R.string.dh_play else R.string.dh_stop))
+        }
+    }
+}
+
+@Composable
+private fun VibrationTest() {
+    val context = LocalContext.current
+    if (!DeviceHealthManager.hasVibrator(context)) {
+        UnsupportedCard(stringResource(R.string.dh_no_vibrator))
+        return
+    }
+    val kinds = listOf(
+        VibrationKind.SHORT to R.string.dh_vibration_short,
+        VibrationKind.LONG to R.string.dh_vibration_long,
+        VibrationKind.PATTERN to R.string.dh_vibration_pattern
+    )
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.dh_vibration_desc), style = MaterialTheme.typography.bodyMedium)
+        kinds.forEach { (kind, labelRes) ->
+            FilledTonalButton(
+                onClick = { DeviceHealthManager.vibrate(context, kind) },
+                modifier = Modifier.fillMaxWidth(),
+                shapes = ButtonDefaults.shapes()
+            ) {
+                Text(stringResource(labelRes))
+            }
         }
     }
 }
