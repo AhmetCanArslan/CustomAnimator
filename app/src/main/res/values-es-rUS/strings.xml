@@ -460,6 +460,7 @@ Duración del Animador: %3$.2f</string>
     <string name="premium_app_limit">La versión gratis permite hasta %1$d apps por función. Premium quita el límite.</string>
     <string name="premium_icon_limit">La versión gratis permite %1$d cambios de ícono. Premium quita el límite.</string>
     <string name="premium_button_required">La pulsación doble, triple y los botones de volumen requieren Premium.</string>
+    <string name="premium_settings_database_required">El editor de la base de datos de ajustes requiere Premium.</string>
     <string name="premium_prompt_title">Compra Premium para apoyar el desarrollo</string>
     <string name="premium_prompt_message">Custom Animator lo crea y mejora un solo desarrollador. Premium desbloquea todas las funciones sin límites y apoya directamente el desarrollo.</string>
     <string name="fps_meter_hint">Arrastra el contador para moverlo. Desactiva esto para quitar el indicador.</string>

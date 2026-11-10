@@ -480,6 +480,7 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="premium_app_limit">La versione gratuita consente fino a %1$d app per funzione. Premium rimuove il limite.</string>
     <string name="premium_icon_limit">La versione gratuita consente %1$d cambi di icona. Premium rimuove il limite.</string>
     <string name="premium_button_required">Doppia pressione, tripla pressione e tasti del volume richiedono Premium.</string>
+    <string name="premium_settings_database_required">L\'editor del database delle impostazioni richiede Premium.</string>
     <string name="premium_prompt_title">Acquista Premium per sostenere lo sviluppo</string>
     <string name="premium_prompt_message">Custom Animator è creata e migliorata da un solo sviluppatore. Premium sblocca tutte le funzioni senza limiti e sostiene direttamente lo sviluppo.</string>
     <string name="fps_meter_hint">Trascina il contatore per spostarlo. Disattiva per rimuovere l\'overlay.</string>

@@ -664,6 +664,7 @@
     <string name="premium_app_limit">تسمح النسخة المجانية بما يصل إلى %1$d تطبيقات لكل ميزة. النسخة المدفوعة تزيل الحد.</string>
     <string name="premium_icon_limit">تسمح النسخة المجانية بـ %1$d تغييرات للأيقونة. النسخة المدفوعة تزيل الحد.</string>
     <string name="premium_button_required">الضغط المزدوج والثلاثي وأزرار الصوت تتطلب النسخة المدفوعة.</string>
+    <string name="premium_settings_database_required">محرر قاعدة بيانات الإعدادات يتطلب النسخة المدفوعة.</string>
     <string name="premium_prompt_title">اشترِ النسخة المدفوعة لدعم التطوير</string>
     <string name="premium_prompt_message">يطوّر Custom Animator مطوّر واحد. النسخة المدفوعة تفتح كل الميزات دون حدود وتدعم التطوير مباشرة.</string>
     <string name="sound_tile_label">الصوت</string>
