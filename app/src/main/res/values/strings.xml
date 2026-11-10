@@ -1952,4 +1952,63 @@ Ignore a notification from the logs to suppress it in the future.</string>
     <string name="settings_database_apply_on_boot_needs_permission">Needs the Write Secure Settings permission</string>
     <string name="settings_database_boot_unsupported">Android rejected this value through Write Secure Settings, so it cannot be reapplied after a reboot.</string>
     <string name="settings_database_on_boot">On reboot</string>
+    <string name="device_health">Device Health Check</string>
+    <string name="device_health_desc">Test the screen, touch, speakers, vibration, flashlight, buttons and sensors</string>
+    <string name="tools_section_device">Device</string>
+    <string name="premium_device_health_required">Device health tests need Premium.</string>
+    <string name="dh_section_display">Display</string>
+    <string name="dh_section_touch">Touch</string>
+    <string name="dh_section_audio">Sound &amp; vibration</string>
+    <string name="dh_section_hardware">Hardware</string>
+    <string name="dh_colors">Color test</string>
+    <string name="dh_colors_desc">Fill the screen with red, green, blue, white, black and gray to spot dead or stuck pixels. Tap to change the color.</string>
+    <string name="dh_gradient">Gradient test</string>
+    <string name="dh_gradient_desc">Show smooth gradients to check for color banding and uneven tint. Tap to close.</string>
+    <string name="dh_touch_grid">Touch test</string>
+    <string name="dh_touch_grid_desc">Swipe over every square to find spots that do not respond. Press back to stop.</string>
+    <string name="dh_touch_grid_done">Every square responded to touch.</string>
+    <string name="dh_multi_touch">Multi-touch test</string>
+    <string name="dh_multi_touch_desc">Put several fingers on the screen to see how many touches are tracked at once. Press back to stop.</string>
+    <string name="dh_multi_touch_count">Touches: %1$d · Most: %2$d</string>
+    <string name="dh_speaker">Speaker test</string>
+    <string name="dh_speaker_desc">Play a tone through the left, right or both speakers.</string>
+    <string name="dh_speaker_left">Left</string>
+    <string name="dh_speaker_both">Both</string>
+    <string name="dh_speaker_right">Right</string>
+    <string name="dh_play">Play</string>
+    <string name="dh_stop">Stop</string>
+    <string name="dh_vibration">Vibration test</string>
+    <string name="dh_vibration_desc">Run a short, long or patterned vibration.</string>
+    <string name="dh_vibration_short">Short</string>
+    <string name="dh_vibration_long">Long</string>
+    <string name="dh_vibration_pattern">Pattern</string>
+    <string name="dh_no_vibrator">This device has no vibration motor.</string>
+    <string name="dh_flashlight">Flashlight test</string>
+    <string name="dh_flashlight_desc">Turn the flashlight on and off.</string>
+    <string name="dh_no_flash">No camera flash was found on this device.</string>
+    <string name="dh_turn_on">Turn on</string>
+    <string name="dh_turn_off">Turn off</string>
+    <string name="dh_buttons">Button test</string>
+    <string name="dh_buttons_desc">Press the volume and other hardware buttons to check that each press registers.</string>
+    <string name="dh_buttons_hint">Press a hardware button.</string>
+    <string name="dh_volume_up">Volume up</string>
+    <string name="dh_volume_down">Volume down</string>
+    <string name="dh_last_key">Last button: %1$s</string>
+    <string name="dh_sensors">Sensor test</string>
+    <string name="dh_sensors_desc">Show live readings from the accelerometer, gyroscope, compass, light, proximity and pressure sensors.</string>
+    <string name="dh_sensor_accelerometer">Accelerometer</string>
+    <string name="dh_sensor_gyroscope">Gyroscope</string>
+    <string name="dh_sensor_magnetometer">Magnetic field</string>
+    <string name="dh_sensor_gravity">Gravity</string>
+    <string name="dh_sensor_light">Light</string>
+    <string name="dh_sensor_proximity">Proximity</string>
+    <string name="dh_sensor_pressure">Pressure</string>
+    <string name="dh_sensor_missing">Not available</string>
+    <string name="dh_sensor_waiting">Waiting for data…</string>
+    <string name="dh_unit_acceleration" translatable="false">m/s²</string>
+    <string name="dh_unit_rotation" translatable="false">rad/s</string>
+    <string name="dh_unit_magnetic" translatable="false">µT</string>
+    <string name="dh_unit_light" translatable="false">lx</string>
+    <string name="dh_unit_distance" translatable="false">cm</string>
+    <string name="dh_unit_pressure" translatable="false">hPa</string>
 </resources>
