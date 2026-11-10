@@ -221,7 +221,7 @@ enum class HomeScreen {
     NOTIFY_HOME, NOTIFY_RULES, NOTIFY_LOGGING, NOTIFY_IGNORED, NOTIFY_ADD_EDIT_RULE, NOTIFY_CREATE_PATTERN,
     QS_TILES, STATUS_BAR_ICONS, SYSTEM_COLORS, DEBLOATER, CLOSE_APPS_EXCLUSIONS, WHATSAPP_CLEANER, SHORTCUTS,
     BUTTON_REMAPPER, ICON_CHANGER, APK_EXTRACTOR, APK_INSTALLER, ACTIVITY_MANAGER, COMPILE_BOOSTER,
-    SETTINGS_DATABASE
+    SETTINGS_DATABASE, DEVICE_HEALTH
 }
 
 internal fun HomeTab.labelRes(): Int = when (this) {
@@ -282,6 +282,7 @@ private val SUB_SCREEN_TABS = mapOf(
     HomeScreen.APK_INSTALLER to HomeTab.TOOLS,
     HomeScreen.ACTIVITY_MANAGER to HomeTab.TOOLS,
     HomeScreen.SETTINGS_DATABASE to HomeTab.TOOLS,
+    HomeScreen.DEVICE_HEALTH to HomeTab.TOOLS,
     HomeScreen.SCREENSHOT_ACTIONS to HomeTab.TOOLS,
     HomeScreen.AUTO_FORCE_STOP to HomeTab.TOOLS,
     HomeScreen.AUTO_PERMISSION_DISABLER to HomeTab.TOOLS,
@@ -397,6 +398,7 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
     val apkInstallerListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     val activityManagerListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     val settingsDatabaseListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
+    val deviceHealthListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     val screenshotActionsListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     val soundTileListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     val permissionsListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
@@ -740,6 +742,11 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
             onBack = { backToTab(HomeTab.TOOLS) },
             listState = settingsDatabaseListState
         )
+    } else if (targetScreen == HomeScreen.DEVICE_HEALTH) {
+        DeviceHealthScreen(
+            onBack = { backToTab(HomeTab.TOOLS) },
+            listState = deviceHealthListState
+        )
     } else if (targetScreen == HomeScreen.GRAPHICS_API_OVERRIDE) {
         GraphicsApiOverrideScreen(
             onBack = { backToTab(HomeTab.TOOLS) },
@@ -967,6 +974,7 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
             onNavigateToApkInstaller = { currentScreen = HomeScreen.APK_INSTALLER },
             onNavigateToActivityManager = { currentScreen = HomeScreen.ACTIVITY_MANAGER },
             onNavigateToSettingsDatabase = { currentScreen = HomeScreen.SETTINGS_DATABASE },
+            onNavigateToDeviceHealth = { currentScreen = HomeScreen.DEVICE_HEALTH },
             onNavigateToAutoForceStop = { currentScreen = HomeScreen.AUTO_FORCE_STOP },
             onNavigateToAutoPermissionDisabler = { currentScreen = HomeScreen.AUTO_PERMISSION_DISABLER },
             listState = toolsListState

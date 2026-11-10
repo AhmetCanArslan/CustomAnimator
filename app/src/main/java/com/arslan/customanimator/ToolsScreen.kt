@@ -13,6 +13,7 @@ import androidx.compose.material.icons.filled.Alarm
 import androidx.compose.material.icons.filled.Brush
 import androidx.compose.material.icons.filled.Unarchive
 import androidx.compose.material.icons.filled.InstallMobile
+import androidx.compose.material.icons.filled.HealthAndSafety
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.Memory
@@ -82,6 +83,7 @@ fun ToolsScreenContent(
     onNavigateToApkInstaller: () -> Unit,
     onNavigateToActivityManager: () -> Unit,
     onNavigateToSettingsDatabase: () -> Unit,
+    onNavigateToDeviceHealth: () -> Unit,
     onNavigateToAutoForceStop: () -> Unit,
     onNavigateToAutoPermissionDisabler: () -> Unit,
     listState: LazyListState = rememberLazyListState()
@@ -356,6 +358,18 @@ fun ToolsScreenContent(
                         title = stringResource(R.string.app_threading),
                         description = stringResource(R.string.app_threading_desc),
                         onClick = onNavigateToAppThreading
+                    )
+                }
+            )
+
+            cardSection(
+                R.string.tools_section_device,
+                {
+                    NavigationRow(
+                        icon = Icons.Filled.HealthAndSafety,
+                        title = stringResource(R.string.device_health),
+                        description = stringResource(R.string.device_health_desc),
+                        onClick = onNavigateToDeviceHealth
                     )
                 }
             )
