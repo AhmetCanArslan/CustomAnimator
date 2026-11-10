@@ -14,6 +14,7 @@ import androidx.compose.material.icons.filled.FlashlightOn
 import androidx.compose.material.icons.filled.Gradient
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.PanTool
+import androidx.compose.material.icons.filled.SmartButton
 import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material.icons.filled.Vibration
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -51,7 +52,8 @@ enum class DeviceHealthTest(
     MULTI_TOUCH(DeviceHealthSection.TOUCH, R.string.dh_multi_touch, R.string.dh_multi_touch_desc, Icons.Filled.PanTool),
     SPEAKER(DeviceHealthSection.AUDIO, R.string.dh_speaker, R.string.dh_speaker_desc, Icons.AutoMirrored.Filled.VolumeUp),
     VIBRATION(DeviceHealthSection.AUDIO, R.string.dh_vibration, R.string.dh_vibration_desc, Icons.Filled.Vibration),
-    FLASHLIGHT(DeviceHealthSection.HARDWARE, R.string.dh_flashlight, R.string.dh_flashlight_desc, Icons.Filled.FlashlightOn)
+    FLASHLIGHT(DeviceHealthSection.HARDWARE, R.string.dh_flashlight, R.string.dh_flashlight_desc, Icons.Filled.FlashlightOn),
+    BUTTONS(DeviceHealthSection.HARDWARE, R.string.dh_buttons, R.string.dh_buttons_desc, Icons.Filled.SmartButton)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

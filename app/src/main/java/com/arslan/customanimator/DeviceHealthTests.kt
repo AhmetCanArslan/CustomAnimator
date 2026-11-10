@@ -2,15 +2,19 @@ package com.arslan.customanimator
 
 import android.media.AudioTrack
 import android.os.Build
+import android.view.KeyEvent
 import android.view.WindowManager
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -33,11 +37,18 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.nativeKeyCode
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
@@ -53,6 +64,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.arslan.customanimator.ui.components.ConnectedChoiceGroup
+import com.arslan.customanimator.ui.theme.AppShapes
 import com.arslan.customanimator.utils.DeviceHealthManager
 import com.arslan.customanimator.utils.SpeakerChannel
 import com.arslan.customanimator.utils.TorchToggle
@@ -78,6 +90,7 @@ fun DeviceHealthTestHost(test: DeviceHealthTest, onClose: () -> Unit) {
         DeviceHealthTest.SPEAKER -> TestDialog(test, onClose) { SpeakerTest() }
         DeviceHealthTest.VIBRATION -> TestDialog(test, onClose) { VibrationTest() }
         DeviceHealthTest.FLASHLIGHT -> TestDialog(test, onClose) { FlashlightTest() }
+        DeviceHealthTest.BUTTONS -> TestDialog(test, onClose) { ButtonTest() }
     }
 }
 
@@ -344,5 +357,58 @@ private fun FlashlightTest() {
                 Text(stringResource(if (isOn) R.string.dh_turn_off else R.string.dh_turn_on))
             }
         }
+    }
+}
+
+@Composable
+private fun ButtonTest() {
+    val focusRequester = remember { FocusRequester() }
+    var volumeUp by remember { mutableIntStateOf(0) }
+    var volumeDown by remember { mutableIntStateOf(0) }
+    var lastKey by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(Unit) { focusRequester.requestFocus() }
+    Column(
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier
+            .focusRequester(focusRequester)
+            .focusable()
+            .onPreviewKeyEvent { event ->
+                val code = event.key.nativeKeyCode
+                if (code == KeyEvent.KEYCODE_BACK) return@onPreviewKeyEvent false
+                if (event.type == KeyEventType.KeyDown) {
+                    when (code) {
+                        KeyEvent.KEYCODE_VOLUME_UP -> volumeUp++
+                        KeyEvent.KEYCODE_VOLUME_DOWN -> volumeDown++
+                    }
+                    lastKey = KeyEvent.keyCodeToString(code).removePrefix("KEYCODE_")
+                }
+                true
+            }
+    ) {
+        Text(stringResource(R.string.dh_buttons_hint), style = MaterialTheme.typography.bodyMedium)
+        KeyCounter(R.string.dh_volume_up, volumeUp)
+        KeyCounter(R.string.dh_volume_down, volumeDown)
+        lastKey?.let {
+            Text(
+                text = stringResource(R.string.dh_last_key, it),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+@Composable
+private fun KeyCounter(@StringRes labelRes: Int, presses: Int) {
+    val color = if (presses > 0) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHighest
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(color, AppShapes.card)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(stringResource(labelRes), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+        Text(presses.toString(), style = MaterialTheme.typography.titleSmall)
     }
 }
