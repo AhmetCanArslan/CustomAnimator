@@ -5,7 +5,9 @@ import android.view.WindowManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -13,6 +15,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.window.Dialog
@@ -28,6 +31,7 @@ private val TEST_COLORS = listOf(Color.Red, Color.Green, Color.Blue, Color.White
 fun DeviceHealthTestHost(test: DeviceHealthTest, onClose: () -> Unit) {
     when (test) {
         DeviceHealthTest.COLORS -> FullScreenTest(onClose) { ColorTest(onClose) }
+        DeviceHealthTest.GRADIENT -> FullScreenTest(onClose) { GradientTest(onClose) }
     }
 }
 
@@ -75,4 +79,19 @@ private fun ColorTest(onClose: () -> Unit) {
                 if (index == TEST_COLORS.lastIndex) onClose() else index++
             }
     )
+}
+
+@Composable
+private fun GradientTest(onClose: () -> Unit) {
+    val ends = listOf(Color.White, Color.Red, Color.Green, Color.Blue)
+    Column(modifier = Modifier.fillMaxSize().clickable(onClick = onClose)) {
+        ends.forEach { end ->
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .background(Brush.horizontalGradient(listOf(Color.Black, end)))
+            )
+        }
+    }
 }

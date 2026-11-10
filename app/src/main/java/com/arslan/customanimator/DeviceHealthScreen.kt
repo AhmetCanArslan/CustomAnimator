@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Gradient
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
@@ -36,7 +37,8 @@ enum class DeviceHealthTest(
     @StringRes val descriptionRes: Int,
     val icon: ImageVector
 ) {
-    COLORS(DeviceHealthSection.DISPLAY, R.string.dh_colors, R.string.dh_colors_desc, Icons.Filled.Palette)
+    COLORS(DeviceHealthSection.DISPLAY, R.string.dh_colors, R.string.dh_colors_desc, Icons.Filled.Palette),
+    GRADIENT(DeviceHealthSection.DISPLAY, R.string.dh_gradient, R.string.dh_gradient_desc, Icons.Filled.Gradient)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
