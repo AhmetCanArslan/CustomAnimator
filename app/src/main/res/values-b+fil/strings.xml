@@ -1959,4 +1959,23 @@ Tagal ng Animator: %3$.2f</string>
     <string name="dh_sensor_pressure">Pressure</string>
     <string name="dh_sensor_missing">Hindi available</string>
     <string name="dh_sensor_waiting">Naghihintay ng data…</string>
+    <string name="standby_buckets">App Standby Buckets</string>
+    <string name="standby_buckets_desc">Piliin kung gaano katagal puwedeng tumakbo ang bawat app sa background</string>
+    <string name="standby_bucket_info">Inilalagay ng Android ang bawat app sa isang standby bucket batay sa kung kailan mo ito huling ginamit. Mas kaunting job, alarm at network sa background ang nakukuha ng mas mababang bucket. Itinatakda ulit ang naka-pin na bucket tuwing aalis ka sa app.</string>
+    <string name="standby_bucket_active">Active</string>
+    <string name="standby_bucket_active_desc">Ginagamit ngayon; walang limitasyon sa background</string>
+    <string name="standby_bucket_working_set">Working set</string>
+    <string name="standby_bucket_working_set_desc">Madalas gamitin; bahagyang naaantala ang job at alarm</string>
+    <string name="standby_bucket_frequent">Frequent</string>
+    <string name="standby_bucket_frequent_desc">Regular na ginagamit; mas mahigpit ang limitasyon sa job at alarm</string>
+    <string name="standby_bucket_rare">Rare</string>
+    <string name="standby_bucket_rare_desc">Bihirang gamitin; lubhang limitado ang job, alarm at network</string>
+    <string name="standby_bucket_restricted">Restricted</string>
+    <string name="standby_bucket_restricted_desc">Pinakamahigpit; halos isang beses sa isang araw tumatakbo ang background work</string>
+    <string name="standby_bucket_system">Hayaan ang system</string>
+    <string name="standby_bucket_system_desc">Alisin ang pin at hayaang ilipat ng Android ang app sa iba\'t ibang bucket</string>
+    <string name="standby_bucket_pinned">Naka-pin: %1$s</string>
+    <string name="standby_bucket_exempt">Exempt</string>
+    <string name="standby_bucket_never">Hindi pa nagamit</string>
+    <string name="standby_bucket_unsupported">Kailangan ng Android 9 o mas bago para sa App Standby Buckets.</string>
 </resources>

@@ -1967,4 +1967,23 @@ Animatör Süresi: %3$.2f</string>
     <string name="dh_sensor_pressure">Basınç</string>
     <string name="dh_sensor_missing">Mevcut değil</string>
     <string name="dh_sensor_waiting">Veri bekleniyor…</string>
+    <string name="standby_buckets">Uygulama Bekleme Grupları</string>
+    <string name="standby_buckets_desc">Her uygulamanın arka planda ne kadar çalışabileceğini seç</string>
+    <string name="standby_bucket_info">Android her uygulamayı en son ne zaman kullandığına göre bir bekleme grubuna koyar. Alt gruplar arka planda daha az iş, alarm ve ağ erişimi alır. Sabitlenen grup, uygulamadan her çıktığında yeniden ayarlanır.</string>
+    <string name="standby_bucket_active">Etkin</string>
+    <string name="standby_bucket_active_desc">Şu an kullanılıyor; arka plan sınırı yok</string>
+    <string name="standby_bucket_working_set">Çalışma kümesi</string>
+    <string name="standby_bucket_working_set_desc">Sık kullanılıyor; işler ve alarmlar biraz gecikir</string>
+    <string name="standby_bucket_frequent">Sık</string>
+    <string name="standby_bucket_frequent_desc">Düzenli kullanılıyor; işler ve alarmlar daha sıkı sınırlanır</string>
+    <string name="standby_bucket_rare">Nadir</string>
+    <string name="standby_bucket_rare_desc">Nadiren kullanılıyor; işler, alarmlar ve ağ çok sınırlanır</string>
+    <string name="standby_bucket_restricted">Kısıtlı</string>
+    <string name="standby_bucket_restricted_desc">En sıkı; arka plan işleri günde yaklaşık bir kez çalışır</string>
+    <string name="standby_bucket_system">Sistem karar versin</string>
+    <string name="standby_bucket_system_desc">Sabitlemeyi kaldır ve Android uygulamayı gruplar arasında taşısın</string>
+    <string name="standby_bucket_pinned">Sabit: %1$s</string>
+    <string name="standby_bucket_exempt">Muaf</string>
+    <string name="standby_bucket_never">Hiç kullanılmadı</string>
+    <string name="standby_bucket_unsupported">Uygulama bekleme grupları Android 9 veya üstünü gerektirir.</string>
 </resources>

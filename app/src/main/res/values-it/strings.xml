@@ -1979,4 +1979,23 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="dh_sensor_pressure">Pressione</string>
     <string name="dh_sensor_missing">Non disponibile</string>
     <string name="dh_sensor_waiting">In attesa di dati…</string>
+    <string name="standby_buckets">Gruppi di standby delle app</string>
+    <string name="standby_buckets_desc">Scegli quanto può funzionare ogni app in background</string>
+    <string name="standby_bucket_info">Android mette ogni app in un gruppo di standby in base a quando l\'hai usata l\'ultima volta. I gruppi più bassi ricevono meno attività, sveglie e accesso alla rete in background. Un gruppo fissato viene riapplicato ogni volta che esci dall\'app.</string>
+    <string name="standby_bucket_active">Attiva</string>
+    <string name="standby_bucket_active_desc">In uso ora; nessun limite in background</string>
+    <string name="standby_bucket_working_set">Insieme di lavoro</string>
+    <string name="standby_bucket_working_set_desc">Usata spesso; attività e sveglie leggermente ritardate</string>
+    <string name="standby_bucket_frequent">Frequente</string>
+    <string name="standby_bucket_frequent_desc">Usata regolarmente; limiti più severi su attività e sveglie</string>
+    <string name="standby_bucket_rare">Rara</string>
+    <string name="standby_bucket_rare_desc">Usata raramente; attività, sveglie e rete molto limitate</string>
+    <string name="standby_bucket_restricted">Limitata</string>
+    <string name="standby_bucket_restricted_desc">La più severa; il lavoro in background gira circa una volta al giorno</string>
+    <string name="standby_bucket_system">Lascia decidere al sistema</string>
+    <string name="standby_bucket_system_desc">Rimuovi il blocco e lascia che Android sposti l\'app tra i gruppi</string>
+    <string name="standby_bucket_pinned">Fissato: %1$s</string>
+    <string name="standby_bucket_exempt">Esente</string>
+    <string name="standby_bucket_never">Mai usata</string>
+    <string name="standby_bucket_unsupported">I gruppi di standby richiedono Android 9 o versioni successive.</string>
 </resources>

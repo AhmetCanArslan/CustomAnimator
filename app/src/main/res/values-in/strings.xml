@@ -1959,4 +1959,23 @@ Durasi Animator: %3$.2f</string>
     <string name="dh_sensor_pressure">Tekanan</string>
     <string name="dh_sensor_missing">Tidak tersedia</string>
     <string name="dh_sensor_waiting">Menunggu data…</string>
+    <string name="standby_buckets">Bucket Standby Aplikasi</string>
+    <string name="standby_buckets_desc">Pilih seberapa banyak tiap aplikasi boleh berjalan di latar belakang</string>
+    <string name="standby_bucket_info">Android menempatkan setiap aplikasi ke dalam bucket standby berdasarkan kapan terakhir kali kamu memakainya. Bucket yang lebih rendah mendapat lebih sedikit tugas, alarm, dan akses jaringan di latar belakang. Bucket yang disematkan diatur ulang setiap kali kamu keluar dari aplikasi.</string>
+    <string name="standby_bucket_active">Aktif</string>
+    <string name="standby_bucket_active_desc">Sedang dipakai; tanpa batas latar belakang</string>
+    <string name="standby_bucket_working_set">Working set</string>
+    <string name="standby_bucket_working_set_desc">Sering dipakai; tugas dan alarm sedikit tertunda</string>
+    <string name="standby_bucket_frequent">Sering</string>
+    <string name="standby_bucket_frequent_desc">Dipakai rutin; batas tugas dan alarm lebih ketat</string>
+    <string name="standby_bucket_rare">Jarang</string>
+    <string name="standby_bucket_rare_desc">Jarang dipakai; tugas, alarm, dan jaringan sangat dibatasi</string>
+    <string name="standby_bucket_restricted">Dibatasi</string>
+    <string name="standby_bucket_restricted_desc">Paling ketat; tugas latar belakang berjalan sekitar sekali sehari</string>
+    <string name="standby_bucket_system">Biarkan sistem memutuskan</string>
+    <string name="standby_bucket_system_desc">Hapus sematan dan biarkan Android memindahkan aplikasi antar bucket</string>
+    <string name="standby_bucket_pinned">Disematkan: %1$s</string>
+    <string name="standby_bucket_exempt">Dikecualikan</string>
+    <string name="standby_bucket_never">Belum pernah dipakai</string>
+    <string name="standby_bucket_unsupported">Bucket standby aplikasi memerlukan Android 9 atau lebih baru.</string>
 </resources>

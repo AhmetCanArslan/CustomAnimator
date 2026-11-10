@@ -1959,4 +1959,23 @@ Duração do Animador: %3$.2f</string>
     <string name="dh_sensor_pressure">Pressão</string>
     <string name="dh_sensor_missing">Indisponível</string>
     <string name="dh_sensor_waiting">Aguardando dados…</string>
+    <string name="standby_buckets">Grupos de espera dos apps</string>
+    <string name="standby_buckets_desc">Escolha quanto cada app pode rodar em segundo plano</string>
+    <string name="standby_bucket_info">O Android coloca cada app em um grupo de espera conforme a última vez que você o usou. Grupos mais baixos recebem menos tarefas, alarmes e acesso à rede em segundo plano. Um grupo fixado é reaplicado sempre que você sai do app.</string>
+    <string name="standby_bucket_active">Ativo</string>
+    <string name="standby_bucket_active_desc">Em uso agora; sem limites em segundo plano</string>
+    <string name="standby_bucket_working_set">Conjunto de trabalho</string>
+    <string name="standby_bucket_working_set_desc">Usado com frequência; tarefas e alarmes atrasam um pouco</string>
+    <string name="standby_bucket_frequent">Frequente</string>
+    <string name="standby_bucket_frequent_desc">Usado regularmente; limites mais rígidos em tarefas e alarmes</string>
+    <string name="standby_bucket_rare">Raro</string>
+    <string name="standby_bucket_rare_desc">Pouco usado; tarefas, alarmes e rede muito limitados</string>
+    <string name="standby_bucket_restricted">Restrito</string>
+    <string name="standby_bucket_restricted_desc">O mais rígido; o trabalho em segundo plano roda cerca de uma vez por dia</string>
+    <string name="standby_bucket_system">Deixar o sistema decidir</string>
+    <string name="standby_bucket_system_desc">Remova a fixação e deixe o Android mover o app entre os grupos</string>
+    <string name="standby_bucket_pinned">Fixado: %1$s</string>
+    <string name="standby_bucket_exempt">Isento</string>
+    <string name="standby_bucket_never">Nunca usado</string>
+    <string name="standby_bucket_unsupported">Os grupos de espera exigem Android 9 ou mais recente.</string>
 </resources>

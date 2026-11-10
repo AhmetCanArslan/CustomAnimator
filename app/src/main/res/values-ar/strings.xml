@@ -1999,4 +1999,23 @@
     <string name="dh_sensor_pressure">الضغط</string>
     <string name="dh_sensor_missing">غير متوفر</string>
     <string name="dh_sensor_waiting">في انتظار البيانات…</string>
+    <string name="standby_buckets">مجموعات الاستعداد للتطبيقات</string>
+    <string name="standby_buckets_desc">اختر مدى السماح لكل تطبيق بالعمل في الخلفية</string>
+    <string name="standby_bucket_info">يضع Android كل تطبيق في مجموعة استعداد بحسب آخر مرة استخدمته فيها. المجموعات الأدنى تحصل على مهام وتنبيهات ووصول للشبكة أقل في الخلفية. تُضبط المجموعة المثبّتة من جديد في كل مرة تغادر فيها التطبيق.</string>
+    <string name="standby_bucket_active">نشط</string>
+    <string name="standby_bucket_active_desc">قيد الاستخدام الآن؛ بلا قيود في الخلفية</string>
+    <string name="standby_bucket_working_set">مجموعة العمل</string>
+    <string name="standby_bucket_working_set_desc">يُستخدم كثيرًا؛ تتأخر المهام والتنبيهات قليلًا</string>
+    <string name="standby_bucket_frequent">متكرر</string>
+    <string name="standby_bucket_frequent_desc">يُستخدم بانتظام؛ قيود أشد على المهام والتنبيهات</string>
+    <string name="standby_bucket_rare">نادر</string>
+    <string name="standby_bucket_rare_desc">نادر الاستخدام؛ المهام والتنبيهات والشبكة مقيدة بشدة</string>
+    <string name="standby_bucket_restricted">مقيّد</string>
+    <string name="standby_bucket_restricted_desc">الأشد؛ يعمل نشاط الخلفية مرة يوميًا تقريبًا</string>
+    <string name="standby_bucket_system">دع النظام يقرر</string>
+    <string name="standby_bucket_system_desc">أزل التثبيت ودع Android ينقل التطبيق بين المجموعات</string>
+    <string name="standby_bucket_pinned">مثبّت: %1$s</string>
+    <string name="standby_bucket_exempt">مستثنى</string>
+    <string name="standby_bucket_never">لم يُستخدم قط</string>
+    <string name="standby_bucket_unsupported">تتطلب مجموعات الاستعداد Android 9 أو أحدث.</string>
 </resources>

@@ -1959,4 +1959,23 @@ Duración del Animador: %3$.2f</string>
     <string name="dh_sensor_pressure">Presión</string>
     <string name="dh_sensor_missing">No disponible</string>
     <string name="dh_sensor_waiting">Esperando datos…</string>
+    <string name="standby_buckets">Grupos de espera de apps</string>
+    <string name="standby_buckets_desc">Elige cuánto puede ejecutarse cada app en segundo plano</string>
+    <string name="standby_bucket_info">Android coloca cada app en un grupo de espera según cuándo la usaste por última vez. Los grupos más bajos reciben menos tareas, alarmas y acceso a la red en segundo plano. Un grupo fijado se vuelve a aplicar cada vez que sales de la app.</string>
+    <string name="standby_bucket_active">Activa</string>
+    <string name="standby_bucket_active_desc">En uso ahora; sin límites en segundo plano</string>
+    <string name="standby_bucket_working_set">Conjunto de trabajo</string>
+    <string name="standby_bucket_working_set_desc">Se usa a menudo; las tareas y alarmas se retrasan un poco</string>
+    <string name="standby_bucket_frequent">Frecuente</string>
+    <string name="standby_bucket_frequent_desc">Se usa con regularidad; límites más estrictos en tareas y alarmas</string>
+    <string name="standby_bucket_rare">Poco frecuente</string>
+    <string name="standby_bucket_rare_desc">Se usa poco; tareas, alarmas y red muy limitadas</string>
+    <string name="standby_bucket_restricted">Restringida</string>
+    <string name="standby_bucket_restricted_desc">La más estricta; el trabajo en segundo plano se ejecuta una vez al día aprox.</string>
+    <string name="standby_bucket_system">Dejar que decida el sistema</string>
+    <string name="standby_bucket_system_desc">Quita la fijación y deja que Android mueva la app entre grupos</string>
+    <string name="standby_bucket_pinned">Fijado: %1$s</string>
+    <string name="standby_bucket_exempt">Exenta</string>
+    <string name="standby_bucket_never">Nunca usada</string>
+    <string name="standby_bucket_unsupported">Los grupos de espera requieren Android 9 o posterior.</string>
 </resources>

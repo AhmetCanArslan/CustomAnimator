@@ -1961,4 +1961,23 @@
     <string name="dh_sensor_pressure">Давление</string>
     <string name="dh_sensor_missing">Недоступно</string>
     <string name="dh_sensor_waiting">Ожидание данных…</string>
+    <string name="standby_buckets">Группы ожидания приложений</string>
+    <string name="standby_buckets_desc">Выберите, насколько каждое приложение может работать в фоне</string>
+    <string name="standby_bucket_info">Android помещает каждое приложение в группу ожидания в зависимости от того, когда вы им пользовались. Приложения в нижних группах получают меньше задач, будильников и доступа к сети в фоне. Закреплённая группа назначается снова каждый раз, когда вы выходите из приложения.</string>
+    <string name="standby_bucket_active">Активное</string>
+    <string name="standby_bucket_active_desc">Используется сейчас; без ограничений в фоне</string>
+    <string name="standby_bucket_working_set">Рабочий набор</string>
+    <string name="standby_bucket_working_set_desc">Используется часто; задачи и будильники немного откладываются</string>
+    <string name="standby_bucket_frequent">Частое</string>
+    <string name="standby_bucket_frequent_desc">Используется регулярно; более строгие ограничения задач и будильников</string>
+    <string name="standby_bucket_rare">Редкое</string>
+    <string name="standby_bucket_rare_desc">Используется редко; задачи, будильники и сеть сильно ограничены</string>
+    <string name="standby_bucket_restricted">Ограниченное</string>
+    <string name="standby_bucket_restricted_desc">Самое строгое; фоновая работа примерно раз в сутки</string>
+    <string name="standby_bucket_system">Пусть решает система</string>
+    <string name="standby_bucket_system_desc">Снять закрепление и позволить Android переводить приложение между группами</string>
+    <string name="standby_bucket_pinned">Закреплено: %1$s</string>
+    <string name="standby_bucket_exempt">Исключение</string>
+    <string name="standby_bucket_never">Не использовалось</string>
+    <string name="standby_bucket_unsupported">Группы ожидания доступны в Android 9 и новее.</string>
 </resources>
