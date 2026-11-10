@@ -40,6 +40,14 @@ import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.material.icons.filled.WifiTethering
 import androidx.compose.material.icons.filled.Widgets
+import androidx.compose.material.icons.filled.Apps
+import androidx.compose.material.icons.filled.Android
+import androidx.compose.material.icons.filled.AutoMode
+import androidx.compose.material.icons.filled.Dashboard
+import androidx.compose.material.icons.filled.Speed
+import androidx.compose.material.icons.filled.PhoneAndroid
+import androidx.compose.material.icons.filled.SettingsInputAntenna
+import androidx.compose.material.icons.filled.DeveloperMode
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -50,6 +58,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.arslan.customanimator.utils.DeveloperOptionsManager
 import com.arslan.customanimator.utils.LiveUpdatesManager
+import com.arslan.customanimator.utils.SettingsManager
 import com.arslan.customanimator.utils.ShizukuHelper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -127,6 +136,12 @@ fun ToolsScreenContent(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
+    var collapsedSections by remember { mutableStateOf(SettingsManager.getCollapsedToolSections(context)) }
+    val toggleSection: (String) -> Unit = { section ->
+        collapsedSections = if (section in collapsedSections) collapsedSections - section else collapsedSections + section
+        SettingsManager.setCollapsedToolSections(context, collapsedSections)
+    }
+
     val secureToggleEnabled = hasShizukuPermission || hasWriteSecureSettings
     val systemToggleEnabled = hasShizukuPermission || canWriteSystemSettings
 
@@ -160,8 +175,12 @@ fun ToolsScreenContent(
                 }
             }
 
-            cardSection(
+            collapsibleCardSection(
+                "apps",
                 R.string.tools_section_apps,
+                Icons.Filled.Apps,
+                collapsedSections,
+                toggleSection,
                 {
                     NavigationRow(
                         icon = Icons.Filled.DeleteSweep,
@@ -207,8 +226,12 @@ fun ToolsScreenContent(
                 }
             )
 
-            cardSection(
+            collapsibleCardSection(
+                "apk",
                 R.string.tools_section_apk,
+                Icons.Filled.Android,
+                collapsedSections,
+                toggleSection,
                 {
                     NavigationRow(
                         icon = Icons.Filled.InstallMobile,
@@ -235,8 +258,12 @@ fun ToolsScreenContent(
                 }
             )
 
-            cardSection(
+            collapsibleCardSection(
+                "automation",
                 R.string.tools_section_automation,
+                Icons.Filled.AutoMode,
+                collapsedSections,
+                toggleSection,
                 {
                     NavigationRow(
                         icon = Icons.AutoMirrored.Filled.AddToHomeScreen,
@@ -286,8 +313,12 @@ fun ToolsScreenContent(
                 }
             )
 
-            cardSection(
+            collapsibleCardSection(
+                "system_ui",
                 R.string.tools_section_system_ui,
+                Icons.Filled.Dashboard,
+                collapsedSections,
+                toggleSection,
                 {
                     NavigationRow(
                         icon = Icons.Filled.Widgets,
@@ -338,8 +369,12 @@ fun ToolsScreenContent(
                 }
             )
 
-            cardSection(
+            collapsibleCardSection(
+                "performance",
                 R.string.tools_section_performance,
+                Icons.Filled.Speed,
+                collapsedSections,
+                toggleSection,
                 {
                     NavigationRow(
                         icon = Icons.Filled.MonitorHeart,
@@ -374,8 +409,12 @@ fun ToolsScreenContent(
                 }
             )
 
-            cardSection(
+            collapsibleCardSection(
+                "device",
                 R.string.tools_section_device,
+                Icons.Filled.PhoneAndroid,
+                collapsedSections,
+                toggleSection,
                 {
                     NavigationRow(
                         icon = Icons.Filled.HealthAndSafety,
@@ -386,8 +425,12 @@ fun ToolsScreenContent(
                 }
             )
 
-            cardSection(
+            collapsibleCardSection(
+                "connectivity",
                 R.string.tools_section_connectivity,
+                Icons.Filled.SettingsInputAntenna,
+                collapsedSections,
+                toggleSection,
                 {
                     NavigationRow(
                         icon = Icons.Filled.Wifi,
@@ -414,8 +457,12 @@ fun ToolsScreenContent(
                 }
             )
 
-            cardSection(
+            collapsibleCardSection(
+                "developer",
                 R.string.developer_tweaks,
+                Icons.Filled.DeveloperMode,
+                collapsedSections,
+                toggleSection,
                 {
                     ToggleRow(
                         icon = Icons.Filled.Keyboard,
