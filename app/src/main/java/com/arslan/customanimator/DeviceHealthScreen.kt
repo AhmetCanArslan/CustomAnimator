@@ -14,6 +14,7 @@ import androidx.compose.material.icons.filled.FlashlightOn
 import androidx.compose.material.icons.filled.Gradient
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.PanTool
+import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.Sensors
 import androidx.compose.material.icons.filled.SmartButton
 import androidx.compose.material.icons.filled.TouchApp
@@ -35,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import com.arslan.customanimator.ui.components.ScreenTopBar
 
 enum class DeviceHealthSection(@StringRes val titleRes: Int) {
+    INFO(R.string.dh_section_info),
     DISPLAY(R.string.dh_section_display),
     TOUCH(R.string.dh_section_touch),
     AUDIO(R.string.dh_section_audio),
@@ -47,6 +49,7 @@ enum class DeviceHealthTest(
     @StringRes val descriptionRes: Int,
     val icon: ImageVector
 ) {
+    DEVICE_INFO(DeviceHealthSection.INFO, R.string.dh_device_info, R.string.dh_device_info_desc, Icons.Filled.PhoneAndroid),
     COLORS(DeviceHealthSection.DISPLAY, R.string.dh_colors, R.string.dh_colors_desc, Icons.Filled.Palette),
     GRADIENT(DeviceHealthSection.DISPLAY, R.string.dh_gradient, R.string.dh_gradient_desc, Icons.Filled.Gradient),
     TOUCH_GRID(DeviceHealthSection.TOUCH, R.string.dh_touch_grid, R.string.dh_touch_grid_desc, Icons.Filled.TouchApp),

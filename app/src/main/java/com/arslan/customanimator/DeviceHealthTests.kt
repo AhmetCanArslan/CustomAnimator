@@ -89,6 +89,7 @@ private val TOUCH_RADIUS = 44.dp
 @Composable
 fun DeviceHealthTestHost(test: DeviceHealthTest, onClose: () -> Unit) {
     when (test) {
+        DeviceHealthTest.DEVICE_INFO -> TestDialog(test, onClose) { DeviceInfoTest() }
         DeviceHealthTest.COLORS -> FullScreenTest(onClose) { ColorTest(onClose) }
         DeviceHealthTest.GRADIENT -> FullScreenTest(onClose) { GradientTest(onClose) }
         DeviceHealthTest.TOUCH_GRID -> FullScreenTest(onClose) { TouchGridTest(onClose) }
@@ -417,6 +418,21 @@ private fun KeyCounter(@StringRes labelRes: Int, presses: Int) {
     ) {
         Text(stringResource(labelRes), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
         Text(presses.toString(), style = MaterialTheme.typography.titleSmall)
+    }
+}
+
+@Composable
+private fun DeviceInfoTest() {
+    val context = LocalContext.current
+    var info by remember { mutableStateOf<List<Pair<Int, String>>>(emptyList()) }
+    LaunchedEffect(Unit) {
+        info = withContext(Dispatchers.IO) { DeviceHealthManager.deviceInfo(context) }
+    }
+    Column(
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.verticalScroll(rememberScrollState())
+    ) {
+        info.forEach { (labelRes, value) -> LabeledValue(stringResource(labelRes), value) }
     }
 }
 
