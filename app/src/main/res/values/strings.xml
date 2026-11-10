@@ -2011,4 +2011,23 @@ Ignore a notification from the logs to suppress it in the future.</string>
     <string name="dh_unit_light" translatable="false">lx</string>
     <string name="dh_unit_distance" translatable="false">cm</string>
     <string name="dh_unit_pressure" translatable="false">hPa</string>
+    <string name="standby_buckets">App Standby Buckets</string>
+    <string name="standby_buckets_desc">Choose how much each app may run in the background</string>
+    <string name="standby_bucket_info">Android puts every app into a standby bucket based on how recently you used it. Lower buckets get fewer jobs, alarms and background network access. A pinned bucket is set again every time you leave the app.</string>
+    <string name="standby_bucket_active">Active</string>
+    <string name="standby_bucket_active_desc">In use now; no background limits</string>
+    <string name="standby_bucket_working_set">Working set</string>
+    <string name="standby_bucket_working_set_desc">Used often; jobs and alarms are slightly delayed</string>
+    <string name="standby_bucket_frequent">Frequent</string>
+    <string name="standby_bucket_frequent_desc">Used regularly; stricter limits on jobs and alarms</string>
+    <string name="standby_bucket_rare">Rare</string>
+    <string name="standby_bucket_rare_desc">Rarely used; jobs, alarms and network are heavily limited</string>
+    <string name="standby_bucket_restricted">Restricted</string>
+    <string name="standby_bucket_restricted_desc">Strictest; background work runs about once a day</string>
+    <string name="standby_bucket_system">Let the system decide</string>
+    <string name="standby_bucket_system_desc">Remove the pin and let Android move the app between buckets</string>
+    <string name="standby_bucket_pinned">Pinned: %1$s</string>
+    <string name="standby_bucket_exempt">Exempt</string>
+    <string name="standby_bucket_never">Never used</string>
+    <string name="standby_bucket_unsupported">App Standby Buckets need Android 9 or later.</string>
 </resources>
