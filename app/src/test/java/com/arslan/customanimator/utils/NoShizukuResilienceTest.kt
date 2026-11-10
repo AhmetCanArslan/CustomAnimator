@@ -63,6 +63,12 @@ class NoShizukuResilienceTest {
     }
 
     @Test
+    fun nfcRadioToggleFailsWithoutShizuku() {
+        assertFalse(NfcToolsManager.setEnabled(true))
+        assertFalse(NfcToolsManager.setEnabled(false))
+    }
+
+    @Test
     fun shizukuShortcutsRefuseToLaunch() {
         val command = ShortcutEntry(id = "command", type = ShortcutType.COMMAND, label = "Command", command = "echo hello")
         val activity = ShortcutEntry(
