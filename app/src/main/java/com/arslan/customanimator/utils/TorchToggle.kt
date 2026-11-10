@@ -12,11 +12,24 @@ object TorchToggle {
 
     private const val STATE_TIMEOUT_MS = 1000L
 
-    fun toggle(context: Context): Boolean {
+    fun toggle(context: Context): Boolean =
+        withFlashCamera(context) { cameraManager, cameraId ->
+            cameraManager.setTorchMode(cameraId, !isOn(cameraManager, cameraId))
+        }
+
+    fun setEnabled(context: Context, enabled: Boolean): Boolean =
+        withFlashCamera(context) { cameraManager, cameraId -> cameraManager.setTorchMode(cameraId, enabled) }
+
+    fun hasFlash(context: Context): Boolean {
+        val cameraManager = context.getSystemService(Context.CAMERA_SERVICE) as? CameraManager ?: return false
+        return runCatching { flashCameraId(cameraManager) != null }.getOrDefault(false)
+    }
+
+    private inline fun withFlashCamera(context: Context, action: (CameraManager, String) -> Unit): Boolean {
         val cameraManager = context.getSystemService(Context.CAMERA_SERVICE) as? CameraManager ?: return false
         return try {
             val cameraId = flashCameraId(cameraManager) ?: return false
-            cameraManager.setTorchMode(cameraId, !isOn(cameraManager, cameraId))
+            action(cameraManager, cameraId)
             true
         } catch (e: Exception) {
             false
