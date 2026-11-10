@@ -1,24 +1,31 @@
 package com.arslan.customanimator
 
+import android.media.AudioTrack
 import android.os.Build
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -42,6 +49,9 @@ import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import com.arslan.customanimator.ui.components.ConnectedChoiceGroup
+import com.arslan.customanimator.utils.DeviceHealthManager
+import com.arslan.customanimator.utils.SpeakerChannel
 import kotlin.math.ceil
 import kotlin.math.max
 
@@ -57,6 +67,7 @@ fun DeviceHealthTestHost(test: DeviceHealthTest, onClose: () -> Unit) {
         DeviceHealthTest.GRADIENT -> FullScreenTest(onClose) { GradientTest(onClose) }
         DeviceHealthTest.TOUCH_GRID -> FullScreenTest(onClose) { TouchGridTest(onClose) }
         DeviceHealthTest.MULTI_TOUCH -> FullScreenTest(onClose) { MultiTouchTest() }
+        DeviceHealthTest.SPEAKER -> TestDialog(test, onClose) { SpeakerTest() }
     }
 }
 
@@ -91,6 +102,20 @@ private fun HideSystemBars() {
         }
         onDispose { }
     }
+}
+
+@Composable
+private fun TestDialog(test: DeviceHealthTest, onClose: () -> Unit, content: @Composable () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text(stringResource(test.titleRes)) },
+        text = { content() },
+        confirmButton = {
+            TextButton(onClick = onClose, shapes = ButtonDefaults.shapes()) {
+                Text(stringResource(R.string.close))
+            }
+        }
+    )
 }
 
 @Composable
@@ -205,5 +230,49 @@ private fun MultiTouchTest() {
             textAlign = TextAlign.Center,
             modifier = Modifier.align(Alignment.Center).padding(16.dp)
         )
+    }
+}
+
+@Composable
+private fun SpeakerTest() {
+    val context = LocalContext.current
+    var channel by remember { mutableStateOf(SpeakerChannel.BOTH) }
+    var track by remember { mutableStateOf<AudioTrack?>(null) }
+    DisposableEffect(Unit) {
+        onDispose { DeviceHealthManager.stopTone(track) }
+    }
+    val play: (SpeakerChannel) -> Unit = { selected ->
+        DeviceHealthManager.stopTone(track)
+        track = DeviceHealthManager.startTone(selected)
+        if (track == null) Toast.makeText(context, R.string.action_failed, Toast.LENGTH_SHORT).show()
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text(stringResource(R.string.dh_speaker_desc), style = MaterialTheme.typography.bodyMedium)
+        ConnectedChoiceGroup(
+            options = listOf(
+                SpeakerChannel.LEFT to stringResource(R.string.dh_speaker_left),
+                SpeakerChannel.BOTH to stringResource(R.string.dh_speaker_both),
+                SpeakerChannel.RIGHT to stringResource(R.string.dh_speaker_right)
+            ),
+            selected = channel,
+            onSelect = { selected ->
+                channel = selected
+                if (track != null) play(selected)
+            }
+        )
+        Button(
+            onClick = {
+                if (track == null) {
+                    play(channel)
+                } else {
+                    DeviceHealthManager.stopTone(track)
+                    track = null
+                }
+            },
+            modifier = Modifier.fillMaxWidth(),
+            shapes = ButtonDefaults.shapes()
+        ) {
+            Text(stringResource(if (track == null) R.string.dh_play else R.string.dh_stop))
+        }
     }
 }
