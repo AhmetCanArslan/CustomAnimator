@@ -9,6 +9,7 @@ import com.arslan.customanimator.AlarmRevealerScreen
 import com.arslan.customanimator.ActivityManagerScreen
 import com.arslan.customanimator.SettingsDatabaseScreen
 import com.arslan.customanimator.DeviceHealthScreen
+import com.arslan.customanimator.StandbyBucketScreen
 import com.arslan.customanimator.ApkExtractorScreen
 import com.arslan.customanimator.ApkInstallerScreen
 import com.arslan.customanimator.AppThreadingScreen
@@ -134,6 +135,11 @@ class ScreenLayoutTest {
     }
 
     @Test
+    fun standbyBucketScreenFitsSmallPhones() = screenFits(R.string.standby_buckets) {
+        StandbyBucketScreen(onBack = {}, hasShizukuPermission = false)
+    }
+
+    @Test
     fun iconChangerScreenFitsSmallPhones() = screenFits(R.string.icon_changer) {
         IconChangerScreen(onBack = {}, hasShizukuPermission = false)
     }
@@ -187,6 +193,7 @@ class ScreenLayoutTest {
             onNavigateToActivityManager = {},
             onNavigateToSettingsDatabase = {},
             onNavigateToDeviceHealth = {},
+            onNavigateToStandbyBuckets = {},
             onNavigateToAutoForceStop = {},
             onNavigateToAutoPermissionDisabler = {},
             onNavigateToWifiPasswords = {},
