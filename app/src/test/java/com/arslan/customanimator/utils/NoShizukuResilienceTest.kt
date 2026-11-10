@@ -130,6 +130,12 @@ class NoShizukuResilienceTest {
     }
 
     @Test
+    fun standbyBucketsReadNothingAndRefuseChangesWithoutShizuku() {
+        assertTrue(StandbyBucketManager.currentBuckets().isEmpty())
+        assertFalse(StandbyBucketManager.apply("com.example.app", StandbyBucket.RARE))
+    }
+
+    @Test
     fun dozeWhitelistIsEmptyAndWritesFailWithoutShizuku() {
         assertTrue(DozeWhitelistManager.getWhitelist().isEmpty())
         assertTrue(DozeWhitelistManager.getWhitelistedPackages().isEmpty())
