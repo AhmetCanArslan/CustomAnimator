@@ -85,12 +85,17 @@ internal fun LazyListScope.sectionTitle(titleRes: Int) {
     }
 }
 
-internal fun LazyListScope.cardRows(vararg rows: @Composable () -> Unit) {
-    items(rows.size, contentType = { CARD_ROW_CONTENT_TYPE }) { index ->
+internal fun LazyListScope.cardRows(vararg rows: @Composable () -> Unit, key: String? = null) {
+    items(
+        count = rows.size,
+        key = key?.let { prefix -> { index: Int -> "$prefix$index" } },
+        contentType = { CARD_ROW_CONTENT_TYPE }
+    ) { index ->
         Surface(
             color = MaterialTheme.colorScheme.surfaceContainer,
             shape = AppShapes.segment(index, rows.size),
             modifier = Modifier
+                .then(if (key == null) Modifier else Modifier.animateItem())
                 .fillMaxWidth()
                 .padding(top = if (index > 0) SEGMENT_GAP else 0.dp)
         ) {
