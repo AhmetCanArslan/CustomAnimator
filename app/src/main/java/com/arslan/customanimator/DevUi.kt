@@ -46,6 +46,14 @@ internal fun LabelSectionTitle(title: String) {
 }
 
 @Composable
+internal fun LabeledValue(label: String, value: String) {
+    Column {
+        Text(label, style = MaterialTheme.typography.titleSmall)
+        Text(value, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+@Composable
 internal fun UnsupportedCard(text: String) {
     Card(
         modifier = Modifier.fillMaxWidth(),

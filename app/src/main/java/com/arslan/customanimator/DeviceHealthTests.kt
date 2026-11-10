@@ -478,11 +478,3 @@ private fun SensorRow(type: Int, isAvailable: Boolean, values: List<Float>?) {
     }
     LabeledValue(stringResource(labelRes), reading)
 }
-
-@Composable
-private fun LabeledValue(label: String, value: String) {
-    Column {
-        Text(label, style = MaterialTheme.typography.titleSmall)
-        Text(value, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-}
