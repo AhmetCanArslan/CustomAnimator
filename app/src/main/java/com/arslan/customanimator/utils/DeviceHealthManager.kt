@@ -1,6 +1,8 @@
 package com.arslan.customanimator.utils
 
+import android.app.ActivityManager
 import android.content.Context
+import android.hardware.display.DisplayManager
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
@@ -9,13 +11,21 @@ import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
 import android.os.Build
+import android.os.Environment
+import android.os.StatFs
+import android.os.SystemClock
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
+import android.text.format.DateUtils
+import android.text.format.Formatter
+import android.view.Display
+import com.arslan.customanimator.R
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlin.math.PI
+import kotlin.math.roundToInt
 import kotlin.math.sin
 
 enum class SpeakerChannel(val left: Boolean, val right: Boolean) {
@@ -127,5 +137,46 @@ object DeviceHealthManager {
             sensorManager?.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_UI)
         }
         awaitClose { sensorManager?.unregisterListener(listener) }
+    }
+
+    fun deviceInfo(context: Context): List<Pair<Int, String>> = listOf(
+        R.string.dh_info_model to "${Build.MANUFACTURER} ${Build.MODEL}",
+        R.string.dh_info_codename to Build.DEVICE,
+        R.string.dh_info_android to context.getString(R.string.dh_info_android_value, Build.VERSION.RELEASE, Build.VERSION.SDK_INT),
+        R.string.dh_info_security_patch to Build.VERSION.SECURITY_PATCH,
+        R.string.dh_info_build to Build.DISPLAY,
+        R.string.dh_info_kernel to System.getProperty("os.version").orEmpty(),
+        R.string.dh_info_processor to processorName(),
+        R.string.dh_info_abis to Build.SUPPORTED_ABIS.joinToString(", "),
+        R.string.dh_info_cores to Runtime.getRuntime().availableProcessors().toString(),
+        R.string.dh_info_memory to totalMemory(context),
+        R.string.dh_info_storage to storage(context),
+        R.string.dh_info_display to display(context),
+        R.string.dh_info_uptime to DateUtils.formatElapsedTime(SystemClock.elapsedRealtime() / 1000)
+    )
+
+    private fun processorName(): String =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) "${Build.SOC_MANUFACTURER} ${Build.SOC_MODEL}" else Build.HARDWARE
+
+    private fun totalMemory(context: Context): String {
+        val memoryInfo = ActivityManager.MemoryInfo()
+        context.getSystemService(ActivityManager::class.java)?.getMemoryInfo(memoryInfo)
+        return Formatter.formatShortFileSize(context, memoryInfo.totalMem)
+    }
+
+    private fun storage(context: Context): String {
+        val stat = StatFs(Environment.getDataDirectory().path)
+        return context.getString(
+            R.string.dh_info_storage_value,
+            Formatter.formatShortFileSize(context, stat.availableBytes),
+            Formatter.formatShortFileSize(context, stat.totalBytes)
+        )
+    }
+
+    private fun display(context: Context): String {
+        val display = context.getSystemService(DisplayManager::class.java)?.getDisplay(Display.DEFAULT_DISPLAY) ?: return ""
+        val mode = display.mode
+        val dpi = context.resources.displayMetrics.densityDpi
+        return "${mode.physicalWidth} × ${mode.physicalHeight} · $dpi dpi · ${mode.refreshRate.roundToInt()} Hz"
     }
 }
