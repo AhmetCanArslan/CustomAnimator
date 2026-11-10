@@ -81,7 +81,7 @@
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Applies user-selected per-app tweaks (density, refresh rate, CPU affinity, force-stop, permissions) as apps enter and leave the foreground (dev tool)" />
+                android:value="Applies user-selected per-app tweaks (density, refresh rate, CPU affinity, force-stop, permissions, standby bucket) as apps enter and leave the foreground (dev tool)" />
         </service>
 
         <service

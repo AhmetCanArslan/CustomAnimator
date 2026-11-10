@@ -22,6 +22,7 @@ import com.arslan.customanimator.service.watcher.AutoForceStopWatcher
 import com.arslan.customanimator.service.watcher.PerAppRefreshRateWatcher
 import com.arslan.customanimator.service.watcher.PerAppWidthWatcher
 import com.arslan.customanimator.service.watcher.PermissionDisablerWatcher
+import com.arslan.customanimator.service.watcher.StandbyBucketWatcher
 import com.arslan.customanimator.utils.ShizukuHelper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -55,7 +56,8 @@ class ForegroundAppWatcherService : Service() {
             PermissionDisablerWatcher,
             PerAppWidthWatcher,
             PerAppRefreshRateWatcher,
-            AppThreadingWatcher
+            AppThreadingWatcher,
+            StandbyBucketWatcher
         )
 
         fun sync(context: Context) {
