@@ -1,5 +1,6 @@
 package com.arslan.customanimator
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListScope
@@ -7,6 +8,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -14,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -75,6 +78,71 @@ internal fun LazyListScope.cardSection(titleRes: Int, vararg rows: @Composable (
         Spacer(modifier = Modifier.height(24.dp))
     }
 }
+
+internal fun LazyListScope.collapsibleCardSection(
+    section: String,
+    titleRes: Int,
+    icon: ImageVector,
+    collapsed: Set<String>,
+    onToggle: (String) -> Unit,
+    vararg rows: @Composable () -> Unit
+) {
+    val expanded = section !in collapsed
+    item(key = "${section}_title", contentType = COLLAPSIBLE_TITLE_CONTENT_TYPE) {
+        CollapsibleSectionTitle(
+            title = stringResource(titleRes),
+            icon = icon,
+            expanded = expanded,
+            onToggle = { onToggle(section) },
+            modifier = Modifier.animateItem()
+        )
+    }
+    if (expanded) cardRows(*rows, key = "${section}_row_")
+    item(key = "${section}_gap", contentType = COLLAPSIBLE_GAP_CONTENT_TYPE) {
+        Spacer(modifier = Modifier.animateItem().height(if (expanded) 24.dp else 4.dp))
+    }
+}
+
+@Composable
+private fun CollapsibleSectionTitle(
+    title: String,
+    icon: ImageVector,
+    expanded: Boolean,
+    onToggle: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val rotation = animateFloatAsState(
+        targetValue = if (expanded) 180f else 0f,
+        animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
+        label = "sectionChevron"
+    )
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .clickable(onClick = onToggle)
+            .heightIn(min = 48.dp)
+            .padding(start = 8.dp, end = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(22.dp)
+        )
+        Box(modifier = Modifier.weight(1f)) { DevSectionTitle(title) }
+        Icon(
+            imageVector = Icons.Filled.ExpandMore,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.graphicsLayer { rotationZ = rotation.value }
+        )
+    }
+}
+
+private const val COLLAPSIBLE_TITLE_CONTENT_TYPE = "collapsibleTitle"
+private const val COLLAPSIBLE_GAP_CONTENT_TYPE = "collapsibleGap"
 
 internal fun LazyListScope.sectionTitle(titleRes: Int) {
     item {
