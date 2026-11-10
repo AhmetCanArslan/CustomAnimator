@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Gradient
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.PanTool
 import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
@@ -41,7 +42,8 @@ enum class DeviceHealthTest(
 ) {
     COLORS(DeviceHealthSection.DISPLAY, R.string.dh_colors, R.string.dh_colors_desc, Icons.Filled.Palette),
     GRADIENT(DeviceHealthSection.DISPLAY, R.string.dh_gradient, R.string.dh_gradient_desc, Icons.Filled.Gradient),
-    TOUCH_GRID(DeviceHealthSection.TOUCH, R.string.dh_touch_grid, R.string.dh_touch_grid_desc, Icons.Filled.TouchApp)
+    TOUCH_GRID(DeviceHealthSection.TOUCH, R.string.dh_touch_grid, R.string.dh_touch_grid_desc, Icons.Filled.TouchApp),
+    MULTI_TOUCH(DeviceHealthSection.TOUCH, R.string.dh_multi_touch, R.string.dh_multi_touch_desc, Icons.Filled.PanTool)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

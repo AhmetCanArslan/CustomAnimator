@@ -11,7 +11,9 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -19,17 +21,20 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -41,7 +46,9 @@ import kotlin.math.ceil
 import kotlin.math.max
 
 private val TEST_COLORS = listOf(Color.Red, Color.Green, Color.Blue, Color.White, Color.Black, Color.Gray)
+private val TOUCH_COLORS = listOf(Color(0xFF4285F4), Color(0xFFEA4335), Color(0xFFFBBC05), Color(0xFF34A853), Color(0xFFAB47BC))
 private val TOUCH_CELL_SIZE = 48.dp
+private val TOUCH_RADIUS = 44.dp
 
 @Composable
 fun DeviceHealthTestHost(test: DeviceHealthTest, onClose: () -> Unit) {
@@ -49,6 +56,7 @@ fun DeviceHealthTestHost(test: DeviceHealthTest, onClose: () -> Unit) {
         DeviceHealthTest.COLORS -> FullScreenTest(onClose) { ColorTest(onClose) }
         DeviceHealthTest.GRADIENT -> FullScreenTest(onClose) { GradientTest(onClose) }
         DeviceHealthTest.TOUCH_GRID -> FullScreenTest(onClose) { TouchGridTest(onClose) }
+        DeviceHealthTest.MULTI_TOUCH -> FullScreenTest(onClose) { MultiTouchTest() }
     }
 }
 
@@ -159,5 +167,43 @@ private fun markSegment(from: Offset, to: Offset, step: Float, mark: (Offset) ->
     val steps = max(1, ((to - from).getDistance() / step).toInt())
     for (i in 0..steps) {
         mark(from + (to - from) * (i / steps.toFloat()))
+    }
+}
+
+@Composable
+private fun MultiTouchTest() {
+    val pointers = remember { mutableStateMapOf<PointerId, Offset>() }
+    var most by remember { mutableIntStateOf(0) }
+    val radius = with(LocalDensity.current) { TOUCH_RADIUS.toPx() }
+    Box(modifier = Modifier.fillMaxSize()) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxSize()
+                .pointerInput(Unit) {
+                    awaitPointerEventScope {
+                        while (true) {
+                            awaitPointerEvent().changes.forEach { change ->
+                                if (change.pressed) pointers[change.id] = change.position else pointers.remove(change.id)
+                                change.consume()
+                            }
+                            most = max(most, pointers.size)
+                        }
+                    }
+                }
+        ) {
+            pointers.values.forEachIndexed { index, position ->
+                val color = TOUCH_COLORS[index % TOUCH_COLORS.size]
+                drawLine(color.copy(alpha = 0.4f), Offset(0f, position.y), Offset(size.width, position.y), 2f)
+                drawLine(color.copy(alpha = 0.4f), Offset(position.x, 0f), Offset(position.x, size.height), 2f)
+                drawCircle(color, radius, position)
+            }
+        }
+        Text(
+            text = stringResource(R.string.dh_multi_touch_count, pointers.size, most),
+            style = MaterialTheme.typography.titleMedium,
+            color = Color.White,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.align(Alignment.Center).padding(16.dp)
+        )
     }
 }
