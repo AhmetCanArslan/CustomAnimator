@@ -193,6 +193,7 @@ class ScreenLayoutTest {
             onNavigateToActivityManager = {},
             onNavigateToSettingsDatabase = {},
             onNavigateToDeviceHealth = {},
+            onNavigateToNfcTools = {},
             onNavigateToStandbyBuckets = {},
             onNavigateToAutoForceStop = {},
             onNavigateToAutoPermissionDisabler = {},

@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.Downloading
 import androidx.compose.material.icons.filled.Password
 import androidx.compose.material.icons.filled.MonitorHeart
+import androidx.compose.material.icons.filled.Nfc
 import androidx.compose.material.icons.filled.Keyboard
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.PlaylistRemove
@@ -85,6 +86,7 @@ fun ToolsScreenContent(
     onNavigateToActivityManager: () -> Unit,
     onNavigateToSettingsDatabase: () -> Unit,
     onNavigateToDeviceHealth: () -> Unit,
+    onNavigateToNfcTools: () -> Unit,
     onNavigateToStandbyBuckets: () -> Unit,
     onNavigateToAutoForceStop: () -> Unit,
     onNavigateToAutoPermissionDisabler: () -> Unit,
@@ -400,6 +402,14 @@ fun ToolsScreenContent(
                         title = stringResource(R.string.hotspot_manager),
                         description = stringResource(R.string.hotspot_manager_desc),
                         onClick = onNavigateToHotspotManager
+                    )
+                },
+                {
+                    NavigationRow(
+                        icon = Icons.Filled.Nfc,
+                        title = stringResource(R.string.nfc_tools),
+                        description = stringResource(R.string.nfc_tools_desc),
+                        onClick = onNavigateToNfcTools
                     )
                 }
             )
