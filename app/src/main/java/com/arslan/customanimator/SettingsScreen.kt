@@ -145,6 +145,13 @@ fun SettingsScreen(
         ) {
             Spacer(modifier = Modifier.height(4.dp))
 
+            SettingsSection(title = stringResource(R.string.section_more_apps)) {
+                MORE_APPS.forEachIndexed { index, app ->
+                    if (index > 0) SettingDivider()
+                    MoreAppRow(app)
+                }
+            }
+
             SettingsSection(title = stringResource(R.string.settings_appearance)) {
                 ThemeModeSelector()
             }
@@ -287,13 +294,6 @@ fun SettingsScreen(
                         )
                     }
                 )
-            }
-
-            SettingsSection(title = stringResource(R.string.section_more_apps)) {
-                MORE_APPS.forEachIndexed { index, app ->
-                    if (index > 0) SettingDivider()
-                    MoreAppRow(app)
-                }
             }
 
             Spacer(modifier = Modifier.height(16.dp))
