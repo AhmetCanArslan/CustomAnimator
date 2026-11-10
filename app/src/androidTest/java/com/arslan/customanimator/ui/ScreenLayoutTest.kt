@@ -8,6 +8,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.arslan.customanimator.AlarmRevealerScreen
 import com.arslan.customanimator.ActivityManagerScreen
 import com.arslan.customanimator.SettingsDatabaseScreen
+import com.arslan.customanimator.DeviceHealthScreen
 import com.arslan.customanimator.ApkExtractorScreen
 import com.arslan.customanimator.ApkInstallerScreen
 import com.arslan.customanimator.AppThreadingScreen
@@ -128,6 +129,11 @@ class ScreenLayoutTest {
     }
 
     @Test
+    fun deviceHealthScreenFitsSmallPhones() = screenFits(R.string.device_health) {
+        DeviceHealthScreen(onBack = {})
+    }
+
+    @Test
     fun iconChangerScreenFitsSmallPhones() = screenFits(R.string.icon_changer) {
         IconChangerScreen(onBack = {}, hasShizukuPermission = false)
     }
@@ -180,6 +186,7 @@ class ScreenLayoutTest {
             onNavigateToApkInstaller = {},
             onNavigateToActivityManager = {},
             onNavigateToSettingsDatabase = {},
+            onNavigateToDeviceHealth = {},
             onNavigateToAutoForceStop = {},
             onNavigateToAutoPermissionDisabler = {},
             onNavigateToWifiPasswords = {},
