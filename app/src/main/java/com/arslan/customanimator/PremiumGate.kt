@@ -64,6 +64,14 @@ fun runWithButtonPremium(context: Context, alreadySet: Boolean, action: () -> Un
     showPremiumLimit(context, context.getString(R.string.premium_button_required))
 }
 
+fun runWithSettingsDatabasePremium(context: Context, action: () -> Unit) {
+    if (isPremiumNow()) {
+        action()
+        return
+    }
+    showPremiumLimit(context, context.getString(R.string.premium_settings_database_required))
+}
+
 private fun showPremiumLimit(context: Context, message: String) {
     Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
     startPremiumPurchase(context)
