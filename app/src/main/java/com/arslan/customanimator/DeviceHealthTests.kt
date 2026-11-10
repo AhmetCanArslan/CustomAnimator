@@ -460,8 +460,13 @@ private fun SensorRow(type: Int, isAvailable: Boolean, values: List<Float>?) {
         values == null -> stringResource(R.string.dh_sensor_waiting)
         else -> values.take(3).joinToString("  ") { "%.2f".format(it) } + " $unit"
     }
+    LabeledValue(stringResource(labelRes), reading)
+}
+
+@Composable
+private fun LabeledValue(label: String, value: String) {
     Column {
-        Text(stringResource(labelRes), style = MaterialTheme.typography.titleSmall)
-        Text(reading, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(label, style = MaterialTheme.typography.titleSmall)
+        Text(value, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
