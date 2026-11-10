@@ -1978,4 +1978,22 @@ Duração do Animador: %3$.2f</string>
     <string name="standby_bucket_exempt">Isento</string>
     <string name="standby_bucket_never">Nunca usado</string>
     <string name="standby_bucket_unsupported">Os grupos de espera exigem Android 9 ou mais recente.</string>
+    <string name="dh_section_info">Informações do aparelho</string>
+    <string name="dh_device_info">Especificações</string>
+    <string name="dh_device_info_desc">Modelo, versão do Android, processador, memória, armazenamento e tela</string>
+    <string name="dh_info_model">Modelo</string>
+    <string name="dh_info_codename">Codinome</string>
+    <string name="dh_info_android">Versão do Android</string>
+    <string name="dh_info_android_value">%1$s (API %2$d)</string>
+    <string name="dh_info_security_patch">Patch de segurança</string>
+    <string name="dh_info_build">Número da versão</string>
+    <string name="dh_info_kernel">Kernel</string>
+    <string name="dh_info_processor">Processador</string>
+    <string name="dh_info_abis">ABIs compatíveis</string>
+    <string name="dh_info_cores">Núcleos da CPU</string>
+    <string name="dh_info_memory">Memória</string>
+    <string name="dh_info_storage">Armazenamento</string>
+    <string name="dh_info_storage_value">%1$s livres de %2$s</string>
+    <string name="dh_info_display">Tela</string>
+    <string name="dh_info_uptime">Tempo ligado</string>
 </resources>

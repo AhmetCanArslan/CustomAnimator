@@ -1986,4 +1986,22 @@ Animatör Süresi: %3$.2f</string>
     <string name="standby_bucket_exempt">Muaf</string>
     <string name="standby_bucket_never">Hiç kullanılmadı</string>
     <string name="standby_bucket_unsupported">Uygulama bekleme grupları Android 9 veya üstünü gerektirir.</string>
+    <string name="dh_section_info">Cihaz bilgisi</string>
+    <string name="dh_device_info">Özellikler</string>
+    <string name="dh_device_info_desc">Model, Android sürümü, işlemci, bellek, depolama ve ekran</string>
+    <string name="dh_info_model">Model</string>
+    <string name="dh_info_codename">Kod adı</string>
+    <string name="dh_info_android">Android sürümü</string>
+    <string name="dh_info_android_value">%1$s (API %2$d)</string>
+    <string name="dh_info_security_patch">Güvenlik yaması</string>
+    <string name="dh_info_build">Derleme numarası</string>
+    <string name="dh_info_kernel">Çekirdek</string>
+    <string name="dh_info_processor">İşlemci</string>
+    <string name="dh_info_abis">Desteklenen ABI\'ler</string>
+    <string name="dh_info_cores">CPU çekirdekleri</string>
+    <string name="dh_info_memory">Bellek</string>
+    <string name="dh_info_storage">Depolama</string>
+    <string name="dh_info_storage_value">%2$s içinde %1$s boş</string>
+    <string name="dh_info_display">Ekran</string>
+    <string name="dh_info_uptime">Açık kalma süresi</string>
 </resources>

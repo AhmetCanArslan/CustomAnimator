@@ -1980,4 +1980,22 @@
     <string name="standby_bucket_exempt">Исключение</string>
     <string name="standby_bucket_never">Не использовалось</string>
     <string name="standby_bucket_unsupported">Группы ожидания доступны в Android 9 и новее.</string>
+    <string name="dh_section_info">Сведения об устройстве</string>
+    <string name="dh_device_info">Характеристики</string>
+    <string name="dh_device_info_desc">Модель, версия Android, процессор, память, хранилище и экран</string>
+    <string name="dh_info_model">Модель</string>
+    <string name="dh_info_codename">Кодовое имя</string>
+    <string name="dh_info_android">Версия Android</string>
+    <string name="dh_info_android_value">%1$s (API %2$d)</string>
+    <string name="dh_info_security_patch">Патч безопасности</string>
+    <string name="dh_info_build">Номер сборки</string>
+    <string name="dh_info_kernel">Ядро</string>
+    <string name="dh_info_processor">Процессор</string>
+    <string name="dh_info_abis">Поддерживаемые ABI</string>
+    <string name="dh_info_cores">Ядра ЦП</string>
+    <string name="dh_info_memory">Память</string>
+    <string name="dh_info_storage">Хранилище</string>
+    <string name="dh_info_storage_value">Свободно %1$s из %2$s</string>
+    <string name="dh_info_display">Экран</string>
+    <string name="dh_info_uptime">Время работы</string>
 </resources>

@@ -2018,4 +2018,22 @@
     <string name="standby_bucket_exempt">مستثنى</string>
     <string name="standby_bucket_never">لم يُستخدم قط</string>
     <string name="standby_bucket_unsupported">تتطلب مجموعات الاستعداد Android 9 أو أحدث.</string>
+    <string name="dh_section_info">معلومات الجهاز</string>
+    <string name="dh_device_info">المواصفات</string>
+    <string name="dh_device_info_desc">الطراز وإصدار Android والمعالج والذاكرة والتخزين والشاشة</string>
+    <string name="dh_info_model">الطراز</string>
+    <string name="dh_info_codename">الاسم الرمزي</string>
+    <string name="dh_info_android">إصدار Android</string>
+    <string name="dh_info_android_value">%1$s (API %2$d)</string>
+    <string name="dh_info_security_patch">تصحيح الأمان</string>
+    <string name="dh_info_build">رقم الإصدار</string>
+    <string name="dh_info_kernel">النواة</string>
+    <string name="dh_info_processor">المعالج</string>
+    <string name="dh_info_abis">واجهات ABI المدعومة</string>
+    <string name="dh_info_cores">أنوية المعالج</string>
+    <string name="dh_info_memory">الذاكرة</string>
+    <string name="dh_info_storage">التخزين</string>
+    <string name="dh_info_storage_value">%1$s متاح من %2$s</string>
+    <string name="dh_info_display">الشاشة</string>
+    <string name="dh_info_uptime">مدة التشغيل</string>
 </resources>

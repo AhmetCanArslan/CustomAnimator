@@ -1998,4 +1998,22 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="standby_bucket_exempt">Esente</string>
     <string name="standby_bucket_never">Mai usata</string>
     <string name="standby_bucket_unsupported">I gruppi di standby richiedono Android 9 o versioni successive.</string>
+    <string name="dh_section_info">Info dispositivo</string>
+    <string name="dh_device_info">Specifiche</string>
+    <string name="dh_device_info_desc">Modello, versione di Android, processore, memoria, archiviazione e schermo</string>
+    <string name="dh_info_model">Modello</string>
+    <string name="dh_info_codename">Nome in codice</string>
+    <string name="dh_info_android">Versione di Android</string>
+    <string name="dh_info_android_value">%1$s (API %2$d)</string>
+    <string name="dh_info_security_patch">Patch di sicurezza</string>
+    <string name="dh_info_build">Numero build</string>
+    <string name="dh_info_kernel">Kernel</string>
+    <string name="dh_info_processor">Processore</string>
+    <string name="dh_info_abis">ABI supportate</string>
+    <string name="dh_info_cores">Core CPU</string>
+    <string name="dh_info_memory">Memoria</string>
+    <string name="dh_info_storage">Archiviazione</string>
+    <string name="dh_info_storage_value">%1$s liberi su %2$s</string>
+    <string name="dh_info_display">Schermo</string>
+    <string name="dh_info_uptime">Tempo di attività</string>
 </resources>

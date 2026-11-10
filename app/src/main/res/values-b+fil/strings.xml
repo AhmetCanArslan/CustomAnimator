@@ -1978,4 +1978,22 @@ Tagal ng Animator: %3$.2f</string>
     <string name="standby_bucket_exempt">Exempt</string>
     <string name="standby_bucket_never">Hindi pa nagamit</string>
     <string name="standby_bucket_unsupported">Kailangan ng Android 9 o mas bago para sa App Standby Buckets.</string>
+    <string name="dh_section_info">Impormasyon ng device</string>
+    <string name="dh_device_info">Mga detalye</string>
+    <string name="dh_device_info_desc">Model, bersyon ng Android, processor, memory, storage at display</string>
+    <string name="dh_info_model">Model</string>
+    <string name="dh_info_codename">Codename</string>
+    <string name="dh_info_android">Bersyon ng Android</string>
+    <string name="dh_info_android_value">%1$s (API %2$d)</string>
+    <string name="dh_info_security_patch">Security patch</string>
+    <string name="dh_info_build">Build number</string>
+    <string name="dh_info_kernel">Kernel</string>
+    <string name="dh_info_processor">Processor</string>
+    <string name="dh_info_abis">Mga sinusuportahang ABI</string>
+    <string name="dh_info_cores">Mga CPU core</string>
+    <string name="dh_info_memory">Memory</string>
+    <string name="dh_info_storage">Storage</string>
+    <string name="dh_info_storage_value">%1$s libre sa %2$s</string>
+    <string name="dh_info_display">Display</string>
+    <string name="dh_info_uptime">Uptime</string>
 </resources>

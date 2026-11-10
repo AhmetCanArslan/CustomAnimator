@@ -1978,4 +1978,22 @@ Durasi Animator: %3$.2f</string>
     <string name="standby_bucket_exempt">Dikecualikan</string>
     <string name="standby_bucket_never">Belum pernah dipakai</string>
     <string name="standby_bucket_unsupported">Bucket standby aplikasi memerlukan Android 9 atau lebih baru.</string>
+    <string name="dh_section_info">Info perangkat</string>
+    <string name="dh_device_info">Spesifikasi</string>
+    <string name="dh_device_info_desc">Model, versi Android, prosesor, memori, penyimpanan, dan layar</string>
+    <string name="dh_info_model">Model</string>
+    <string name="dh_info_codename">Nama kode</string>
+    <string name="dh_info_android">Versi Android</string>
+    <string name="dh_info_android_value">%1$s (API %2$d)</string>
+    <string name="dh_info_security_patch">Patch keamanan</string>
+    <string name="dh_info_build">Nomor build</string>
+    <string name="dh_info_kernel">Kernel</string>
+    <string name="dh_info_processor">Prosesor</string>
+    <string name="dh_info_abis">ABI yang didukung</string>
+    <string name="dh_info_cores">Inti CPU</string>
+    <string name="dh_info_memory">Memori</string>
+    <string name="dh_info_storage">Penyimpanan</string>
+    <string name="dh_info_storage_value">%1$s kosong dari %2$s</string>
+    <string name="dh_info_display">Layar</string>
+    <string name="dh_info_uptime">Waktu aktif</string>
 </resources>
