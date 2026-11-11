@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.arslan.customanimator.notify.data.IgnoreManager
 import com.arslan.customanimator.utils.AppIconBitmaps
 import com.arslan.customanimator.notify.data.IgnoreRule
+import com.arslan.customanimator.notify.data.IgnoreMatcher
 import com.arslan.customanimator.notify.data.LogEntry
 import com.arslan.customanimator.notify.data.LoggingManager
 import com.arslan.customanimator.notify.data.LoggingPreferences
@@ -30,6 +31,8 @@ class LoggingViewModel(application: Application) : AndroidViewModel(application)
 
     private val _rawLogs = MutableStateFlow<List<LogEntry>>(emptyList())
 
+    private val _filters = MutableStateFlow<List<IgnoreRule>>(emptyList())
+
     private val _logs = MutableStateFlow<List<LogEntry>>(emptyList())
     val logs: StateFlow<List<LogEntry>> = _logs.asStateFlow()
 
@@ -47,9 +50,8 @@ class LoggingViewModel(application: Application) : AndroidViewModel(application)
         refreshLogs()
 
         viewModelScope.launch {
-            combine(_rawLogs, _searchQuery) { raw, query ->
-                @Suppress("UNCHECKED_CAST")
-                filterLogs(raw, query)
+            combine(_rawLogs, _searchQuery, _filters) { raw, query, filters ->
+                filterLogs(raw.filterNot { entry -> isFiltered(entry, filters) }, query)
             }.collectLatest { filtered ->
                 _logs.value = filtered
             }
@@ -71,7 +73,19 @@ class LoggingViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun saveFilter(rule: IgnoreRule) {
-        viewModelScope.launch(Dispatchers.IO) { ignoreManager.saveRule(rule) }
+        viewModelScope.launch(Dispatchers.IO) {
+            ignoreManager.saveRule(rule)
+            loadFilters()
+        }
+    }
+
+    fun refreshFilters() {
+        viewModelScope.launch(Dispatchers.IO) { loadFilters() }
+    }
+
+    private suspend fun loadFilters() {
+        val rules = ignoreManager.getRules()
+        withContext(Dispatchers.Main) { _filters.value = rules }
     }
 
     fun clearLogs() {
@@ -115,6 +129,9 @@ class LoggingViewModel(application: Application) : AndroidViewModel(application)
         }
         return raw
     }
+
+    private fun isFiltered(entry: LogEntry, filters: List<IgnoreRule>): Boolean =
+        filters.any { IgnoreMatcher.matches(it, entry.packageName, entry.title, entry.body) }
 
     private suspend fun buildIconCache(logs: List<LogEntry>): Map<String, ImageBitmap?> {
         val packages = HashSet<String>(logs.size)

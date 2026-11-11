@@ -53,6 +53,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -103,6 +104,8 @@ fun LoggingSection(
     val searchQuery by viewModel.searchQuery.collectAsState()
     val autoDeleteDays by viewModel.autoDeleteDays.collectAsState()
     val focusManager = LocalFocusManager.current
+
+    LaunchedEffect(Unit) { viewModel.refreshFilters() }
 
     var showClearDialog by remember { mutableStateOf(false) }
     var ignoreTarget by remember { mutableStateOf<LogEntry?>(null) }
