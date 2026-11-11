@@ -1,5 +1,6 @@
 package com.arslan.customanimator
 
+import com.arslan.customanimator.utils.PremiumLimits
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
@@ -60,10 +61,12 @@ fun ActivityManagerScreen(
     }
     val onActivityPicked: (InstalledAppInfo, ShortcutActivityInfo) -> Unit = { app, activity ->
         val entry = ShortcutMaker.activityEntry(activity.name, app.packageName, activity)
-        coroutineScope.launch {
-            val launched = withContext(Dispatchers.IO) { ShortcutMaker.launch(context, entry) }
-            if (!launched) {
-                Toast.makeText(context, ShortcutMaker.failureMessage(context, entry), Toast.LENGTH_SHORT).show()
+        runWithUseLimit(context, PremiumLimits.Limited.ACTIVITY_MANAGER) {
+            coroutineScope.launch {
+                val launched = withContext(Dispatchers.IO) { ShortcutMaker.launch(context, entry) }
+                if (!launched) {
+                    Toast.makeText(context, ShortcutMaker.failureMessage(context, entry), Toast.LENGTH_SHORT).show()
+                }
             }
         }
     }
