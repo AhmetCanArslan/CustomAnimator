@@ -243,7 +243,9 @@ fun WarningCard(message: String, actionLabel: String, onAction: () -> Unit) {
 fun AppRow(
     app: InstalledAppInfo,
     checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit
+    onCheckedChange: (Boolean) -> Unit,
+    subtitle: String? = null,
+    trailing: (@Composable () -> Unit)? = null
 ) {
     AppCard(contentPadding = 0.dp) {
         Row(
@@ -254,11 +256,17 @@ fun AppRow(
             verticalAlignment = Alignment.CenterVertically
         ) {
             AppIcon(packageName = app.packageName, modifier = Modifier.size(36.dp))
-            Text(
-                text = app.label,
-                style = MaterialTheme.typography.labelLarge,
-                modifier = Modifier.weight(1f)
-            )
+            Column(modifier = Modifier.weight(1f)) {
+                Text(text = app.label, style = MaterialTheme.typography.labelLarge)
+                if (subtitle != null) {
+                    Text(
+                        text = subtitle,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+            trailing?.invoke()
             Checkbox(checked = checked, onCheckedChange = onCheckedChange)
         }
     }
