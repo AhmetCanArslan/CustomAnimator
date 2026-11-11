@@ -1,5 +1,6 @@
 package com.arslan.customanimator
 
+import com.arslan.customanimator.utils.PremiumLimits
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -200,7 +201,7 @@ fun WhatsAppCleanerScreen(
             usage = selectedUsage,
             onConfirm = {
                 showConfirm = false
-                clean(scan)
+                runWithUseLimit(context, PremiumLimits.Limited.WHATSAPP_CLEANER) { clean(scan) }
             },
             onDismiss = { showConfirm = false }
         )
