@@ -2067,4 +2067,18 @@ Duración del Animador: %3$.2f</string>
     <string name="game_tuning_fps_summary">Límite de %1$s FPS</string>
     <string name="game_tuning_not_game">Android solo permite cambiar la resolución y los FPS en apps marcadas como juegos, y esta app no lo está.</string>
     <string name="premium_game_tuning_required">La resolución y los FPS por juego requieren Premium.</string>
+    <string name="backup_section_notification_rules">Reglas de notificaciones</string>
+    <string name="backup_section_notification_rules_desc">Reglas, notificaciones ignoradas y el interruptor del servicio</string>
+    <string name="backup_section_notification_log">Registro de notificaciones</string>
+    <string name="backup_section_notification_log_desc">Notificaciones registradas por tus reglas</string>
+    <string name="backup_section_shortcuts">Accesos directos</string>
+    <string name="backup_section_shortcuts_desc">Los accesos directos que creaste, con sus íconos</string>
+    <string name="backup_section_presets">Preajustes, perfiles y mosaicos</string>
+    <string name="backup_section_presets_desc">Preajustes de animación, ancho y terminal, mosaicos de alternancia y perfiles</string>
+    <string name="backup_section_app_lists">Listas de apps</string>
+    <string name="backup_section_app_lists_desc">Listas de Cierre forzado automático, Desactivador de permisos, Cerrar apps y Modo Juego</string>
+    <string name="backup_section_buttons">Reasignación de botones</string>
+    <string name="backup_section_buttons_desc">Acciones de los botones de encendido y volumen</string>
+    <string name="backup_section_app_settings">Ajustes de la app</string>
+    <string name="backup_section_app_settings_desc">Tema, alertas de batería, acciones de capturas, copiador de OTP, Live Updates, tarjetas NFC guardadas y otras opciones</string>
 </resources>

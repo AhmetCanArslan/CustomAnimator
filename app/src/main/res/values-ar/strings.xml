@@ -2106,4 +2106,18 @@
     <string name="game_tuning_fps_summary">حد %1$s إطار/ث</string>
     <string name="game_tuning_not_game">يسمح Android بتغيير الدقة ومعدل الإطارات فقط للتطبيقات المصنفة كألعاب، وهذا التطبيق ليس كذلك.</string>
     <string name="premium_game_tuning_required">تتطلب الدقة ومعدل الإطارات لكل لعبة الاشتراك المميز.</string>
+    <string name="backup_section_notification_rules">قواعد الإشعارات</string>
+    <string name="backup_section_notification_rules_desc">القواعد والإشعارات المتجاهلة ومفتاح المستمع</string>
+    <string name="backup_section_notification_log">سجل الإشعارات</string>
+    <string name="backup_section_notification_log_desc">الإشعارات التي سجلتها قواعدك</string>
+    <string name="backup_section_shortcuts">الاختصارات</string>
+    <string name="backup_section_shortcuts_desc">الاختصارات التي أنشأتها مع أيقوناتها</string>
+    <string name="backup_section_presets">الإعدادات المسبقة والملفات الشخصية والمربعات</string>
+    <string name="backup_section_presets_desc">إعدادات الحركة والعرض والطرفية المسبقة ومربعات التبديل والملفات الشخصية</string>
+    <string name="backup_section_app_lists">قوائم التطبيقات</string>
+    <string name="backup_section_app_lists_desc">قوائم الإيقاف التلقائي ومعطّل الأذونات وإغلاق التطبيقات ووضع الألعاب</string>
+    <string name="backup_section_buttons">إعادة تعيين الأزرار</string>
+    <string name="backup_section_buttons_desc">إجراءات زر التشغيل وأزرار الصوت</string>
+    <string name="backup_section_app_settings">إعدادات التطبيق</string>
+    <string name="backup_section_app_settings_desc">المظهر وتنبيهات البطارية وإجراءات لقطة الشاشة وناسخ OTP وLive Updates وبطاقات NFC المحفوظة وخيارات أخرى</string>
 </resources>

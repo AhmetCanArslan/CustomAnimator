@@ -2087,4 +2087,18 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="game_tuning_fps_summary">Limite %1$s FPS</string>
     <string name="game_tuning_not_game">Android consente di cambiare risoluzione e FPS solo per le app contrassegnate come giochi, e questa app non lo è.</string>
     <string name="premium_game_tuning_required">Risoluzione e FPS per gioco richiedono Premium.</string>
+    <string name="backup_section_notification_rules">Regole delle notifiche</string>
+    <string name="backup_section_notification_rules_desc">Regole, notifiche ignorate e interruttore del servizio</string>
+    <string name="backup_section_notification_log">Registro delle notifiche</string>
+    <string name="backup_section_notification_log_desc">Notifiche registrate dalle tue regole</string>
+    <string name="backup_section_shortcuts">Scorciatoie</string>
+    <string name="backup_section_shortcuts_desc">Le scorciatoie che hai creato, con le loro icone</string>
+    <string name="backup_section_presets">Preset, profili e riquadri</string>
+    <string name="backup_section_presets_desc">Preset di animazione, larghezza e terminale, riquadri di attivazione e profili</string>
+    <string name="backup_section_app_lists">Elenchi di app</string>
+    <string name="backup_section_app_lists_desc">Elenchi di Arresto forzato automatico, Disattivazione permessi, Chiudi app e Modalità gioco</string>
+    <string name="backup_section_buttons">Rimappatura dei tasti</string>
+    <string name="backup_section_buttons_desc">Azioni del tasto di accensione e dei tasti del volume</string>
+    <string name="backup_section_app_settings">Impostazioni dell\'app</string>
+    <string name="backup_section_app_settings_desc">Tema, avvisi batteria, azioni screenshot, copia OTP, Live Updates, carte NFC salvate e altre opzioni</string>
 </resources>

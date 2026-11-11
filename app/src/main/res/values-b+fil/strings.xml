@@ -2067,4 +2067,18 @@ Tagal ng Animator: %3$.2f</string>
     <string name="game_tuning_fps_summary">Limit na %1$s FPS</string>
     <string name="game_tuning_not_game">Pinapayagan lang ng Android ang pagbabago ng resolution at FPS sa mga app na naka-mark bilang laro, at hindi ganoon ang app na ito.</string>
     <string name="premium_game_tuning_required">Kailangan ng Premium para sa resolution at FPS kada laro.</string>
+    <string name="backup_section_notification_rules">Mga notification rule</string>
+    <string name="backup_section_notification_rules_desc">Mga rule, mga binalewalang notification at ang listener switch</string>
+    <string name="backup_section_notification_log">Notification log</string>
+    <string name="backup_section_notification_log_desc">Mga notification na naitala ng iyong mga rule</string>
+    <string name="backup_section_shortcuts">Mga shortcut</string>
+    <string name="backup_section_shortcuts_desc">Mga shortcut na ginawa mo, kasama ang mga icon</string>
+    <string name="backup_section_presets">Mga preset, profile at tile</string>
+    <string name="backup_section_presets_desc">Mga preset ng animation, width at terminal, mga toggle tile at profile</string>
+    <string name="backup_section_app_lists">Mga listahan ng app</string>
+    <string name="backup_section_app_lists_desc">Mga listahan ng Auto Force-Stop, Permission Disabler, Close Apps at Game Mode</string>
+    <string name="backup_section_buttons">Pag-remap ng button</string>
+    <string name="backup_section_buttons_desc">Mga aksyon ng power at volume button</string>
+    <string name="backup_section_app_settings">Mga setting ng app</string>
+    <string name="backup_section_app_settings_desc">Tema, battery alert, screenshot action, OTP copier, Live Updates, naka-save na NFC card at iba pang opsyon</string>
 </resources>

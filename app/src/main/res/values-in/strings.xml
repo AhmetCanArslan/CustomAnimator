@@ -2067,4 +2067,18 @@ Durasi Animator: %3$.2f</string>
     <string name="game_tuning_fps_summary">Batas %1$s FPS</string>
     <string name="game_tuning_not_game">Android hanya mengizinkan perubahan resolusi dan FPS untuk aplikasi yang ditandai sebagai game, dan aplikasi ini tidak.</string>
     <string name="premium_game_tuning_required">Resolusi dan FPS per game memerlukan Premium.</string>
+    <string name="backup_section_notification_rules">Aturan notifikasi</string>
+    <string name="backup_section_notification_rules_desc">Aturan, notifikasi yang diabaikan, dan sakelar listener</string>
+    <string name="backup_section_notification_log">Log notifikasi</string>
+    <string name="backup_section_notification_log_desc">Notifikasi yang dicatat oleh aturan Anda</string>
+    <string name="backup_section_shortcuts">Pintasan</string>
+    <string name="backup_section_shortcuts_desc">Pintasan yang Anda buat, beserta ikonnya</string>
+    <string name="backup_section_presets">Preset, profil, dan tile</string>
+    <string name="backup_section_presets_desc">Preset animasi, lebar, dan terminal, tile toggle, dan profil</string>
+    <string name="backup_section_app_lists">Daftar aplikasi</string>
+    <string name="backup_section_app_lists_desc">Daftar Auto Force-Stop, Permission Disabler, Close Apps, dan Mode Game</string>
+    <string name="backup_section_buttons">Pemetaan ulang tombol</string>
+    <string name="backup_section_buttons_desc">Aksi tombol daya dan volume</string>
+    <string name="backup_section_app_settings">Setelan aplikasi</string>
+    <string name="backup_section_app_settings_desc">Tema, peringatan baterai, aksi tangkapan layar, penyalin OTP, Live Updates, kartu NFC tersimpan, dan opsi lainnya</string>
 </resources>

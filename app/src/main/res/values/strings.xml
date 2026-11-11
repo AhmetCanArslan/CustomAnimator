@@ -2118,4 +2118,18 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="game_tuning_fps_summary">%1$s FPS cap</string>
     <string name="game_tuning_not_game">Android only allows resolution and FPS changes for apps marked as games, and this app is not.</string>
     <string name="premium_game_tuning_required">Per-game resolution and FPS need Premium.</string>
+    <string name="backup_section_notification_rules">Notification rules</string>
+    <string name="backup_section_notification_rules_desc">Rules, ignored notifications and the listener switch</string>
+    <string name="backup_section_notification_log">Notification log</string>
+    <string name="backup_section_notification_log_desc">Notifications recorded by your rules</string>
+    <string name="backup_section_shortcuts">Shortcuts</string>
+    <string name="backup_section_shortcuts_desc">Shortcuts you made, with their icons</string>
+    <string name="backup_section_presets">Presets, profiles and tiles</string>
+    <string name="backup_section_presets_desc">Animation, width and terminal presets, toggle tiles and profiles</string>
+    <string name="backup_section_app_lists">App lists</string>
+    <string name="backup_section_app_lists_desc">Auto Force-Stop, Permission Disabler, Close Apps and Game Mode lists</string>
+    <string name="backup_section_buttons">Button remapping</string>
+    <string name="backup_section_buttons_desc">Power and volume button actions</string>
+    <string name="backup_section_app_settings">App settings</string>
+    <string name="backup_section_app_settings_desc">Theme, battery alerts, screenshot actions, OTP copier, Live Updates, saved NFC cards and other options</string>
 </resources>

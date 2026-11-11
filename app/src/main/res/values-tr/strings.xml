@@ -2075,4 +2075,18 @@ Animatör Süresi: %3$.2f</string>
     <string name="game_tuning_fps_summary">%1$s FPS sınırı</string>
     <string name="game_tuning_not_game">Android çözünürlük ve FPS değişikliğine yalnızca oyun olarak işaretlenmiş uygulamalarda izin verir; bu uygulama oyun olarak işaretli değil.</string>
     <string name="premium_game_tuning_required">Oyun başına çözünürlük ve FPS için Premium gerekir.</string>
+    <string name="backup_section_notification_rules">Bildirim kuralları</string>
+    <string name="backup_section_notification_rules_desc">Kurallar, yok sayılan bildirimler ve dinleyici anahtarı</string>
+    <string name="backup_section_notification_log">Bildirim kaydı</string>
+    <string name="backup_section_notification_log_desc">Kurallarınızın kaydettiği bildirimler</string>
+    <string name="backup_section_shortcuts">Kısayollar</string>
+    <string name="backup_section_shortcuts_desc">Oluşturduğunuz kısayollar ve ikonları</string>
+    <string name="backup_section_presets">Hazır ayarlar, profiller ve tile\'lar</string>
+    <string name="backup_section_presets_desc">Animasyon, genişlik ve terminal hazır ayarları, toggle tile\'lar ve profiller</string>
+    <string name="backup_section_app_lists">Uygulama listeleri</string>
+    <string name="backup_section_app_lists_desc">Otomatik Durdurma, İzin Devre Dışı Bırakıcı, Close Apps ve Oyun Modu listeleri</string>
+    <string name="backup_section_buttons">Tuş atama</string>
+    <string name="backup_section_buttons_desc">Güç ve ses tuşu eylemleri</string>
+    <string name="backup_section_app_settings">Uygulama ayarları</string>
+    <string name="backup_section_app_settings_desc">Tema, pil uyarıları, ekran görüntüsü işlemleri, OTP kopyalayıcı, Live Updates, kayıtlı NFC kartları ve diğer seçenekler</string>
 </resources>

@@ -2069,4 +2069,18 @@
     <string name="game_tuning_fps_summary">Ограничение %1$s FPS</string>
     <string name="game_tuning_not_game">Android разрешает менять разрешение и FPS только у приложений, отмеченных как игры, а это приложение к ним не относится.</string>
     <string name="premium_game_tuning_required">Разрешение и FPS для каждой игры доступны в Premium.</string>
+    <string name="backup_section_notification_rules">Правила уведомлений</string>
+    <string name="backup_section_notification_rules_desc">Правила, игнорируемые уведомления и переключатель службы</string>
+    <string name="backup_section_notification_log">Журнал уведомлений</string>
+    <string name="backup_section_notification_log_desc">Уведомления, записанные вашими правилами</string>
+    <string name="backup_section_shortcuts">Ярлыки</string>
+    <string name="backup_section_shortcuts_desc">Созданные вами ярлыки вместе со значками</string>
+    <string name="backup_section_presets">Пресеты, профили и плитки</string>
+    <string name="backup_section_presets_desc">Пресеты анимации, ширины и терминала, плитки-переключатели и профили</string>
+    <string name="backup_section_app_lists">Списки приложений</string>
+    <string name="backup_section_app_lists_desc">Списки автоостановки, отключения разрешений, закрытия приложений и игрового режима</string>
+    <string name="backup_section_buttons">Переназначение кнопок</string>
+    <string name="backup_section_buttons_desc">Действия кнопки питания и кнопок громкости</string>
+    <string name="backup_section_app_settings">Настройки приложения</string>
+    <string name="backup_section_app_settings_desc">Тема, оповещения батареи, действия со скриншотами, копирование OTP, Live Updates, сохранённые NFC-карты и другие параметры</string>
 </resources>
