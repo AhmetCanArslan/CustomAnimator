@@ -1,5 +1,6 @@
 package com.arslan.customanimator
 
+import com.arslan.customanimator.utils.PremiumLimits
 import android.content.res.Resources
 import android.text.format.Formatter
 import android.widget.Toast
@@ -161,7 +162,7 @@ fun ApkInstallerScreen(
             item {
                 Spacer(modifier = Modifier.height(16.dp))
                 Button(
-                    onClick = { selected?.let(install) },
+                    onClick = { selected?.let { app -> runWithUseLimit(context, PremiumLimits.Limited.APK_INSTALLER) { install(app) } } },
                     enabled = hasShizukuPermission && selected != null && busyMessageRes == null,
                     modifier = Modifier.fillMaxWidth(),
                     shapes = ButtonDefaults.shapes()
