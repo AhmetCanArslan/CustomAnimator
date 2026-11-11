@@ -38,3 +38,48 @@ data class IgnoreRule(
     @SerializedName("blocksNotification")
     val blocksNotification: Boolean = false
 ) : Parcelable
+
+val IgnoreRule.titlePattern: String
+    get() = if (type == IgnoreType.TITLE || type == IgnoreType.TITLE_AND_BODY) matchValue.orEmpty() else ""
+
+val IgnoreRule.titleIsRegex: Boolean
+    get() = titlePattern.isNotEmpty() && isRegex
+
+val IgnoreRule.bodyPattern: String
+    get() = when (type) {
+        IgnoreType.BODY -> matchValue.orEmpty()
+        IgnoreType.TITLE_AND_BODY -> matchValue2.orEmpty()
+        else -> ""
+    }
+
+val IgnoreRule.bodyIsRegex: Boolean
+    get() = if (type == IgnoreType.BODY) isRegex else type == IgnoreType.TITLE_AND_BODY && isRegex2
+
+fun IgnoreRule.withPatterns(title: String, titleRegex: Boolean, body: String, bodyRegex: Boolean): IgnoreRule {
+    val titleValue = title.trim()
+    val bodyValue = body.trim()
+    return when {
+        titleValue.isNotEmpty() && bodyValue.isNotEmpty() -> copy(
+            type = IgnoreType.TITLE_AND_BODY,
+            matchValue = titleValue,
+            isRegex = titleRegex,
+            matchValue2 = bodyValue,
+            isRegex2 = bodyRegex
+        )
+        titleValue.isNotEmpty() -> copy(
+            type = IgnoreType.TITLE,
+            matchValue = titleValue,
+            isRegex = titleRegex,
+            matchValue2 = null,
+            isRegex2 = false
+        )
+        bodyValue.isNotEmpty() -> copy(
+            type = IgnoreType.BODY,
+            matchValue = bodyValue,
+            isRegex = bodyRegex,
+            matchValue2 = null,
+            isRegex2 = false
+        )
+        else -> copy(type = IgnoreType.APP, matchValue = null, isRegex = false, matchValue2 = null, isRegex2 = false)
+    }
+}

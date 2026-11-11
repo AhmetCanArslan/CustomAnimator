@@ -3,6 +3,11 @@ package com.arslan.customanimator.notify
 import com.arslan.customanimator.notify.data.IgnoreMatcher
 import com.arslan.customanimator.notify.data.IgnoreRule
 import com.arslan.customanimator.notify.data.IgnoreType
+import com.arslan.customanimator.notify.data.bodyIsRegex
+import com.arslan.customanimator.notify.data.bodyPattern
+import com.arslan.customanimator.notify.data.titleIsRegex
+import com.arslan.customanimator.notify.data.titlePattern
+import com.arslan.customanimator.notify.data.withPatterns
 import com.arslan.customanimator.notify.data.NotificationRule
 import com.arslan.customanimator.notify.data.RuleMatcher
 import org.junit.Assert.assertEquals
@@ -117,5 +122,28 @@ class NotificationMatchingTest {
     fun blankMatchValuesNeverIgnoreEverything() {
         val blank = IgnoreRule(type = IgnoreType.TITLE, packageName = "com.example.chat", matchValue = "")
         assertFalse(IgnoreMatcher.matches(blank, "com.example.chat", "whatever", ""))
+    }
+
+    @Test
+    fun filterPatternsPickTheRuleTypeAndRoundTrip() {
+        val base = IgnoreRule(type = IgnoreType.APP, packageName = "com.example.chat")
+
+        val bodyOnly = base.withPatterns("  ", true, " sale ", true)
+        assertEquals(IgnoreType.BODY, bodyOnly.type)
+        assertEquals("", bodyOnly.titlePattern)
+        assertEquals("sale", bodyOnly.bodyPattern)
+        assertTrue(bodyOnly.bodyIsRegex)
+        assertFalse(bodyOnly.titleIsRegex)
+
+        val both = bodyOnly.withPatterns("Promo", false, "\\d+ off", true)
+        assertEquals(IgnoreType.TITLE_AND_BODY, both.type)
+        assertEquals("Promo", both.titlePattern)
+        assertEquals("\\d+ off", both.bodyPattern)
+        assertTrue(both.bodyIsRegex)
+
+        val cleared = both.withPatterns("", false, "", false)
+        assertEquals(IgnoreType.APP, cleared.type)
+        assertEquals(both.id, cleared.id)
+        assertTrue(IgnoreMatcher.matches(cleared, "com.example.chat", "x", "y"))
     }
 }
