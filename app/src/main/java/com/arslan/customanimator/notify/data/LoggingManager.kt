@@ -106,16 +106,32 @@ class LoggingManager private constructor(context: Context) {
         persist()
     }
 
+    @Synchronized
+    fun reload() {
+        pendingPersist?.cancel()
+        pendingPersist = null
+        entries.clear()
+        entries.addAll(loadFromPrefs())
+    }
+
     private fun persist() {
         pendingPersist?.cancel()
         pendingPersist = null
         write()
     }
 
-    private fun write() {
-        val json = gson.toJson(entries)
-        prefs.edit().putString(LOG_ENTRIES_KEY, json).apply()
+    @Synchronized
+    fun persistNow() {
+        pendingPersist?.cancel()
+        pendingPersist = null
+        entriesEditor().commit()
     }
+
+    private fun write() {
+        entriesEditor().apply()
+    }
+
+    private fun entriesEditor() = prefs.edit().putString(LOG_ENTRIES_KEY, gson.toJson(entries))
 
     private fun loadFromPrefs(): MutableList<LogEntry> {
         val json = prefs.getString(LOG_ENTRIES_KEY, null) ?: return mutableListOf()
