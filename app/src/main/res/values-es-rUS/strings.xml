@@ -2057,4 +2057,13 @@ Duración del Animador: %3$.2f</string>
     <string name="nfc_tools_result_auth_failed">Contraseña incorrecta</string>
     <string name="nfc_tools_result_invalid">Entrada no válida</string>
     <string name="nfc_tools_result_failed">Falló. Mantén la etiqueta quieta e inténtalo de nuevo</string>
+    <string name="game_tuning_title">Resolución y FPS</string>
+    <string name="game_tuning_subtitle">Se usa mientras el Modo Juego está activo. Una resolución menor y un límite de FPS alivian la GPU, así el juego se mantiene más fresco y estable. Reinicia el juego si ya está abierto.</string>
+    <string name="game_tuning_resolution">Resolución</string>
+    <string name="game_tuning_fps">Límite de FPS</string>
+    <string name="game_tuning_off">Desactivado</string>
+    <string name="game_tuning_percent">%1$d %%</string>
+    <string name="game_tuning_scale_summary">Resolución %1$d %%</string>
+    <string name="game_tuning_fps_summary">Límite de %1$s FPS</string>
+    <string name="game_tuning_not_game">Android solo permite cambiar la resolución y los FPS en apps marcadas como juegos, y esta app no lo está.</string>
 </resources>

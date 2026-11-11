@@ -2059,4 +2059,13 @@
     <string name="nfc_tools_result_auth_failed">Неверный пароль</string>
     <string name="nfc_tools_result_invalid">Неверный ввод</string>
     <string name="nfc_tools_result_failed">Не удалось. Держите метку неподвижно и повторите</string>
+    <string name="game_tuning_title">Разрешение и FPS</string>
+    <string name="game_tuning_subtitle">Используется, пока включён игровой режим. Пониженное разрешение и ограничение FPS снижают нагрузку на GPU, игра греется меньше и работает стабильнее. Перезапустите игру, если она уже открыта.</string>
+    <string name="game_tuning_resolution">Разрешение</string>
+    <string name="game_tuning_fps">Ограничение FPS</string>
+    <string name="game_tuning_off">Выкл.</string>
+    <string name="game_tuning_percent">%1$d%%</string>
+    <string name="game_tuning_scale_summary">Разрешение %1$d%%</string>
+    <string name="game_tuning_fps_summary">Ограничение %1$s FPS</string>
+    <string name="game_tuning_not_game">Android разрешает менять разрешение и FPS только у приложений, отмеченных как игры, а это приложение к ним не относится.</string>
 </resources>

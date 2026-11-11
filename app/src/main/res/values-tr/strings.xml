@@ -2065,4 +2065,13 @@ Animatör Süresi: %3$.2f</string>
     <string name="nfc_tools_result_auth_failed">Yanlış şifre</string>
     <string name="nfc_tools_result_invalid">Geçersiz giriş</string>
     <string name="nfc_tools_result_failed">Başarısız. Etiketi sabit tutup tekrar deneyin</string>
+    <string name="game_tuning_title">Çözünürlük ve FPS</string>
+    <string name="game_tuning_subtitle">Oyun Modu açıkken kullanılır. Düşük çözünürlük ve kare hızı sınırı GPU yükünü azaltır, oyun daha serin ve daha kararlı çalışır. Oyun zaten açıksa yeniden başlatın.</string>
+    <string name="game_tuning_resolution">Çözünürlük</string>
+    <string name="game_tuning_fps">Kare hızı sınırı</string>
+    <string name="game_tuning_off">Kapalı</string>
+    <string name="game_tuning_percent">%%%1$d</string>
+    <string name="game_tuning_scale_summary">Çözünürlük %%%1$d</string>
+    <string name="game_tuning_fps_summary">%1$s FPS sınırı</string>
+    <string name="game_tuning_not_game">Android çözünürlük ve FPS değişikliğine yalnızca oyun olarak işaretlenmiş uygulamalarda izin verir; bu uygulama oyun olarak işaretli değil.</string>
 </resources>

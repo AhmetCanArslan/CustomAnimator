@@ -2077,4 +2077,13 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="nfc_tools_result_auth_failed">Password errata</string>
     <string name="nfc_tools_result_invalid">Valore non valido</string>
     <string name="nfc_tools_result_failed">Non riuscito. Tieni fermo il tag e riprova</string>
+    <string name="game_tuning_title">Risoluzione e FPS</string>
+    <string name="game_tuning_subtitle">Usato mentre la Modalità gioco è attiva. Una risoluzione più bassa e un limite di FPS alleggeriscono la GPU, così il gioco resta più fresco e stabile. Riavvia il gioco se è già aperto.</string>
+    <string name="game_tuning_resolution">Risoluzione</string>
+    <string name="game_tuning_fps">Limite FPS</string>
+    <string name="game_tuning_off">Disattivato</string>
+    <string name="game_tuning_percent">%1$d%%</string>
+    <string name="game_tuning_scale_summary">Risoluzione %1$d%%</string>
+    <string name="game_tuning_fps_summary">Limite %1$s FPS</string>
+    <string name="game_tuning_not_game">Android consente di cambiare risoluzione e FPS solo per le app contrassegnate come giochi, e questa app non lo è.</string>
 </resources>

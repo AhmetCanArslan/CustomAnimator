@@ -2096,4 +2096,13 @@
     <string name="nfc_tools_result_auth_failed">كلمة مرور خاطئة</string>
     <string name="nfc_tools_result_invalid">إدخال غير صالح</string>
     <string name="nfc_tools_result_failed">فشل. أبقِ البطاقة ثابتة وحاول مرة أخرى</string>
+    <string name="game_tuning_title">الدقة ومعدل الإطارات</string>
+    <string name="game_tuning_subtitle">يُستخدم أثناء تشغيل وضع الألعاب. تخفيض الدقة وتحديد معدل الإطارات يخففان الحمل عن المعالج الرسومي، فتعمل اللعبة بحرارة أقل وثبات أكبر. أعد تشغيل اللعبة إن كانت مفتوحة.</string>
+    <string name="game_tuning_resolution">الدقة</string>
+    <string name="game_tuning_fps">حد معدل الإطارات</string>
+    <string name="game_tuning_off">إيقاف</string>
+    <string name="game_tuning_percent">%1$d%%</string>
+    <string name="game_tuning_scale_summary">الدقة %1$d%%</string>
+    <string name="game_tuning_fps_summary">حد %1$s إطار/ث</string>
+    <string name="game_tuning_not_game">يسمح Android بتغيير الدقة ومعدل الإطارات فقط للتطبيقات المصنفة كألعاب، وهذا التطبيق ليس كذلك.</string>
 </resources>

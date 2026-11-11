@@ -2057,4 +2057,13 @@ Tagal ng Animator: %3$.2f</string>
     <string name="nfc_tools_result_auth_failed">Maling password</string>
     <string name="nfc_tools_result_invalid">Hindi wastong input</string>
     <string name="nfc_tools_result_failed">Nabigo. Panatilihing hindi gumagalaw ang tag at subukang muli</string>
+    <string name="game_tuning_title">Resolution at FPS</string>
+    <string name="game_tuning_subtitle">Ginagamit habang naka-on ang Game Mode. Ang mas mababang resolution at limit sa frame rate ay nagpapagaan sa GPU, kaya mas malamig at mas steady ang laro. I-restart ang laro kung bukas na ito.</string>
+    <string name="game_tuning_resolution">Resolution</string>
+    <string name="game_tuning_fps">Limit sa frame rate</string>
+    <string name="game_tuning_off">Off</string>
+    <string name="game_tuning_percent">%1$d%%</string>
+    <string name="game_tuning_scale_summary">Resolution %1$d%%</string>
+    <string name="game_tuning_fps_summary">Limit na %1$s FPS</string>
+    <string name="game_tuning_not_game">Pinapayagan lang ng Android ang pagbabago ng resolution at FPS sa mga app na naka-mark bilang laro, at hindi ganoon ang app na ito.</string>
 </resources>

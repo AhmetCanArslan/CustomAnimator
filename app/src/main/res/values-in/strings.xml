@@ -2057,4 +2057,13 @@ Durasi Animator: %3$.2f</string>
     <string name="nfc_tools_result_auth_failed">Kata sandi salah</string>
     <string name="nfc_tools_result_invalid">Input tidak valid</string>
     <string name="nfc_tools_result_failed">Gagal. Tahan tag tetap diam dan coba lagi</string>
+    <string name="game_tuning_title">Resolusi dan FPS</string>
+    <string name="game_tuning_subtitle">Digunakan saat Mode Game aktif. Resolusi lebih rendah dan batas frame rate meringankan beban GPU, sehingga game lebih dingin dan stabil. Mulai ulang game jika sudah terbuka.</string>
+    <string name="game_tuning_resolution">Resolusi</string>
+    <string name="game_tuning_fps">Batas frame rate</string>
+    <string name="game_tuning_off">Mati</string>
+    <string name="game_tuning_percent">%1$d%%</string>
+    <string name="game_tuning_scale_summary">Resolusi %1$d%%</string>
+    <string name="game_tuning_fps_summary">Batas %1$s FPS</string>
+    <string name="game_tuning_not_game">Android hanya mengizinkan perubahan resolusi dan FPS untuk aplikasi yang ditandai sebagai game, dan aplikasi ini tidak.</string>
 </resources>

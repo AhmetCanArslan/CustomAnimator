@@ -2108,4 +2108,13 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="nfc_tools_result_auth_failed">Wrong password</string>
     <string name="nfc_tools_result_invalid">Invalid input</string>
     <string name="nfc_tools_result_failed">Failed. Keep the tag still and try again</string>
+    <string name="game_tuning_title">Resolution and FPS</string>
+    <string name="game_tuning_subtitle">Used while Game Mode is on. A lower resolution and a frame rate cap take load off the GPU, so the game runs cooler and steadier. Restart the game if it is already open.</string>
+    <string name="game_tuning_resolution">Resolution</string>
+    <string name="game_tuning_fps">Frame rate cap</string>
+    <string name="game_tuning_off">Off</string>
+    <string name="game_tuning_percent">%1$d%%</string>
+    <string name="game_tuning_scale_summary">Resolution %1$d%%</string>
+    <string name="game_tuning_fps_summary">%1$s FPS cap</string>
+    <string name="game_tuning_not_game">Android only allows resolution and FPS changes for apps marked as games, and this app is not.</string>
 </resources>
