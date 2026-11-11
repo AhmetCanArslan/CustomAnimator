@@ -1956,6 +1956,7 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
     }
 
     PremiumPromptDialog(enabled = !showRateDialog)
+    PremiumPaywall.Host()
 
     if (showRateDialog) {
         AlertDialog(

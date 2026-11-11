@@ -458,6 +458,17 @@ Duración del Animador: %3$.2f</string>
     <string name="premium_use_limit">Ya usaste tu uso gratis por ahora. Premium quita el límite.</string>
     <string name="premium_shortcut_limit">La versión gratis permite hasta %1$d accesos directos. Premium quita el límite.</string>
     <string name="premium_app_limit">La versión gratis permite hasta %1$d apps por función. Premium quita el límite.</string>
+    <string name="premium_paywall_title">Custom Animator Premium</string>
+    <string name="premium_paywall_subtitle">Pago único. Sin suscripción, tuyo para siempre.</string>
+    <string name="premium_paywall_buy">Desbloquear Premium</string>
+    <string name="premium_paywall_buy_price">Desbloquear por %1$s</string>
+    <string name="premium_feature_runs">Game Mode, Booster y Cleaner sin límites</string>
+    <string name="premium_feature_system_tools">Debloater y Activity Manager</string>
+    <string name="premium_feature_apk_tools">APK Extractor, APK Installer, Icon Changer y WhatsApp Cleaner</string>
+    <string name="premium_feature_per_app">Apps ilimitadas en cada función por app</string>
+    <string name="premium_feature_unlimited_items">Accesos directos y reglas de notificación ilimitados</string>
+    <string name="premium_feature_buttons">Reasignación de doble pulsación, triple pulsación y botones de volumen</string>
+    <string name="premium_feature_advanced">Editor de la base de datos de ajustes y pruebas de estado del dispositivo</string>
     <string name="premium_icon_limit">La versión gratis permite %1$d cambios de ícono. Premium quita el límite.</string>
     <string name="premium_button_required">La pulsación doble, triple y los botones de volumen requieren Premium.</string>
     <string name="premium_settings_database_required">El editor de la base de datos de ajustes requiere Premium.</string>
