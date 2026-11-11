@@ -469,7 +469,7 @@ Animatör Süresi: %3$.2f</string>
     <string name="premium_feature_per_app">Uygulamaya özel her özellikte sınırsız uygulama</string>
     <string name="premium_feature_unlimited_items">Sınırsız kısayol ve bildirim kuralı</string>
     <string name="premium_feature_buttons">Çift basma, üçlü basma ve ses tuşu atamaları</string>
-    <string name="premium_feature_advanced">Ayar veritabanı düzenleyicisi ve cihaz sağlığı testleri</string>
+    <string name="premium_feature_advanced">Ayar veritabanı düzenleyicisi, cihaz sağlığı testleri ve oyun başına çözünürlük ile FPS</string>
     <string name="premium_button_required">Çift basış, üçlü basış ve ses tuşları Premium gerektirir.</string>
     <string name="premium_settings_database_required">Ayar veritabanı düzenleyicisi Premium gerektirir.</string>
     <string name="fps_meter_hint">Sayacı sürükleyerek taşıyabilirsiniz. Katmanı kaldırmak için bunu kapatın.</string>
@@ -2074,4 +2074,5 @@ Animatör Süresi: %3$.2f</string>
     <string name="game_tuning_scale_summary">Çözünürlük %%%1$d</string>
     <string name="game_tuning_fps_summary">%1$s FPS sınırı</string>
     <string name="game_tuning_not_game">Android çözünürlük ve FPS değişikliğine yalnızca oyun olarak işaretlenmiş uygulamalarda izin verir; bu uygulama oyun olarak işaretli değil.</string>
+    <string name="premium_game_tuning_required">Oyun başına çözünürlük ve FPS için Premium gerekir.</string>
 </resources>

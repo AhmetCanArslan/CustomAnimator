@@ -469,7 +469,7 @@ Durasi Animator: %3$.2f</string>
     <string name="premium_feature_per_app">Aplikasi tanpa batas di setiap fitur per aplikasi</string>
     <string name="premium_feature_unlimited_items">Pintasan dan aturan notifikasi tanpa batas</string>
     <string name="premium_feature_buttons">Pemetaan ulang tekan dua kali, tekan tiga kali, dan tombol volume</string>
-    <string name="premium_feature_advanced">Editor database setelan dan tes kesehatan perangkat</string>
+    <string name="premium_feature_advanced">Editor database setelan, tes kesehatan perangkat, serta resolusi dan FPS per game</string>
     <string name="premium_button_required">Tekan dua kali, tiga kali, dan tombol volume memerlukan Premium.</string>
     <string name="premium_settings_database_required">Editor database pengaturan memerlukan Premium.</string>
     <string name="fps_meter_hint">Seret penghitung untuk memindahkannya. Matikan ini untuk menghapus overlay.</string>
@@ -2066,4 +2066,5 @@ Durasi Animator: %3$.2f</string>
     <string name="game_tuning_scale_summary">Resolusi %1$d%%</string>
     <string name="game_tuning_fps_summary">Batas %1$s FPS</string>
     <string name="game_tuning_not_game">Android hanya mengizinkan perubahan resolusi dan FPS untuk aplikasi yang ditandai sebagai game, dan aplikasi ini tidak.</string>
+    <string name="premium_game_tuning_required">Resolusi dan FPS per game memerlukan Premium.</string>
 </resources>

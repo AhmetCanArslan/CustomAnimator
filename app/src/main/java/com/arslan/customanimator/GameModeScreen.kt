@@ -245,7 +245,13 @@ fun GameModeScreenContent(
             app = app,
             tuning = tunings[app.packageName] ?: GameTuningManager.Tuning(),
             enabled = hasShizukuPermission,
-            onTuningChange = { tuning -> onTuningChange(app.packageName, tuning) },
+            onTuningChange = { tuning ->
+                if (tuning.isEmpty) {
+                    onTuningChange(app.packageName, tuning)
+                } else {
+                    runWithPremium(context, R.string.premium_game_tuning_required) { onTuningChange(app.packageName, tuning) }
+                }
+            },
             onDismiss = { tuningApp = null }
         )
     }

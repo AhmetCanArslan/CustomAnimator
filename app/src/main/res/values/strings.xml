@@ -687,7 +687,7 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="premium_feature_per_app">Unlimited apps in every per-app feature</string>
     <string name="premium_feature_unlimited_items">Unlimited shortcuts and notification rules</string>
     <string name="premium_feature_buttons">Double press, triple press and volume key remapping</string>
-    <string name="premium_feature_advanced">Settings database editor and device health tests</string>
+    <string name="premium_feature_advanced">Settings database editor, device health tests and per-game resolution and FPS</string>
     <string name="premium_button_required">Double press, triple press and volume buttons need Premium.</string>
     <string name="premium_settings_database_required">The settings database editor needs Premium.</string>
     <string name="sound_tile_label">Sound</string>
@@ -2117,4 +2117,5 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="game_tuning_scale_summary">Resolution %1$d%%</string>
     <string name="game_tuning_fps_summary">%1$s FPS cap</string>
     <string name="game_tuning_not_game">Android only allows resolution and FPS changes for apps marked as games, and this app is not.</string>
+    <string name="premium_game_tuning_required">Per-game resolution and FPS need Premium.</string>
 </resources>

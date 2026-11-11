@@ -673,7 +673,7 @@
     <string name="premium_feature_per_app">تطبيقات غير محدودة في كل ميزة خاصة بالتطبيقات</string>
     <string name="premium_feature_unlimited_items">اختصارات وقواعد إشعارات غير محدودة</string>
     <string name="premium_feature_buttons">تعيين الضغط المزدوج والثلاثي وأزرار الصوت</string>
-    <string name="premium_feature_advanced">محرر قاعدة بيانات الإعدادات واختبارات صحة الجهاز</string>
+    <string name="premium_feature_advanced">محرر قاعدة بيانات الإعدادات واختبارات صحة الجهاز ودقة ومعدل إطارات لكل لعبة</string>
     <string name="premium_button_required">الضغط المزدوج والثلاثي وأزرار الصوت تتطلب النسخة المدفوعة.</string>
     <string name="premium_settings_database_required">محرر قاعدة بيانات الإعدادات يتطلب النسخة المدفوعة.</string>
     <string name="sound_tile_label">الصوت</string>
@@ -2105,4 +2105,5 @@
     <string name="game_tuning_scale_summary">الدقة %1$d%%</string>
     <string name="game_tuning_fps_summary">حد %1$s إطار/ث</string>
     <string name="game_tuning_not_game">يسمح Android بتغيير الدقة ومعدل الإطارات فقط للتطبيقات المصنفة كألعاب، وهذا التطبيق ليس كذلك.</string>
+    <string name="premium_game_tuning_required">تتطلب الدقة ومعدل الإطارات لكل لعبة الاشتراك المميز.</string>
 </resources>

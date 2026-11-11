@@ -469,7 +469,7 @@ Duración del Animador: %3$.2f</string>
     <string name="premium_feature_per_app">Apps ilimitadas en cada función por app</string>
     <string name="premium_feature_unlimited_items">Accesos directos y reglas de notificación ilimitados</string>
     <string name="premium_feature_buttons">Reasignación de doble pulsación, triple pulsación y botones de volumen</string>
-    <string name="premium_feature_advanced">Editor de la base de datos de ajustes y pruebas de estado del dispositivo</string>
+    <string name="premium_feature_advanced">Editor de la base de datos de ajustes, pruebas de estado del dispositivo y resolución y FPS por juego</string>
     <string name="premium_button_required">La pulsación doble, triple y los botones de volumen requieren Premium.</string>
     <string name="premium_settings_database_required">El editor de la base de datos de ajustes requiere Premium.</string>
     <string name="fps_meter_hint">Arrastra el contador para moverlo. Desactiva esto para quitar el indicador.</string>
@@ -2066,4 +2066,5 @@ Duración del Animador: %3$.2f</string>
     <string name="game_tuning_scale_summary">Resolución %1$d %%</string>
     <string name="game_tuning_fps_summary">Límite de %1$s FPS</string>
     <string name="game_tuning_not_game">Android solo permite cambiar la resolución y los FPS en apps marcadas como juegos, y esta app no lo está.</string>
+    <string name="premium_game_tuning_required">La resolución y los FPS por juego requieren Premium.</string>
 </resources>

@@ -469,7 +469,7 @@
     <string name="premium_feature_per_app">Неограниченное число приложений в каждой функции для приложений</string>
     <string name="premium_feature_unlimited_items">Неограниченные ярлыки и правила уведомлений</string>
     <string name="premium_feature_buttons">Двойное и тройное нажатие и переназначение кнопок громкости</string>
-    <string name="premium_feature_advanced">Редактор базы настроек и тесты состояния устройства</string>
+    <string name="premium_feature_advanced">Редактор базы настроек, тесты состояния устройства, разрешение и FPS для каждой игры</string>
     <string name="premium_button_required">Двойное и тройное нажатие и кнопки громкости требуют Premium.</string>
     <string name="premium_settings_database_required">Редактор базы данных настроек требует Premium.</string>
     <string name="fps_meter_hint">Перетащите счётчик, чтобы переместить его. Выключите, чтобы убрать наложение.</string>
@@ -2068,4 +2068,5 @@
     <string name="game_tuning_scale_summary">Разрешение %1$d%%</string>
     <string name="game_tuning_fps_summary">Ограничение %1$s FPS</string>
     <string name="game_tuning_not_game">Android разрешает менять разрешение и FPS только у приложений, отмеченных как игры, а это приложение к ним не относится.</string>
+    <string name="premium_game_tuning_required">Разрешение и FPS для каждой игры доступны в Premium.</string>
 </resources>
