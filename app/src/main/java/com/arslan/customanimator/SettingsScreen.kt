@@ -209,7 +209,7 @@ fun SettingsScreen(
                         description = premiumPrice?.let {
                             stringResource(R.string.premium_desc_price, it)
                         } ?: stringResource(R.string.premium_desc),
-                        onClick = { startPremiumPurchase(context) }
+                        onClick = { PremiumPaywall.show(null) }
                     )
                     SettingDivider()
                     ActionSettingRow(
