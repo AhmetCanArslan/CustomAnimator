@@ -158,6 +158,14 @@ class NoShizukuResilienceTest {
     }
 
     @Test
+    fun gameTuningRefusesChangesWithoutShizukuAndSavesNothing() {
+        val tuning = GameTuningManager.Tuning(scale = "0.75", fps = "60")
+        assertFalse(GameTuningManager.set(context, "com.example.game", tuning, gameModeActive = false))
+        assertTrue(GameTuningManager.getAll(context).isEmpty())
+        assertFalse(GameTuningManager.activate("com.example.game", tuning))
+    }
+
+    @Test
     fun threadingApplyIsANoOpWithoutShizuku() {
         val manager = AppThreadingManager(context)
         manager.getConfigs().keys.forEach { manager.setConfig(it, AppThreadingConfig()) }

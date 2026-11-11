@@ -30,6 +30,22 @@ class PrefsManagersTest {
     }
 
     @Test
+    fun gameTuningReadsValidEntriesAndDropsCorruptOnes() {
+        context.getSharedPreferences("game_tuning", Context.MODE_PRIVATE).edit()
+            .putString("com.example.both", "0.75,60")
+            .putString("com.example.fps", ",45")
+            .putString("com.example.corrupt", "2.5,999")
+            .putInt("com.example.wrong_type", 3)
+            .commit()
+
+        val tunings = GameTuningManager.getAll(context)
+
+        assertEquals(GameTuningManager.Tuning(scale = "0.75", fps = "60"), tunings["com.example.both"])
+        assertEquals(GameTuningManager.Tuning(fps = "45"), tunings["com.example.fps"])
+        assertEquals(setOf("com.example.both", "com.example.fps"), tunings.keys)
+    }
+
+    @Test
     fun infoNoticeStartsVisibleAndStaysDismissed() {
         assertFalse(InfoNoticeManager.isDismissed(context, "game_mode_info"))
         InfoNoticeManager.dismiss(context, "game_mode_info")
