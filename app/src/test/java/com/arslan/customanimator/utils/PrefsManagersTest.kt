@@ -223,13 +223,14 @@ class PrefsManagersTest {
         assertTrue(json.contains("custom_animator_prefs"))
 
         SettingsManager.setInputMode(context, "slider")
-        assertTrue(BackupManager.importFromJson(context, json))
+        val backup = requireNotNull(BackupManager.parse(json))
+        assertTrue(BackupManager.restore(context, backup, backup.sections.toSet()))
         assertEquals("text", SettingsManager.getInputMode(context))
     }
 
     @Test
     fun backupRejectsGarbage() {
-        assertFalse(BackupManager.importFromJson(context, "definitely not json"))
+        assertNull(BackupManager.parse("definitely not json"))
     }
 
     @Test
