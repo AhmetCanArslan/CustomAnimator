@@ -779,6 +779,8 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="pn_filters">Filtri</string>
     <string name="pn_filters_desc">%1$d filtri, %2$d rimuovono le notifiche</string>
     <string name="pn_filter_add">Aggiungi filtro</string>
+    <string name="pn_filter_intro">Un filtro intercetta le notifiche di un\'app. Le notifiche intercettate non compaiono nella cronologia e non attivano le tue regole. Scegli tu se devono sparire anche dall\'area notifiche.</string>
+    <string name="pn_filters_empty">Ancora nessun filtro. Tocca Aggiungi filtro oppure l\'icona del filtro su una notifica nella cronologia.</string>
     <string name="pn_filter_new_title">Nuovo filtro</string>
     <string name="pn_filter_edit_title">Modifica filtro</string>
     <string name="pn_filter_fields_hint">Inserisci un titolo, un testo o entrambi per intercettare solo alcune notifiche. Lasciali vuoti per intercettare tutte le notifiche di quest\'app.</string>
@@ -792,6 +794,9 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="pn_filter_action_dismiss">Rimuovila</string>
     <string name="pn_filter_action_keep_desc">La notifica resta visibile nell\'area notifiche. Viene solo esclusa dalla cronologia e dalle tue regole.</string>
     <string name="pn_filter_action_dismiss_desc">La notifica viene rimossa anche dall\'area notifiche. Le notifiche in corso non possono essere rimosse.</string>
+    <string name="pn_filter_all">Tutte le notifiche</string>
+    <string name="pn_filter_pill_hidden">Nell\'area</string>
+    <string name="pn_filter_pill_dismissed">Rimossa</string>
     <string name="pn_filter_from_log_cd">Filtra notifiche come questa</string>
     <string name="pn_filter_pick_app">Scegli un\'app</string>
     <string name="pn_filter_block">Rimuovi notifica</string>

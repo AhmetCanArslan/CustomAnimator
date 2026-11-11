@@ -803,6 +803,8 @@
     <string name="pn_filters">الفلاتر</string>
     <string name="pn_filters_desc">%1$d فلاتر، %2$d منها تزيل الإشعارات</string>
     <string name="pn_filter_add">إضافة فلتر</string>
+    <string name="pn_filter_intro">يلتقط الفلتر إشعارات تطبيق واحد. لا تظهر الإشعارات الملتقطة في السجل ولا تُشغّل قواعدك. أنت تختار ما إذا كانت ستختفي أيضًا من لوحة الإشعارات.</string>
+    <string name="pn_filters_empty">لا توجد فلاتر بعد. اضغط على إضافة فلتر، أو اضغط على أيقونة الفلتر في أحد الإشعارات في السجل.</string>
     <string name="pn_filter_new_title">فلتر جديد</string>
     <string name="pn_filter_edit_title">تعديل الفلتر</string>
     <string name="pn_filter_fields_hint">املأ العنوان أو النص أو كليهما لالتقاط بعض الإشعارات فقط. اتركهما فارغين لالتقاط كل إشعارات هذا التطبيق.</string>
@@ -816,6 +818,9 @@
     <string name="pn_filter_action_dismiss">أزله</string>
     <string name="pn_filter_action_keep_desc">يبقى الإشعار ظاهرًا في اللوحة، لكنه يُستبعد من السجل ومن قواعدك.</string>
     <string name="pn_filter_action_dismiss_desc">يُزال الإشعار من اللوحة أيضًا. لا يمكن إزالة الإشعارات المستمرة.</string>
+    <string name="pn_filter_all">كل الإشعارات</string>
+    <string name="pn_filter_pill_hidden">في اللوحة</string>
+    <string name="pn_filter_pill_dismissed">يُزال</string>
     <string name="pn_filter_from_log_cd">فلترة الإشعارات المشابهة</string>
     <string name="pn_filter_pick_app">اختر تطبيقًا</string>
     <string name="pn_filter_block">إزالة الإشعار</string>

@@ -759,6 +759,8 @@
     <string name="pn_filters">Фильтры</string>
     <string name="pn_filters_desc">Фильтров: %1$d, убирают уведомления: %2$d</string>
     <string name="pn_filter_add">Добавить фильтр</string>
+    <string name="pn_filter_intro">Фильтр перехватывает уведомления одного приложения. Перехваченные уведомления не попадают в историю и не запускают ваши правила. Вы сами решаете, убирать ли их и из шторки уведомлений.</string>
+    <string name="pn_filters_empty">Фильтров пока нет. Нажмите «Добавить фильтр» или значок фильтра у уведомления в истории.</string>
     <string name="pn_filter_new_title">Новый фильтр</string>
     <string name="pn_filter_edit_title">Изменить фильтр</string>
     <string name="pn_filter_fields_hint">Укажите заголовок, текст или оба, чтобы перехватывать только некоторые уведомления. Оставьте оба поля пустыми, чтобы перехватывать все уведомления этого приложения.</string>
@@ -772,6 +774,9 @@
     <string name="pn_filter_action_dismiss">Убрать</string>
     <string name="pn_filter_action_keep_desc">Уведомление остаётся в шторке. Оно лишь исключается из истории и ваших правил.</string>
     <string name="pn_filter_action_dismiss_desc">Уведомление также убирается из шторки. Постоянные уведомления убрать нельзя.</string>
+    <string name="pn_filter_all">Все уведомления</string>
+    <string name="pn_filter_pill_hidden">В шторке</string>
+    <string name="pn_filter_pill_dismissed">Убирается</string>
     <string name="pn_filter_from_log_cd">Фильтровать похожие уведомления</string>
     <string name="pn_filter_pick_app">Выберите приложение</string>
     <string name="pn_filter_block">Убирать уведомление</string>

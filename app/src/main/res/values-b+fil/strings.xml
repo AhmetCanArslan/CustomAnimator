@@ -759,6 +759,8 @@ Tagal ng Animator: %3$.2f</string>
     <string name="pn_filters">Mga filter</string>
     <string name="pn_filters_desc">%1$d filter, %2$d ang nag-aalis ng notification</string>
     <string name="pn_filter_add">Magdagdag ng filter</string>
+    <string name="pn_filter_intro">Sinasalo ng filter ang mga notification mula sa isang app. Hindi lumalabas sa history ang mga nasalo at hindi nito pinapagana ang iyong mga rule. Ikaw ang pipili kung mawawala rin ang mga ito sa notification shade.</string>
+    <string name="pn_filters_empty">Wala pang filter. I-tap ang Magdagdag ng filter, o i-tap ang filter icon sa isang notification sa history.</string>
     <string name="pn_filter_new_title">Bagong filter</string>
     <string name="pn_filter_edit_title">I-edit ang filter</string>
     <string name="pn_filter_fields_hint">Maglagay ng title, text o pareho para saluhin lang ang ilang notification. Iwanang blangko ang dalawa para saluhin ang lahat ng notification mula sa app na ito.</string>
@@ -772,6 +774,9 @@ Tagal ng Animator: %3$.2f</string>
     <string name="pn_filter_action_dismiss">Alisin</string>
     <string name="pn_filter_action_keep_desc">Makikita pa rin ang notification sa shade. Hindi lang ito isasama sa history at sa iyong mga rule.</string>
     <string name="pn_filter_action_dismiss_desc">Aalisin din ang notification sa shade. Hindi maaalis ang mga ongoing notification.</string>
+    <string name="pn_filter_all">Lahat ng notification</string>
+    <string name="pn_filter_pill_hidden">Nasa shade</string>
+    <string name="pn_filter_pill_dismissed">Inaalis</string>
     <string name="pn_filter_from_log_cd">I-filter ang mga katulad na notification</string>
     <string name="pn_filter_pick_app">Pumili ng app</string>
     <string name="pn_filter_block">Alisin ang notification</string>

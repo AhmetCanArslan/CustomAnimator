@@ -759,6 +759,8 @@ Durasi Animator: %3$.2f</string>
     <string name="pn_filters">Filter</string>
     <string name="pn_filters_desc">%1$d filter, %2$d menghapus notifikasi</string>
     <string name="pn_filter_add">Tambah filter</string>
+    <string name="pn_filter_intro">Filter menangkap notifikasi dari satu aplikasi. Notifikasi yang tertangkap tidak muncul di riwayat dan tidak memicu aturan Anda. Anda memilih apakah notifikasi juga hilang dari panel notifikasi.</string>
+    <string name="pn_filters_empty">Belum ada filter. Ketuk Tambah filter, atau ketuk ikon filter pada notifikasi di riwayat.</string>
     <string name="pn_filter_new_title">Filter baru</string>
     <string name="pn_filter_edit_title">Edit filter</string>
     <string name="pn_filter_fields_hint">Isi judul, teks, atau keduanya untuk menangkap sebagian notifikasi saja. Kosongkan keduanya untuk menangkap semua notifikasi dari aplikasi ini.</string>
@@ -772,6 +774,9 @@ Durasi Animator: %3$.2f</string>
     <string name="pn_filter_action_dismiss">Tutup</string>
     <string name="pn_filter_action_keep_desc">Notifikasi tetap muncul di panel. Notifikasi hanya dikecualikan dari riwayat dan aturan Anda.</string>
     <string name="pn_filter_action_dismiss_desc">Notifikasi juga ditutup dari panel. Notifikasi yang sedang berlangsung tidak dapat ditutup.</string>
+    <string name="pn_filter_all">Semua notifikasi</string>
+    <string name="pn_filter_pill_hidden">Di panel</string>
+    <string name="pn_filter_pill_dismissed">Ditutup</string>
     <string name="pn_filter_from_log_cd">Filter notifikasi seperti ini</string>
     <string name="pn_filter_pick_app">Pilih aplikasi</string>
     <string name="pn_filter_block">Hapus notifikasi</string>

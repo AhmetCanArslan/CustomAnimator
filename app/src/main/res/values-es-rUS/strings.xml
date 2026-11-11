@@ -759,6 +759,8 @@ Duración del Animador: %3$.2f</string>
     <string name="pn_filters">Filtros</string>
     <string name="pn_filters_desc">%1$d filtros, %2$d quitan notificaciones</string>
     <string name="pn_filter_add">Agregar filtro</string>
+    <string name="pn_filter_intro">Un filtro atrapa las notificaciones de una app. Las notificaciones atrapadas no aparecen en el historial ni activan tus reglas. Tú eliges si también desaparecen del panel de notificaciones.</string>
+    <string name="pn_filters_empty">Aún no hay filtros. Toca Agregar filtro o toca el ícono de filtro en una notificación del historial.</string>
     <string name="pn_filter_new_title">Nuevo filtro</string>
     <string name="pn_filter_edit_title">Editar filtro</string>
     <string name="pn_filter_fields_hint">Escribe un título, un texto o ambos para atrapar solo algunas notificaciones. Déjalos vacíos para atrapar todas las notificaciones de esta app.</string>
@@ -772,6 +774,9 @@ Duración del Animador: %3$.2f</string>
     <string name="pn_filter_action_dismiss">Descartarla</string>
     <string name="pn_filter_action_keep_desc">La notificación sigue apareciendo en el panel. Solo se excluye del historial y de tus reglas.</string>
     <string name="pn_filter_action_dismiss_desc">La notificación también se descarta del panel. Las notificaciones en curso no se pueden descartar.</string>
+    <string name="pn_filter_all">Todas las notificaciones</string>
+    <string name="pn_filter_pill_hidden">En el panel</string>
+    <string name="pn_filter_pill_dismissed">Descartada</string>
     <string name="pn_filter_from_log_cd">Filtrar notificaciones como esta</string>
     <string name="pn_filter_pick_app">Elige una app</string>
     <string name="pn_filter_block">Quitar notificación</string>
