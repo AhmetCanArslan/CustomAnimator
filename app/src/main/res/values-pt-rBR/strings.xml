@@ -472,8 +472,6 @@ Duração do Animador: %3$.2f</string>
     <string name="premium_icon_limit">A versão grátis permite %1$d trocas de ícone. O Premium remove o limite.</string>
     <string name="premium_button_required">Toque duplo, triplo e botões de volume exigem Premium.</string>
     <string name="premium_settings_database_required">O editor do banco de dados de configurações exige Premium.</string>
-    <string name="premium_prompt_title">Compre o Premium para apoiar o desenvolvimento</string>
-    <string name="premium_prompt_message">O Custom Animator é feito e melhorado por um único desenvolvedor. O Premium libera todos os recursos sem limites e apoia diretamente o desenvolvimento.</string>
     <string name="fps_meter_hint">Arraste o contador para movê-lo. Desative para remover a sobreposição.</string>
     <string name="fps_overlay_value">%1$d FPS</string>
     <string name="fps_overlay_permission_needed">Permita a exibição sobre outros apps para mostrar o contador de FPS.</string>

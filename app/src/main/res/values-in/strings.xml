@@ -472,8 +472,6 @@ Durasi Animator: %3$.2f</string>
     <string name="premium_icon_limit">Versi gratis hanya mengizinkan %1$d kali ganti ikon. Premium menghapus batasnya.</string>
     <string name="premium_button_required">Tekan dua kali, tiga kali, dan tombol volume memerlukan Premium.</string>
     <string name="premium_settings_database_required">Editor database pengaturan memerlukan Premium.</string>
-    <string name="premium_prompt_title">Beli Premium untuk mendukung pengembangan</string>
-    <string name="premium_prompt_message">Custom Animator dibuat dan dikembangkan oleh satu pengembang. Premium membuka semua fitur tanpa batas dan mendukung pengembangan secara langsung.</string>
     <string name="fps_meter_hint">Seret penghitung untuk memindahkannya. Matikan ini untuk menghapus overlay.</string>
     <string name="fps_overlay_value">%1$d FPS</string>
     <string name="fps_overlay_permission_needed">Izinkan tampil di atas aplikasi lain untuk menampilkan meter FPS.</string>

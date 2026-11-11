@@ -472,8 +472,6 @@ Tagal ng Animator: %3$.2f</string>
     <string name="premium_icon_limit">Hanggang %1$d pagpapalit ng icon lang sa libreng bersyon. Inaalis ng Premium ang limitasyon.</string>
     <string name="premium_button_required">Kailangan ng Premium ang double press, triple press at volume button.</string>
     <string name="premium_settings_database_required">Kailangan ng Premium ang editor ng settings database.</string>
-    <string name="premium_prompt_title">Bumili ng Premium para suportahan ang pag-develop</string>
-    <string name="premium_prompt_message">Isang developer lang ang gumagawa at nagpapabuti sa Custom Animator. Inaalis ng Premium ang lahat ng limitasyon at direktang sumusuporta sa pag-develop.</string>
     <string name="fps_meter_hint">I-drag ang counter para ilipat ito. I-off ito para alisin ang overlay.</string>
     <string name="fps_overlay_value">%1$d FPS</string>
     <string name="fps_overlay_permission_needed">Payagan ang pagpapakita sa ibabaw ng ibang app para makita ang FPS meter.</string>

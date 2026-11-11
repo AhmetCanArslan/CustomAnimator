@@ -472,8 +472,6 @@
     <string name="premium_icon_limit">В бесплатной версии можно сменить значок %1$d раз. Premium снимает ограничение.</string>
     <string name="premium_button_required">Двойное и тройное нажатие и кнопки громкости требуют Premium.</string>
     <string name="premium_settings_database_required">Редактор базы данных настроек требует Premium.</string>
-    <string name="premium_prompt_title">Купите Premium, чтобы поддержать разработку</string>
-    <string name="premium_prompt_message">Custom Animator создаёт и улучшает один разработчик. Premium снимает все ограничения и напрямую поддерживает разработку.</string>
     <string name="fps_meter_hint">Перетащите счётчик, чтобы переместить его. Выключите, чтобы убрать наложение.</string>
     <string name="fps_overlay_value">%1$d FPS</string>
     <string name="fps_overlay_permission_needed">Разрешите наложение поверх других приложений, чтобы показать счётчик FPS.</string>

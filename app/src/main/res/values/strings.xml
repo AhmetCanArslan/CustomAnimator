@@ -690,8 +690,6 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="premium_icon_limit">The free version allows %1$d icon changes. Premium removes the limit.</string>
     <string name="premium_button_required">Double press, triple press and volume buttons need Premium.</string>
     <string name="premium_settings_database_required">The settings database editor needs Premium.</string>
-    <string name="premium_prompt_title">Buy Premium to help development</string>
-    <string name="premium_prompt_message">Custom Animator is built and improved by one developer. Premium unlocks every feature without limits and directly supports development.</string>
     <string name="sound_tile_label">Sound</string>
     <string name="sound_tile">Sound QS tile</string>
     <string name="sound_tile_desc">Quick Settings button for the volume panel or the media output picker</string>
