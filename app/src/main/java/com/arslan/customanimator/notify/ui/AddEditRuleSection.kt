@@ -15,6 +15,9 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
@@ -77,8 +80,9 @@ fun AddEditRuleSection(
         initialRule?.actions?.firstOrNull { it.type == RuleType.FLASH_SCREEN }
     }
 
-    LaunchedEffect(Unit) {
-        AppListManager.refresh(context)
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(lifecycleOwner) {
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) { AppListManager.refresh(context) }
     }
 
     val installedApps by AppListManager.installedApps.collectAsState()

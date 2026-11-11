@@ -22,6 +22,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import com.arslan.customanimator.data.InstalledAppInfo
 import com.arslan.customanimator.utils.AppIconBitmaps
 import com.arslan.customanimator.utils.InstalledAppsProvider
@@ -68,9 +71,12 @@ fun rememberAppListState(
     include: (InstalledAppInfo) -> Boolean = { true }
 ): AppListState {
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
     val state = remember { AppListState(include) }
     SideEffect { state.selectedPackages = selectedPackages }
-    LaunchedEffect(state) { state.reload(context) }
+    LaunchedEffect(state, lifecycleOwner) {
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) { state.reload(context) }
+    }
     return state
 }
 
