@@ -455,9 +455,9 @@ Animatör Süresi: %3$.2f</string>
     <string name="premium_restore_desc">Daha önce satın aldıysanız bu cihazda geri yükleyin</string>
     <string name="premium_restored">Satın alma geri yüklendi</string>
     <string name="premium_nothing_to_restore">Önceki bir satın alma bulunamadı</string>
-    <string name="premium_use_limit">Ücretsiz hakkını şimdilik kullandın. Premium sınırı kaldırır.</string>
     <string name="premium_shortcut_limit">Ücretsiz sürümde en fazla %1$d kısayol eklenebilir. Premium sınırı kaldırır.</string>
     <string name="premium_app_limit">Ücretsiz sürümde her özellik için en fazla %1$d uygulama eklenebilir. Premium sınırı kaldırır.</string>
+    <string name="premium_trial_used">Bu özelliğin %1$d ücretsiz deneme hakkının tamamını kullandın.</string>
     <string name="premium_paywall_title">Custom Animator Premium</string>
     <string name="premium_paywall_subtitle">Tek seferlik satın alma. Abonelik yok, sonsuza kadar senin.</string>
     <string name="premium_paywall_buy">Premium\'u aç</string>
@@ -469,7 +469,6 @@ Animatör Süresi: %3$.2f</string>
     <string name="premium_feature_unlimited_items">Sınırsız kısayol ve bildirim kuralı</string>
     <string name="premium_feature_buttons">Çift basma, üçlü basma ve ses tuşu atamaları</string>
     <string name="premium_feature_advanced">Ayar veritabanı düzenleyicisi ve cihaz sağlığı testleri</string>
-    <string name="premium_icon_limit">Ücretsiz sürümde en fazla %1$d ikon değişikliği yapılabilir. Premium sınırı kaldırır.</string>
     <string name="premium_button_required">Çift basış, üçlü basış ve ses tuşları Premium gerektirir.</string>
     <string name="premium_settings_database_required">Ayar veritabanı düzenleyicisi Premium gerektirir.</string>
     <string name="fps_meter_hint">Sayacı sürükleyerek taşıyabilirsiniz. Katmanı kaldırmak için bunu kapatın.</string>

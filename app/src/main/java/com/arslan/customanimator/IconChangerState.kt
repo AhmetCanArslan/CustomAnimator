@@ -87,7 +87,7 @@ internal class IconChangerState(private val context: Context, private val scope:
     }
 
     fun askToApply() {
-        runWithIconChangeLimit(context, ::checkAndConfirm)
+        runIfUsesLeft(context, PremiumLimits.Limited.ICON_CHANGER, ::checkAndConfirm)
     }
 
     private fun checkAndConfirm() {
@@ -133,14 +133,14 @@ internal class IconChangerState(private val context: Context, private val scope:
             progress = null
             toast(context.getString(outcome.messageRes()))
             if (outcome != IconChangerManager.Outcome.DONE) return@launch
-            if (!isPremiumNow()) PremiumLimits.recordIconChange(context)
+            recordUse(context, PremiumLimits.Limited.ICON_CHANGER)
             clearApp()
             installs++
         }
     }
 
     fun export() {
-        runWithIconChangeLimit(context, ::exportApk)
+        runIfUsesLeft(context, PremiumLimits.Limited.ICON_CHANGER, ::exportApk)
     }
 
     private fun exportApk() {

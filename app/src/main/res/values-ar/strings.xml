@@ -659,9 +659,9 @@
     <string name="premium_restore_desc">هل اشتريته بالفعل؟ استعده على هذا الجهاز</string>
     <string name="premium_restored">تمت استعادة الشراء</string>
     <string name="premium_nothing_to_restore">لم يتم العثور على شراء سابق</string>
-    <string name="premium_use_limit">استخدمت المحاولة المجانية حاليًا. النسخة المدفوعة تزيل الحد.</string>
     <string name="premium_shortcut_limit">تسمح النسخة المجانية بما يصل إلى %1$d اختصارات. النسخة المدفوعة تزيل الحد.</string>
     <string name="premium_app_limit">تسمح النسخة المجانية بما يصل إلى %1$d تطبيقات لكل ميزة. النسخة المدفوعة تزيل الحد.</string>
+    <string name="premium_trial_used">لقد استخدمت كل المحاولات المجانية لهذه الميزة (%1$d).</string>
     <string name="premium_paywall_title">Custom Animator Premium</string>
     <string name="premium_paywall_subtitle">شراء لمرة واحدة. بلا اشتراك، ملكك للأبد.</string>
     <string name="premium_paywall_buy">فتح Premium</string>
@@ -673,7 +673,6 @@
     <string name="premium_feature_unlimited_items">اختصارات وقواعد إشعارات غير محدودة</string>
     <string name="premium_feature_buttons">تعيين الضغط المزدوج والثلاثي وأزرار الصوت</string>
     <string name="premium_feature_advanced">محرر قاعدة بيانات الإعدادات واختبارات صحة الجهاز</string>
-    <string name="premium_icon_limit">تسمح النسخة المجانية بـ %1$d تغييرات للأيقونة. النسخة المدفوعة تزيل الحد.</string>
     <string name="premium_button_required">الضغط المزدوج والثلاثي وأزرار الصوت تتطلب النسخة المدفوعة.</string>
     <string name="premium_settings_database_required">محرر قاعدة بيانات الإعدادات يتطلب النسخة المدفوعة.</string>
     <string name="sound_tile_label">الصوت</string>

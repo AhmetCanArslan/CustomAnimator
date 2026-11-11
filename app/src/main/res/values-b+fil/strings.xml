@@ -455,9 +455,9 @@ Tagal ng Animator: %3$.2f</string>
     <string name="premium_restore_desc">Nabili mo na? Ibalik ito sa device na ito</string>
     <string name="premium_restored">Naibalik ang pagbili</string>
     <string name="premium_nothing_to_restore">Walang nakitang naunang pagbili</string>
-    <string name="premium_use_limit">Nagamit mo na ang libreng gamit para sa ngayon. Inaalis ng Premium ang limitasyon.</string>
     <string name="premium_shortcut_limit">Hanggang %1$d shortcut lang ang libre. Inaalis ng Premium ang limitasyon.</string>
     <string name="premium_app_limit">Hanggang %1$d app lang bawat feature sa libreng bersyon. Inaalis ng Premium ang limitasyon.</string>
+    <string name="premium_trial_used">Nagamit mo na ang lahat ng %1$d libreng subok ng feature na ito.</string>
     <string name="premium_paywall_title">Custom Animator Premium</string>
     <string name="premium_paywall_subtitle">Isang beses na bayad. Walang subscription, sa iyo na habambuhay.</string>
     <string name="premium_paywall_buy">I-unlock ang Premium</string>
@@ -469,7 +469,6 @@ Tagal ng Animator: %3$.2f</string>
     <string name="premium_feature_unlimited_items">Walang limitasyong shortcut at notification rule</string>
     <string name="premium_feature_buttons">Pag-remap ng double press, triple press at volume key</string>
     <string name="premium_feature_advanced">Settings database editor at mga device health test</string>
-    <string name="premium_icon_limit">Hanggang %1$d pagpapalit ng icon lang sa libreng bersyon. Inaalis ng Premium ang limitasyon.</string>
     <string name="premium_button_required">Kailangan ng Premium ang double press, triple press at volume button.</string>
     <string name="premium_settings_database_required">Kailangan ng Premium ang editor ng settings database.</string>
     <string name="fps_meter_hint">I-drag ang counter para ilipat ito. I-off ito para alisin ang overlay.</string>

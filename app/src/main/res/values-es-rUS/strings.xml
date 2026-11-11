@@ -455,9 +455,9 @@ Duración del Animador: %3$.2f</string>
     <string name="premium_restore_desc">¿Ya la compraste? Restáurala en este dispositivo</string>
     <string name="premium_restored">Compra restaurada</string>
     <string name="premium_nothing_to_restore">No se encontró ninguna compra anterior</string>
-    <string name="premium_use_limit">Ya usaste tu uso gratis por ahora. Premium quita el límite.</string>
     <string name="premium_shortcut_limit">La versión gratis permite hasta %1$d accesos directos. Premium quita el límite.</string>
     <string name="premium_app_limit">La versión gratis permite hasta %1$d apps por función. Premium quita el límite.</string>
+    <string name="premium_trial_used">Ya usaste los %1$d intentos gratuitos de esta función.</string>
     <string name="premium_paywall_title">Custom Animator Premium</string>
     <string name="premium_paywall_subtitle">Pago único. Sin suscripción, tuyo para siempre.</string>
     <string name="premium_paywall_buy">Desbloquear Premium</string>
@@ -469,7 +469,6 @@ Duración del Animador: %3$.2f</string>
     <string name="premium_feature_unlimited_items">Accesos directos y reglas de notificación ilimitados</string>
     <string name="premium_feature_buttons">Reasignación de doble pulsación, triple pulsación y botones de volumen</string>
     <string name="premium_feature_advanced">Editor de la base de datos de ajustes y pruebas de estado del dispositivo</string>
-    <string name="premium_icon_limit">La versión gratis permite %1$d cambios de ícono. Premium quita el límite.</string>
     <string name="premium_button_required">La pulsación doble, triple y los botones de volumen requieren Premium.</string>
     <string name="premium_settings_database_required">El editor de la base de datos de ajustes requiere Premium.</string>
     <string name="fps_meter_hint">Arrastra el contador para moverlo. Desactiva esto para quitar el indicador.</string>

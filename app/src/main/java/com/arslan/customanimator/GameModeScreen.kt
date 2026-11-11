@@ -117,7 +117,7 @@ fun GameModeScreenContent(
                         )
                         if (!isActive && gameModeLocked) {
                             Text(
-                                text = stringResource(R.string.premium_use_limit),
+                                text = stringResource(R.string.premium_trial_used, PremiumLimits.Limited.GAME_MODE.freeUses),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

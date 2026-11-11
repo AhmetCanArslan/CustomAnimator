@@ -15,21 +15,28 @@ private var useChanges by mutableIntStateOf(0)
 fun rememberUseLimitReached(feature: PremiumLimits.Limited): Boolean {
     val context = LocalContext.current
     val isPremium by rememberIsPremium()
-    return useChanges >= 0 && !isPremium && !PremiumLimits.isAvailable(context, feature)
+    return useChanges >= 0 && !isPremium && PremiumLimits.usesLeft(context, feature) == 0
 }
 
 fun runWithUseLimit(context: Context, feature: PremiumLimits.Limited, action: () -> Unit) {
-    if (isPremiumNow()) {
+    runIfUsesLeft(context, feature) {
+        recordUse(context, feature)
+        action()
+    }
+}
+
+fun runIfUsesLeft(context: Context, feature: PremiumLimits.Limited, action: () -> Unit) {
+    if (isPremiumNow() || PremiumLimits.usesLeft(context, feature) > 0) {
         action()
         return
     }
-    if (!PremiumLimits.isAvailable(context, feature)) {
-        PremiumPaywall.show(context.getString(R.string.premium_use_limit))
-        return
-    }
-    PremiumLimits.markUsed(context, feature)
+    PremiumPaywall.show(context.getString(R.string.premium_trial_used, feature.freeUses))
+}
+
+fun recordUse(context: Context, feature: PremiumLimits.Limited) {
+    if (isPremiumNow()) return
+    PremiumLimits.recordUse(context, feature)
     useChanges++
-    action()
 }
 
 fun runWithShortcutLimit(context: Context, shortcutCount: Int, action: () -> Unit) {
@@ -46,14 +53,6 @@ fun runWithAppLimit(context: Context, configuredPackages: Collection<String>, pa
         return
     }
     PremiumPaywall.show(context.getString(R.string.premium_app_limit, PremiumLimits.FREE_APPS))
-}
-
-fun runWithIconChangeLimit(context: Context, action: () -> Unit) {
-    if (isPremiumNow() || PremiumLimits.iconChangesLeft(context) > 0) {
-        action()
-        return
-    }
-    PremiumPaywall.show(context.getString(R.string.premium_icon_limit, PremiumLimits.FREE_ICON_CHANGES))
 }
 
 fun runWithButtonPremium(context: Context, alreadySet: Boolean, action: () -> Unit) {

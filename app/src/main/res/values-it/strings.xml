@@ -475,9 +475,9 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="premium_restore_desc">Lo hai già acquistato? Ripristinalo su questo dispositivo</string>
     <string name="premium_restored">Acquisto ripristinato</string>
     <string name="premium_nothing_to_restore">Nessun acquisto precedente trovato</string>
-    <string name="premium_use_limit">Hai già usato l\'uso gratuito per ora. Premium rimuove il limite.</string>
     <string name="premium_shortcut_limit">La versione gratuita consente fino a %1$d scorciatoie. Premium rimuove il limite.</string>
     <string name="premium_app_limit">La versione gratuita consente fino a %1$d app per funzione. Premium rimuove il limite.</string>
+    <string name="premium_trial_used">Hai usato tutti i %1$d tentativi gratuiti di questa funzione.</string>
     <string name="premium_paywall_title">Custom Animator Premium</string>
     <string name="premium_paywall_subtitle">Acquisto unico. Nessun abbonamento, tuo per sempre.</string>
     <string name="premium_paywall_buy">Sblocca Premium</string>
@@ -489,7 +489,6 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="premium_feature_unlimited_items">Scorciatoie e regole di notifica illimitate</string>
     <string name="premium_feature_buttons">Rimappatura di doppia pressione, tripla pressione e tasti del volume</string>
     <string name="premium_feature_advanced">Editor del database delle impostazioni e test di salute del dispositivo</string>
-    <string name="premium_icon_limit">La versione gratuita consente %1$d cambi di icona. Premium rimuove il limite.</string>
     <string name="premium_button_required">Doppia pressione, tripla pressione e tasti del volume richiedono Premium.</string>
     <string name="premium_settings_database_required">L\'editor del database delle impostazioni richiede Premium.</string>
     <string name="fps_meter_hint">Trascina il contatore per spostarlo. Disattiva per rimuovere l\'overlay.</string>

@@ -24,50 +24,43 @@ class PremiumLimitsTest {
     }
 
     @Test
-    fun featureIsAvailableUntilUsed() {
-        assertTrue(PremiumLimits.isAvailable(context, PremiumLimits.Limited.BOOSTER, noon))
-        PremiumLimits.markUsed(context, PremiumLimits.Limited.BOOSTER, noon)
-        assertFalse(PremiumLimits.isAvailable(context, PremiumLimits.Limited.BOOSTER, noon + 1000))
+    fun everyLimitedFeatureGetsThreeTriesThatNeverComeBack() {
+        PremiumLimits.Limited.entries.filter { it != PremiumLimits.Limited.ICON_CHANGER }.forEach { feature ->
+            assertEquals(3, PremiumLimits.usesLeft(context, feature))
+            repeat(4) { PremiumLimits.recordUse(context, feature) }
+            assertEquals(0, PremiumLimits.usesLeft(context, feature))
+        }
     }
 
     @Test
-    fun featuresAreCountedSeparately() {
-        PremiumLimits.markUsed(context, PremiumLimits.Limited.BOOSTER, noon)
-        assertTrue(PremiumLimits.isAvailable(context, PremiumLimits.Limited.GAME_MODE, noon))
+    fun usingOneFeatureLeavesTheOthersUntouched() {
+        PremiumLimits.recordUse(context, PremiumLimits.Limited.GAME_MODE)
+        assertEquals(2, PremiumLimits.usesLeft(context, PremiumLimits.Limited.GAME_MODE))
+        assertEquals(3, PremiumLimits.usesLeft(context, PremiumLimits.Limited.DEBLOATER))
     }
 
     @Test
-    fun dailyFeatureResetsOnTheNextDay() {
-        PremiumLimits.markUsed(context, PremiumLimits.Limited.GAME_MODE, noon)
-        assertTrue(PremiumLimits.isAvailable(context, PremiumLimits.Limited.GAME_MODE, noon + dayMs))
+    fun oldPeriodicUsesDoNotBreakTheNewCounters() {
+        context.getSharedPreferences("premium_limits", Context.MODE_PRIVATE).edit()
+            .putLong("booster", 19_000L)
+            .putLong("last_seen_ms", noon)
+            .commit()
+        assertEquals(3, PremiumLimits.usesLeft(context, PremiumLimits.Limited.BOOSTER))
     }
 
     @Test
-    fun weeklyFeatureWaitsSevenDays() {
-        PremiumLimits.markUsed(context, PremiumLimits.Limited.CLEANER, noon)
-        assertFalse(PremiumLimits.isAvailable(context, PremiumLimits.Limited.CLEANER, noon + 6 * dayMs))
-        assertTrue(PremiumLimits.isAvailable(context, PremiumLimits.Limited.CLEANER, noon + 7 * dayMs))
-    }
-
-    @Test
-    fun turningTheClockBackDoesNotRestoreTheUse() {
-        PremiumLimits.markUsed(context, PremiumLimits.Limited.BOOSTER, noon)
-        assertFalse(PremiumLimits.isAvailable(context, PremiumLimits.Limited.BOOSTER, noon - 3 * dayMs))
-    }
-
-    @Test
-    fun freeShortcutLimitIsThree() {
+    fun freeLimitsMatchTheDocumentedValues() {
         assertEquals(3, PremiumLimits.FREE_SHORTCUTS)
+        assertEquals(2, PremiumLimits.FREE_APPS)
     }
 
     @Test
-    fun iconChangesRunOutAfterTwoAndNeverComeBack() {
-        assertEquals(2, PremiumLimits.iconChangesLeft(context))
-        PremiumLimits.recordIconChange(context)
-        PremiumLimits.recordIconChange(context)
-        assertEquals(0, PremiumLimits.iconChangesLeft(context))
-        PremiumLimits.recordIconChange(context)
-        assertEquals(0, PremiumLimits.iconChangesLeft(context))
+    fun iconChangesKeepTheirStoredCountAndStopAtTwo() {
+        context.getSharedPreferences("premium_limits", Context.MODE_PRIVATE).edit().putInt("icon_changes", 1).commit()
+        assertEquals(1, PremiumLimits.usesLeft(context, PremiumLimits.Limited.ICON_CHANGER))
+        PremiumLimits.recordUse(context, PremiumLimits.Limited.ICON_CHANGER)
+        PremiumLimits.recordUse(context, PremiumLimits.Limited.ICON_CHANGER)
+        assertEquals(0, PremiumLimits.usesLeft(context, PremiumLimits.Limited.ICON_CHANGER))
     }
 
     @Test

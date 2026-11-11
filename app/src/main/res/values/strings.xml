@@ -673,9 +673,9 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="premium_restore_desc">Already bought it? Restore it on this device</string>
     <string name="premium_restored">Purchase restored</string>
     <string name="premium_nothing_to_restore">No previous purchase found</string>
-    <string name="premium_use_limit">You\'ve used your free run for now. Premium removes the limit.</string>
     <string name="premium_shortcut_limit">The free version allows up to %1$d shortcuts. Premium removes the limit.</string>
     <string name="premium_app_limit">The free version allows %1$d apps per feature. Premium removes the limit.</string>
+    <string name="premium_trial_used">You\'ve used all %1$d free tries of this feature.</string>
     <string name="premium_paywall_title">Custom Animator Premium</string>
     <string name="premium_paywall_subtitle">One-time purchase. No subscription, yours forever.</string>
     <string name="premium_paywall_buy">Unlock Premium</string>
@@ -687,7 +687,6 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="premium_feature_unlimited_items">Unlimited shortcuts and notification rules</string>
     <string name="premium_feature_buttons">Double press, triple press and volume key remapping</string>
     <string name="premium_feature_advanced">Settings database editor and device health tests</string>
-    <string name="premium_icon_limit">The free version allows %1$d icon changes. Premium removes the limit.</string>
     <string name="premium_button_required">Double press, triple press and volume buttons need Premium.</string>
     <string name="premium_settings_database_required">The settings database editor needs Premium.</string>
     <string name="sound_tile_label">Sound</string>
