@@ -32,33 +32,8 @@ class IgnoreManager(context: Context) {
         save(if (exists) others.map { if (it.id == rule.id) rule else it } else others + rule)
     }
 
-    fun addRule(rule: IgnoreRule) {
-        val current = getRules().toMutableList()
-        val duplicate = current.any {
-            it.type == rule.type &&
-                it.packageName == rule.packageName &&
-                it.matchValue == rule.matchValue &&
-                it.matchValue2 == rule.matchValue2
-        }
-        if (!duplicate) {
-            current.add(rule)
-            save(current)
-        }
-    }
-
     fun removeRule(id: String) {
-        val current = getRules().toMutableList()
-        current.removeAll { it.id == id }
-        save(current)
-    }
-
-    fun updateRule(rule: IgnoreRule) {
-        val current = getRules().toMutableList()
-        val index = current.indexOfFirst { it.id == rule.id }
-        if (index != -1) {
-            current[index] = rule
-            save(current)
-        }
+        save(getRules().filterNot { it.id == id })
     }
 
     private fun IgnoreRule.sameMatchAs(other: IgnoreRule): Boolean =
