@@ -19,6 +19,9 @@ import com.arslan.customanimator.utils.GameModeController
 import com.arslan.customanimator.utils.GameModeExclusionManager
 import com.arslan.customanimator.utils.GameModeManager
 import com.arslan.customanimator.utils.GameModeTargets
+import com.arslan.customanimator.utils.GameTuningManager
+import com.arslan.customanimator.utils.ShizukuHelper
+import com.arslan.customanimator.data.InstalledAppInfo
 import com.arslan.customanimator.utils.PremiumLimits
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -49,6 +52,8 @@ fun GameModeScreenContent(
     var isActive by remember { mutableStateOf(GameModeController.isActive(context)) }
     var targetCount by remember { mutableStateOf(0) }
     val gameModeLocked = rememberUseLimitReached(PremiumLimits.Limited.GAME_MODE)
+    var tunings by remember { mutableStateOf(GameTuningManager.getAll(context)) }
+    var tuningApp by remember { mutableStateOf<InstalledAppInfo?>(null) }
 
     val appList = rememberAppListState(selectedPackages = listedPackages)
 
@@ -56,6 +61,18 @@ fun GameModeScreenContent(
         if (!appList.isLoading) {
             targetCount = withContext(Dispatchers.IO) {
                 GameModeTargets.resolve(context, selectedGames, excludedApps).size
+            }
+        }
+    }
+
+    val onTuningChange: (String, GameTuningManager.Tuning) -> Unit = { packageName, tuning ->
+        val previous = tunings
+        tunings = if (tuning.isEmpty) previous - packageName else previous + (packageName to tuning)
+        coroutineScope.launch {
+            val success = withContext(Dispatchers.IO) { GameTuningManager.set(context, packageName, tuning, isActive) }
+            if (!success) {
+                tunings = previous
+                Toast.makeText(context, ShizukuHelper.failureMessage(context), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -198,6 +215,7 @@ fun GameModeScreenContent(
             }
 
             appList(appList) { app ->
+                val tunable = !editingExclusions && app.packageName in selectedGames && GameTuningManager.isSupported()
                 AppRow(
                     app = app,
                     checked = listedPackages.contains(app.packageName),
@@ -207,6 +225,12 @@ fun GameModeScreenContent(
                         } else {
                             selectedGames = manager.togglePackage(app.packageName)
                         }
+                    },
+                    subtitle = tunings[app.packageName]?.takeIf { tunable }?.let { gameTuningSummary(it) },
+                    trailing = if (tunable) {
+                        { GameTuningButton { tuningApp = app } }
+                    } else {
+                        null
                     }
                 )
             }
@@ -215,6 +239,16 @@ fun GameModeScreenContent(
                 Spacer(modifier = Modifier.height(16.dp))
             }
         }
+
+    tuningApp?.let { app ->
+        GameTuningSheet(
+            app = app,
+            tuning = tunings[app.packageName] ?: GameTuningManager.Tuning(),
+            enabled = hasShizukuPermission,
+            onTuningChange = { tuning -> onTuningChange(app.packageName, tuning) },
+            onDismiss = { tuningApp = null }
+        )
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
