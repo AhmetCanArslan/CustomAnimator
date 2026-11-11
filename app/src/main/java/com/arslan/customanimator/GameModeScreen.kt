@@ -52,7 +52,7 @@ fun GameModeScreenContent(
 
     val appList = rememberAppListState(selectedPackages = listedPackages)
 
-    LaunchedEffect(selectedGames, excludedApps, appList.isLoading) {
+    LaunchedEffect(selectedGames, excludedApps, appList.apps) {
         if (!appList.isLoading) {
             targetCount = withContext(Dispatchers.IO) {
                 GameModeTargets.resolve(context, selectedGames, excludedApps).size
