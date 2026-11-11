@@ -39,12 +39,12 @@ fun recordUse(context: Context, feature: PremiumLimits.Limited) {
     useChanges++
 }
 
-fun runWithShortcutLimit(context: Context, shortcutCount: Int, action: () -> Unit) {
-    if (isPremiumNow() || shortcutCount < PremiumLimits.FREE_SHORTCUTS) {
+fun runWithCountLimit(context: Context, count: Int, limit: Int, @StringRes messageRes: Int, action: () -> Unit) {
+    if (isPremiumNow() || count < limit) {
         action()
         return
     }
-    PremiumPaywall.show(context.getString(R.string.premium_shortcut_limit, PremiumLimits.FREE_SHORTCUTS))
+    PremiumPaywall.show(context.getString(messageRes, limit))
 }
 
 fun runWithAppLimit(context: Context, configuredPackages: Collection<String>, packageName: String, action: () -> Unit) {

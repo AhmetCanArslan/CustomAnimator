@@ -35,6 +35,7 @@ import com.arslan.customanimator.ui.components.StatusPill
 import com.arslan.customanimator.ui.components.StatusTone
 import com.arslan.customanimator.ui.components.ToggleRow
 import com.arslan.customanimator.ui.theme.AppShapes
+import com.arslan.customanimator.utils.PremiumLimits
 import com.arslan.customanimator.utils.ShortcutMaker
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -466,7 +467,7 @@ private fun ConfirmShortcutDialog(
         },
         confirmButton = {
             Button(
-                onClick = { if (step.editing) proceed() else runWithShortcutLimit(context, shortcutCount, proceed) },
+                onClick = { if (step.editing) proceed() else runWithCountLimit(context, shortcutCount, PremiumLimits.FREE_SHORTCUTS, R.string.premium_shortcut_limit, proceed) },
                 enabled = isValid,
                 shapes = ButtonDefaults.shapes()
             ) {
