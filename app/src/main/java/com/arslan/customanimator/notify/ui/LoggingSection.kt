@@ -249,7 +249,7 @@ fun LoggingSection(
                             icon = iconCache[entry.packageName],
                             onIgnoreClick = { ignoreTarget = entry },
                             onDeleteClick = { deleteTarget = entry },
-                            onCreateRuleClick = { createRuleTarget = entry },
+                            onCreateRuleClick = { runWithNotifyRuleLimit(context, viewModel.ruleCount()) { createRuleTarget = entry } },
                             onClick = { detailTarget = entry },
                             modifier = Modifier.animateItem()
                         )

@@ -458,6 +458,7 @@ Durasi Animator: %3$.2f</string>
     <string name="premium_shortcut_limit">Versi gratis hanya mengizinkan hingga %1$d pintasan. Premium menghapus batasnya.</string>
     <string name="premium_app_limit">Versi gratis mengizinkan hingga %1$d aplikasi per fitur. Premium menghapus batasnya.</string>
     <string name="premium_trial_used">Anda telah memakai semua %1$d percobaan gratis fitur ini.</string>
+    <string name="premium_notify_rule_limit">Versi gratis hanya mengizinkan %1$d aturan notifikasi. Premium menghapus batas ini.</string>
     <string name="premium_paywall_title">Custom Animator Premium</string>
     <string name="premium_paywall_subtitle">Pembelian satu kali. Tanpa langganan, milik Anda selamanya.</string>
     <string name="premium_paywall_buy">Buka Premium</string>

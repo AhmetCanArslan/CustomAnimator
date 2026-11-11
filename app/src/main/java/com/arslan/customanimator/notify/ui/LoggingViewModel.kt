@@ -1,5 +1,6 @@
 package com.arslan.customanimator.notify.ui
 
+import com.arslan.customanimator.notify.data.RulesManager
 import android.app.Application
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.lifecycle.AndroidViewModel
@@ -24,6 +25,7 @@ class LoggingViewModel(application: Application) : AndroidViewModel(application)
 
     private val loggingManager = LoggingManager.getInstance(application)
     private val ignoreManager = IgnoreManager(application)
+    private val rulesManager = RulesManager(application)
     val loggingPreferences = LoggingPreferences(application)
 
     private val _searchQuery = MutableStateFlow("")
@@ -78,6 +80,8 @@ class LoggingViewModel(application: Application) : AndroidViewModel(application)
             loadFilters()
         }
     }
+
+    fun ruleCount(): Int = rulesManager.getRules().size
 
     fun refreshFilters() {
         viewModelScope.launch(Dispatchers.IO) { loadFilters() }

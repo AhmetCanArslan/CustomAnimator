@@ -6,6 +6,7 @@ import androidx.core.content.edit
 object PremiumLimits {
     const val FREE_SHORTCUTS = 3
     const val FREE_APPS = 2
+    const val FREE_NOTIFY_RULES = 2
     private const val FREE_TRIES = 3
 
     enum class Limited(val key: String, val freeUses: Int) {

@@ -458,6 +458,7 @@ Animatör Süresi: %3$.2f</string>
     <string name="premium_shortcut_limit">Ücretsiz sürümde en fazla %1$d kısayol eklenebilir. Premium sınırı kaldırır.</string>
     <string name="premium_app_limit">Ücretsiz sürümde her özellik için en fazla %1$d uygulama eklenebilir. Premium sınırı kaldırır.</string>
     <string name="premium_trial_used">Bu özelliğin %1$d ücretsiz deneme hakkının tamamını kullandın.</string>
+    <string name="premium_notify_rule_limit">Ücretsiz sürümde en fazla %1$d bildirim kuralı oluşturulabilir. Premium bu sınırı kaldırır.</string>
     <string name="premium_paywall_title">Custom Animator Premium</string>
     <string name="premium_paywall_subtitle">Tek seferlik satın alma. Abonelik yok, sonsuza kadar senin.</string>
     <string name="premium_paywall_buy">Premium\'u aç</string>

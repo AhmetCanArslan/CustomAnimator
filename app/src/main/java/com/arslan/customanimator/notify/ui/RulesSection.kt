@@ -1,5 +1,8 @@
 package com.arslan.customanimator.notify.ui
 
+import com.arslan.customanimator.utils.PremiumLimits
+import com.arslan.customanimator.runWithCountLimit
+import android.content.Context
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -50,7 +53,7 @@ fun RulesSection(
             ExtendedFloatingActionButton(
                 icon = { Icon(Icons.Default.Add, contentDescription = stringResource(R.string.pn_cd_add)) },
                 text = { Text(stringResource(R.string.pn_add_new_rule)) },
-                onClick = { onNavigateToAddEditRule(null) }
+                onClick = { runWithNotifyRuleLimit(context, rules.size) { onNavigateToAddEditRule(null) } }
             )
         }
     ) { innerPadding ->
@@ -252,3 +255,6 @@ private fun NotificationRuleCard(
         }
     }
 }
+
+internal fun runWithNotifyRuleLimit(context: Context, ruleCount: Int, action: () -> Unit) =
+    runWithCountLimit(context, ruleCount, PremiumLimits.FREE_NOTIFY_RULES, R.string.premium_notify_rule_limit, action)

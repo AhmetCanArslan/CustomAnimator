@@ -458,6 +458,7 @@ Duração do Animador: %3$.2f</string>
     <string name="premium_shortcut_limit">A versão grátis permite até %1$d atalhos. O Premium remove o limite.</string>
     <string name="premium_app_limit">A versão grátis permite até %1$d apps por recurso. O Premium remove o limite.</string>
     <string name="premium_trial_used">Você já usou as %1$d tentativas gratuitas deste recurso.</string>
+    <string name="premium_notify_rule_limit">A versão gratuita permite %1$d regras de notificação. O Premium remove o limite.</string>
     <string name="premium_paywall_title">Custom Animator Premium</string>
     <string name="premium_paywall_subtitle">Compra única. Sem assinatura, seu para sempre.</string>
     <string name="premium_paywall_buy">Desbloquear Premium</string>

@@ -458,6 +458,7 @@
     <string name="premium_shortcut_limit">В бесплатной версии можно создать до %1$d ярлыков. Premium снимает ограничение.</string>
     <string name="premium_app_limit">В бесплатной версии для каждой функции доступно до %1$d приложений. Premium снимает ограничение.</string>
     <string name="premium_trial_used">Вы использовали все бесплатные попытки этой функции (%1$d).</string>
+    <string name="premium_notify_rule_limit">Бесплатная версия позволяет %1$d правила уведомлений. Premium снимает ограничение.</string>
     <string name="premium_paywall_title">Custom Animator Premium</string>
     <string name="premium_paywall_subtitle">Разовая покупка. Без подписки, навсегда ваше.</string>
     <string name="premium_paywall_buy">Открыть Premium</string>

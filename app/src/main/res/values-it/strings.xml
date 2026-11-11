@@ -478,6 +478,7 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="premium_shortcut_limit">La versione gratuita consente fino a %1$d scorciatoie. Premium rimuove il limite.</string>
     <string name="premium_app_limit">La versione gratuita consente fino a %1$d app per funzione. Premium rimuove il limite.</string>
     <string name="premium_trial_used">Hai usato tutti i %1$d tentativi gratuiti di questa funzione.</string>
+    <string name="premium_notify_rule_limit">La versione gratuita consente %1$d regole di notifica. Premium rimuove il limite.</string>
     <string name="premium_paywall_title">Custom Animator Premium</string>
     <string name="premium_paywall_subtitle">Acquisto unico. Nessun abbonamento, tuo per sempre.</string>
     <string name="premium_paywall_buy">Sblocca Premium</string>

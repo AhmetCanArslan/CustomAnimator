@@ -676,6 +676,7 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="premium_shortcut_limit">The free version allows up to %1$d shortcuts. Premium removes the limit.</string>
     <string name="premium_app_limit">The free version allows %1$d apps per feature. Premium removes the limit.</string>
     <string name="premium_trial_used">You\'ve used all %1$d free tries of this feature.</string>
+    <string name="premium_notify_rule_limit">The free version allows %1$d notification rules. Premium removes the limit.</string>
     <string name="premium_paywall_title">Custom Animator Premium</string>
     <string name="premium_paywall_subtitle">One-time purchase. No subscription, yours forever.</string>
     <string name="premium_paywall_buy">Unlock Premium</string>

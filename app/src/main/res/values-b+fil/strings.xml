@@ -458,6 +458,7 @@ Tagal ng Animator: %3$.2f</string>
     <string name="premium_shortcut_limit">Hanggang %1$d shortcut lang ang libre. Inaalis ng Premium ang limitasyon.</string>
     <string name="premium_app_limit">Hanggang %1$d app lang bawat feature sa libreng bersyon. Inaalis ng Premium ang limitasyon.</string>
     <string name="premium_trial_used">Nagamit mo na ang lahat ng %1$d libreng subok ng feature na ito.</string>
+    <string name="premium_notify_rule_limit">Hanggang %1$d notification rule lang ang pinapayagan sa libreng bersyon. Inaalis ng Premium ang limitasyon.</string>
     <string name="premium_paywall_title">Custom Animator Premium</string>
     <string name="premium_paywall_subtitle">Isang beses na bayad. Walang subscription, sa iyo na habambuhay.</string>
     <string name="premium_paywall_buy">I-unlock ang Premium</string>

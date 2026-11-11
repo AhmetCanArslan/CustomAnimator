@@ -662,6 +662,7 @@
     <string name="premium_shortcut_limit">تسمح النسخة المجانية بما يصل إلى %1$d اختصارات. النسخة المدفوعة تزيل الحد.</string>
     <string name="premium_app_limit">تسمح النسخة المجانية بما يصل إلى %1$d تطبيقات لكل ميزة. النسخة المدفوعة تزيل الحد.</string>
     <string name="premium_trial_used">لقد استخدمت كل المحاولات المجانية لهذه الميزة (%1$d).</string>
+    <string name="premium_notify_rule_limit">يسمح الإصدار المجاني بـ %1$d من قواعد الإشعارات. يزيل Premium هذا الحد.</string>
     <string name="premium_paywall_title">Custom Animator Premium</string>
     <string name="premium_paywall_subtitle">شراء لمرة واحدة. بلا اشتراك، ملكك للأبد.</string>
     <string name="premium_paywall_buy">فتح Premium</string>

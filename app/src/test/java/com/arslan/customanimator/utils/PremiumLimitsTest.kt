@@ -52,6 +52,7 @@ class PremiumLimitsTest {
     fun freeLimitsMatchTheDocumentedValues() {
         assertEquals(3, PremiumLimits.FREE_SHORTCUTS)
         assertEquals(2, PremiumLimits.FREE_APPS)
+        assertEquals(2, PremiumLimits.FREE_NOTIFY_RULES)
     }
 
     @Test
