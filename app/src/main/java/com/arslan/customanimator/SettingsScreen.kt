@@ -3,6 +3,7 @@ package com.arslan.customanimator
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.animateColorAsState
@@ -103,6 +104,7 @@ fun SettingsScreen(
     val isPremium by rememberIsPremium()
     val premiumPrice by rememberPremiumPrice()
     var isRestoring by remember { mutableStateOf(false) }
+    val activity = LocalActivity.current
 
     val backupLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/json")
@@ -114,14 +116,35 @@ fun SettingsScreen(
         }
     }
 
+    var pendingBackup by remember { mutableStateOf<BackupManager.Backup?>(null) }
+
     val restoreLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument()
     ) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
         coroutineScope.launch {
-            val success = withContext(Dispatchers.IO) { BackupManager.restoreBackup(context, uri) }
-            toast(if (success) R.string.restore_done else R.string.restore_failed)
+            val backup = withContext(Dispatchers.IO) { BackupManager.readBackup(context, uri) }
+            when {
+                backup == null -> toast(R.string.restore_failed)
+                backup.sections.isEmpty() -> toast(R.string.restore_empty)
+                else -> pendingBackup = backup
+            }
         }
+    }
+
+    pendingBackup?.let { backup ->
+        RestoreBackupSheet(
+            backup = backup,
+            onRestore = { sections ->
+                pendingBackup = null
+                coroutineScope.launch {
+                    val success = withContext(Dispatchers.IO) { BackupManager.restore(context, backup, sections) }
+                    toast(if (success) R.string.restore_done else R.string.action_failed)
+                    if (success) activity?.recreate()
+                }
+            },
+            onDismiss = { pendingBackup = null }
+        )
     }
 
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
