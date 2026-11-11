@@ -75,7 +75,9 @@ object GameModeController {
             record(setBackgroundOps(packageName, "ignore"))
         }
 
-        games.forEach { packageName -> setGameMode(packageName, "performance") }
+        val tunings = GameTuningManager.savedFor(appContext, games)
+        val tuningApplied = tunings.map { (packageName, tuning) -> GameTuningManager.activate(packageName, tuning) }.all { it }
+        games.filterNot { it in tunings }.forEach { packageName -> setGameMode(packageName, "performance") }
 
         if (boostHwui) {
             HwuiTweaksManager.setTextureCacheSize(GAME_TEXTURE_CACHE_MB)
@@ -91,7 +93,7 @@ object GameModeController {
         MemoryBooster.compact()
         val fixedPerformanceEnabled = setFixedPerformanceMode(true)
 
-        return Result((targets.isEmpty() || restricted > 0) && fixedPerformanceEnabled)
+        return Result((targets.isEmpty() || restricted > 0) && fixedPerformanceEnabled && tuningApplied)
     }
 
     private fun disable(context: Context): Result {
