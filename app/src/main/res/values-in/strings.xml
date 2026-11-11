@@ -223,11 +223,11 @@ Durasi Animator: %3$.2f</string>
     <!-- Backup and recovery -->
     <string name="settings_backup">Cadangan &amp; Pemulihan</string>
     <string name="backup_app_data">Cadangkan Data Aplikasi</string>
-    <string name="backup_app_data_desc">Menyimpan preset dan daftar aplikasi ke berkas JSON</string>
+    <string name="backup_app_data_desc">Menyimpan aturan dan log notifikasi, pintasan, preset, daftar aplikasi, dan setelan aplikasi ke file JSON. Perubahan sistem seperti DPI tidak disertakan</string>
     <string name="backup_saved">Cadangan disimpan</string>
     <string name="restore_app_data">Pulihkan Data Aplikasi</string>
-    <string name="restore_app_data_desc">Memuat preset dan daftar aplikasi dari berkas cadangan</string>
-    <string name="restore_done">Cadangan dipulihkan. Buka ulang aplikasi untuk melihatnya</string>
+    <string name="restore_app_data_desc">Pilih apa yang dikembalikan dari file cadangan</string>
+    <string name="restore_done">Cadangan dipulihkan</string>
     <string name="restore_failed">Berkas cadangan itu tidak dapat dibaca</string>
     <string name="revert_everything">Kembalikan Semua</string>
     <string name="revert_everything_desc">Membatalkan semua perubahan sistem yang dibuat aplikasi ini</string>

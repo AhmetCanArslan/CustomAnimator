@@ -467,11 +467,11 @@
     <!-- Backup and recovery -->
     <string name="settings_backup">النسخ الاحتياطي والاستعادة</string>
     <string name="backup_app_data">نسخ بيانات التطبيق احتياطيًا</string>
-    <string name="backup_app_data_desc">يحفظ الإعدادات المسبقة وقوائم التطبيقات في ملف JSON</string>
+    <string name="backup_app_data_desc">يحفظ قواعد الإشعارات وسجلها والاختصارات والإعدادات المسبقة وقوائم التطبيقات وإعدادات التطبيق في ملف JSON. لا تُضمَّن تغييرات النظام مثل DPI</string>
     <string name="backup_saved">تم حفظ النسخة الاحتياطية</string>
     <string name="restore_app_data">استعادة بيانات التطبيق</string>
-    <string name="restore_app_data_desc">يحمّل الإعدادات المسبقة وقوائم التطبيقات من ملف نسخة احتياطية</string>
-    <string name="restore_done">تمت استعادة النسخة الاحتياطية. أعد فتح التطبيق لرؤيتها</string>
+    <string name="restore_app_data_desc">اختر ما تريد استرجاعه من ملف نسخ احتياطي</string>
+    <string name="restore_done">تمت استعادة النسخة الاحتياطية</string>
     <string name="restore_failed">تعذر قراءة ملف النسخة الاحتياطية هذا</string>
     <string name="revert_everything">التراجع عن كل شيء</string>
     <string name="revert_everything_desc">يلغي كل تغيير في النظام أجراه هذا التطبيق</string>

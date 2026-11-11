@@ -223,11 +223,11 @@
     <!-- Backup and recovery -->
     <string name="settings_backup">Резервная копия и восстановление</string>
     <string name="backup_app_data">Резервная копия данных</string>
-    <string name="backup_app_data_desc">Сохраняет пресеты и списки приложений в файл JSON</string>
+    <string name="backup_app_data_desc">Сохраняет правила и журнал уведомлений, ярлыки, пресеты, списки приложений и настройки приложения в файл JSON. Системные изменения, например DPI, не сохраняются</string>
     <string name="backup_saved">Резервная копия сохранена</string>
     <string name="restore_app_data">Восстановить данные</string>
-    <string name="restore_app_data_desc">Загружает пресеты и списки приложений из резервной копии</string>
-    <string name="restore_done">Копия восстановлена. Откройте приложение заново</string>
+    <string name="restore_app_data_desc">Выберите, что вернуть из файла резервной копии</string>
+    <string name="restore_done">Копия восстановлена</string>
     <string name="restore_failed">Не удалось прочитать этот файл резервной копии</string>
     <string name="revert_everything">Вернуть всё</string>
     <string name="revert_everything_desc">Отменяет все системные изменения, сделанные приложением</string>

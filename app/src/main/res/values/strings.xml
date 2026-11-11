@@ -479,11 +479,11 @@ Animator Duration: %3$.2f</string>
     <!-- Backup and recovery -->
     <string name="settings_backup">Backup &amp; Recovery</string>
     <string name="backup_app_data">Backup App Data</string>
-    <string name="backup_app_data_desc">Saves presets and app lists to a JSON file</string>
+    <string name="backup_app_data_desc">Saves notification rules and log, shortcuts, presets, app lists and app settings to a JSON file. System changes like DPI are not included</string>
     <string name="backup_saved">Backup saved</string>
     <string name="restore_app_data">Restore App Data</string>
-    <string name="restore_app_data_desc">Loads presets and app lists from a backup file</string>
-    <string name="restore_done">Backup restored. Reopen the app to see it</string>
+    <string name="restore_app_data_desc">Pick what to bring back from a backup file</string>
+    <string name="restore_done">Backup restored</string>
     <string name="restore_failed">Could not read that backup file</string>
     <string name="revert_everything">Revert Everything</string>
     <string name="revert_everything_desc">Undoes every system change made by this app</string>

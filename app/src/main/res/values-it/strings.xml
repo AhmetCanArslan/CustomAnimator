@@ -283,11 +283,11 @@ Durata animatore: %3$.2f</string>
     <!-- Backup and recovery -->
     <string name="settings_backup">Backup e ripristino</string>
     <string name="backup_app_data">Esegui backup dei dati</string>
-    <string name="backup_app_data_desc">Salva preset ed elenchi di app in un file JSON</string>
+    <string name="backup_app_data_desc">Salva regole e registro delle notifiche, scorciatoie, preset, elenchi di app e impostazioni dell\'app in un file JSON. Le modifiche di sistema come il DPI non sono incluse</string>
     <string name="backup_saved">Backup salvato</string>
     <string name="restore_app_data">Ripristina i dati</string>
-    <string name="restore_app_data_desc">Carica preset ed elenchi di app da un file di backup</string>
-    <string name="restore_done">Backup ripristinato. Riapri l\'app per vederlo</string>
+    <string name="restore_app_data_desc">Scegli cosa recuperare da un file di backup</string>
+    <string name="restore_done">Backup ripristinato</string>
     <string name="restore_failed">Impossibile leggere quel file di backup</string>
     <string name="revert_everything">Annulla tutto</string>
     <string name="revert_everything_desc">Annulla ogni modifica di sistema fatta da questa app</string>

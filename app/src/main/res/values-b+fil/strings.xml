@@ -223,11 +223,11 @@ Tagal ng Animator: %3$.2f</string>
     <!-- Backup and recovery -->
     <string name="settings_backup">Backup at Pagbawi</string>
     <string name="backup_app_data">I-backup ang Data ng App</string>
-    <string name="backup_app_data_desc">Sine-save ang mga preset at listahan ng app sa isang JSON file</string>
+    <string name="backup_app_data_desc">Sine-save ang mga notification rule at log, shortcut, preset, listahan ng app at setting ng app sa isang JSON file. Hindi kasama ang mga pagbabago sa system tulad ng DPI</string>
     <string name="backup_saved">Na-save ang backup</string>
     <string name="restore_app_data">Ibalik ang Data ng App</string>
-    <string name="restore_app_data_desc">Naglo-load ng mga preset at listahan ng app mula sa isang backup file</string>
-    <string name="restore_done">Naibalik ang backup. Buksan muli ang app para makita ito</string>
+    <string name="restore_app_data_desc">Piliin kung ano ang ibabalik mula sa isang backup file</string>
+    <string name="restore_done">Naibalik ang backup</string>
     <string name="restore_failed">Hindi mabasa ang backup file na iyon</string>
     <string name="revert_everything">Ibalik ang Lahat</string>
     <string name="revert_everything_desc">Binabawi ang lahat ng pagbabago sa system na ginawa ng app na ito</string>

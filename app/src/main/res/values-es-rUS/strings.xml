@@ -223,11 +223,11 @@ Duración del Animador: %3$.2f</string>
     <!-- Backup and recovery -->
     <string name="settings_backup">Copia de seguridad y recuperación</string>
     <string name="backup_app_data">Copia de seguridad de datos</string>
-    <string name="backup_app_data_desc">Guarda los presets y las listas de apps en un archivo JSON</string>
+    <string name="backup_app_data_desc">Guarda las reglas y el registro de notificaciones, los accesos directos, los preajustes, las listas de apps y los ajustes de la app en un archivo JSON. No incluye cambios del sistema como el DPI</string>
     <string name="backup_saved">Copia de seguridad guardada</string>
     <string name="restore_app_data">Restaurar datos</string>
-    <string name="restore_app_data_desc">Carga los presets y las listas de apps desde una copia de seguridad</string>
-    <string name="restore_done">Copia restaurada: vuelve a abrir la app para verla</string>
+    <string name="restore_app_data_desc">Elige qué recuperar de un archivo de copia</string>
+    <string name="restore_done">Copia restaurada</string>
     <string name="restore_failed">No se pudo leer ese archivo de copia de seguridad</string>
     <string name="revert_everything">Revertir todo</string>
     <string name="revert_everything_desc">Deshace todos los cambios de sistema hechos por esta app</string>
