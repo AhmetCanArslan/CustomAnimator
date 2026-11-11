@@ -2132,4 +2132,8 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="backup_section_buttons_desc">Power and volume button actions</string>
     <string name="backup_section_app_settings">App settings</string>
     <string name="backup_section_app_settings_desc">Theme, battery alerts, screenshot actions, OTP copier, Live Updates, saved NFC cards and other options</string>
+    <string name="restore_choose_title">Choose what to restore</string>
+    <string name="restore_choose_subtitle">Selected items replace what is on this device. Everything else stays as it is.</string>
+    <string name="restore_selected">Restore</string>
+    <string name="restore_empty">This backup has nothing to restore</string>
 </resources>

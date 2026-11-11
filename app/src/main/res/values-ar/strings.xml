@@ -2120,4 +2120,8 @@
     <string name="backup_section_buttons_desc">إجراءات زر التشغيل وأزرار الصوت</string>
     <string name="backup_section_app_settings">إعدادات التطبيق</string>
     <string name="backup_section_app_settings_desc">المظهر وتنبيهات البطارية وإجراءات لقطة الشاشة وناسخ OTP وLive Updates وبطاقات NFC المحفوظة وخيارات أخرى</string>
+    <string name="restore_choose_title">اختر ما تريد استعادته</string>
+    <string name="restore_choose_subtitle">تحل العناصر المحددة محل ما على هذا الجهاز. يبقى كل شيء آخر كما هو.</string>
+    <string name="restore_selected">استعادة</string>
+    <string name="restore_empty">لا يحتوي هذا النسخ الاحتياطي على شيء لاستعادته</string>
 </resources>

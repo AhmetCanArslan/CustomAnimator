@@ -2081,4 +2081,8 @@ Duración del Animador: %3$.2f</string>
     <string name="backup_section_buttons_desc">Acciones de los botones de encendido y volumen</string>
     <string name="backup_section_app_settings">Ajustes de la app</string>
     <string name="backup_section_app_settings_desc">Tema, alertas de batería, acciones de capturas, copiador de OTP, Live Updates, tarjetas NFC guardadas y otras opciones</string>
+    <string name="restore_choose_title">Elige qué restaurar</string>
+    <string name="restore_choose_subtitle">Lo seleccionado reemplaza lo que hay en este dispositivo. Todo lo demás queda igual.</string>
+    <string name="restore_selected">Restaurar</string>
+    <string name="restore_empty">Esta copia no tiene nada que restaurar</string>
 </resources>

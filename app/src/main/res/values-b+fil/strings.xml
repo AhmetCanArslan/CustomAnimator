@@ -2081,4 +2081,8 @@ Tagal ng Animator: %3$.2f</string>
     <string name="backup_section_buttons_desc">Mga aksyon ng power at volume button</string>
     <string name="backup_section_app_settings">Mga setting ng app</string>
     <string name="backup_section_app_settings_desc">Tema, battery alert, screenshot action, OTP copier, Live Updates, naka-save na NFC card at iba pang opsyon</string>
+    <string name="restore_choose_title">Piliin ang ibabalik</string>
+    <string name="restore_choose_subtitle">Papalitan ng mga napili ang nasa device na ito. Mananatili ang lahat ng iba pa.</string>
+    <string name="restore_selected">Ibalik</string>
+    <string name="restore_empty">Walang maibabalik sa backup na ito</string>
 </resources>

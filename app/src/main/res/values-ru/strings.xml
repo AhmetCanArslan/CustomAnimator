@@ -2083,4 +2083,8 @@
     <string name="backup_section_buttons_desc">Действия кнопки питания и кнопок громкости</string>
     <string name="backup_section_app_settings">Настройки приложения</string>
     <string name="backup_section_app_settings_desc">Тема, оповещения батареи, действия со скриншотами, копирование OTP, Live Updates, сохранённые NFC-карты и другие параметры</string>
+    <string name="restore_choose_title">Выберите, что восстановить</string>
+    <string name="restore_choose_subtitle">Выбранное заменит данные на этом устройстве. Всё остальное останется без изменений.</string>
+    <string name="restore_selected">Восстановить</string>
+    <string name="restore_empty">В этой копии нечего восстанавливать</string>
 </resources>

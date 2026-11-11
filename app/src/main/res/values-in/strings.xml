@@ -2081,4 +2081,8 @@ Durasi Animator: %3$.2f</string>
     <string name="backup_section_buttons_desc">Aksi tombol daya dan volume</string>
     <string name="backup_section_app_settings">Setelan aplikasi</string>
     <string name="backup_section_app_settings_desc">Tema, peringatan baterai, aksi tangkapan layar, penyalin OTP, Live Updates, kartu NFC tersimpan, dan opsi lainnya</string>
+    <string name="restore_choose_title">Pilih yang akan dipulihkan</string>
+    <string name="restore_choose_subtitle">Item yang dipilih menggantikan yang ada di perangkat ini. Selebihnya tetap seperti semula.</string>
+    <string name="restore_selected">Pulihkan</string>
+    <string name="restore_empty">Cadangan ini tidak berisi apa pun untuk dipulihkan</string>
 </resources>

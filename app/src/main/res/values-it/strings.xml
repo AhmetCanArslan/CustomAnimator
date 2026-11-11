@@ -2101,4 +2101,8 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="backup_section_buttons_desc">Azioni del tasto di accensione e dei tasti del volume</string>
     <string name="backup_section_app_settings">Impostazioni dell\'app</string>
     <string name="backup_section_app_settings_desc">Tema, avvisi batteria, azioni screenshot, copia OTP, Live Updates, carte NFC salvate e altre opzioni</string>
+    <string name="restore_choose_title">Scegli cosa ripristinare</string>
+    <string name="restore_choose_subtitle">Gli elementi selezionati sostituiscono quelli su questo dispositivo. Tutto il resto rimane com\'è.</string>
+    <string name="restore_selected">Ripristina</string>
+    <string name="restore_empty">Questo backup non contiene nulla da ripristinare</string>
 </resources>
