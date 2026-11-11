@@ -26,6 +26,12 @@ class IgnoreManager(context: Context) {
         }
     }
 
+    fun saveRule(rule: IgnoreRule) {
+        val others = getRules().filterNot { it.id != rule.id && it.sameMatchAs(rule) }
+        val exists = others.any { it.id == rule.id }
+        save(if (exists) others.map { if (it.id == rule.id) rule else it } else others + rule)
+    }
+
     fun addRule(rule: IgnoreRule) {
         val current = getRules().toMutableList()
         val duplicate = current.any {
@@ -54,6 +60,12 @@ class IgnoreManager(context: Context) {
             save(current)
         }
     }
+
+    private fun IgnoreRule.sameMatchAs(other: IgnoreRule): Boolean =
+        type == other.type &&
+            packageName == other.packageName &&
+            matchValue == other.matchValue &&
+            matchValue2 == other.matchValue2
 
     private fun save(rules: List<IgnoreRule>) {
         prefs.edit().putString(KEY, gson.toJson(rules)).apply()
