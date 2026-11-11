@@ -1,5 +1,6 @@
 package com.arslan.customanimator
 
+import com.arslan.customanimator.utils.PremiumLimits
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
@@ -285,7 +286,7 @@ fun DebloaterScreen(
             onDismiss = { confirmation = null },
             onConfirm = {
                 confirmation = null
-                runAction(pending.apps, pending.disableOnly)
+                runWithUseLimit(context, PremiumLimits.Limited.DEBLOATER) { runAction(pending.apps, pending.disableOnly) }
             }
         )
     }
