@@ -772,6 +772,7 @@
     <string name="pn_filter_action_dismiss">Убрать</string>
     <string name="pn_filter_action_keep_desc">Уведомление остаётся в шторке. Оно лишь исключается из истории и ваших правил.</string>
     <string name="pn_filter_action_dismiss_desc">Уведомление также убирается из шторки. Постоянные уведомления убрать нельзя.</string>
+    <string name="pn_filter_from_log_cd">Фильтровать похожие уведомления</string>
     <string name="pn_filter_pick_app">Выберите приложение</string>
     <string name="pn_filter_block">Убирать уведомление</string>
     <string name="pn_filter_block_desc">Удаляет подходящие уведомления из шторки</string>

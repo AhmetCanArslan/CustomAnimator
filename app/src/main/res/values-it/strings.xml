@@ -792,6 +792,7 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="pn_filter_action_dismiss">Rimuovila</string>
     <string name="pn_filter_action_keep_desc">La notifica resta visibile nell\'area notifiche. Viene solo esclusa dalla cronologia e dalle tue regole.</string>
     <string name="pn_filter_action_dismiss_desc">La notifica viene rimossa anche dall\'area notifiche. Le notifiche in corso non possono essere rimosse.</string>
+    <string name="pn_filter_from_log_cd">Filtra notifiche come questa</string>
     <string name="pn_filter_pick_app">Scegli un\'app</string>
     <string name="pn_filter_block">Rimuovi notifica</string>
     <string name="pn_filter_block_desc">Elimina dall\'area notifiche quelle corrispondenti</string>

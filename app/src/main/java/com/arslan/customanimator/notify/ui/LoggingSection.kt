@@ -3,7 +3,6 @@ package com.arslan.customanimator.notify.ui
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -32,7 +31,7 @@ import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.NotificationsOff
+import androidx.compose.material.icons.filled.FilterAlt
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.AddCircleOutline
@@ -72,7 +71,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.arslan.customanimator.R
+import com.arslan.customanimator.notify.data.IgnoreRule
+import com.arslan.customanimator.notify.data.IgnoreType
 import com.arslan.customanimator.notify.data.LogEntry
+import com.arslan.customanimator.notify.data.withPatterns
 import com.arslan.customanimator.notify.data.MatchedRuleInfo
 import com.arslan.customanimator.notify.data.RuleType
 import com.arslan.customanimator.notify.data.RulePrefillData
@@ -85,9 +87,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import com.arslan.customanimator.ui.components.ScreenTopBar
 import androidx.compose.material3.IconButtonDefaults
-import com.arslan.customanimator.ui.components.AppSwitch
 import com.arslan.customanimator.ui.theme.Motion
-import com.arslan.customanimator.ui.components.clearFocusOnTapOutside
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -163,7 +163,7 @@ fun LoggingSection(
                                 },
                                 leadingIcon = {
                                     Icon(
-                                        imageVector = Icons.Default.NotificationsOff,
+                                        imageVector = Icons.Default.FilterAlt,
                                         contentDescription = null
                                     )
                                 }
@@ -326,18 +326,12 @@ fun LoggingSection(
     }
 
     ignoreTarget?.let { entry ->
-        IgnoreDialog(
-            entry = entry,
+        FilterEditorDialog(
+            initial = filterFrom(entry),
+            isNew = true,
             onDismiss = { ignoreTarget = null },
-            onSave = { titlePattern, titleIsRegex, bodyPattern, bodyIsRegex, blocksNotification ->
-                viewModel.ignoreFromDialog(
-                    entry = entry,
-                    titlePattern = titlePattern,
-                    titleIsRegex = titleIsRegex,
-                    bodyPattern = bodyPattern,
-                    bodyIsRegex = bodyIsRegex,
-                    blocksNotification = blocksNotification
-                )
+            onSave = {
+                viewModel.saveFilter(it)
                 ignoreTarget = null
             }
         )
@@ -622,8 +616,8 @@ private fun LogItem(
                     shapes = IconButtonDefaults.shapes()
                 ) {
                     Icon(
-                        imageVector = Icons.Default.NotificationsOff,
-                        contentDescription = stringResource(R.string.pn_ignore_dialog_title),
+                        imageVector = Icons.Default.FilterAlt,
+                        contentDescription = stringResource(R.string.pn_filter_from_log_cd),
                         modifier = Modifier.size(18.dp),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -760,279 +754,6 @@ private fun cachedTimeFormat(context: Context): java.text.DateFormat =
 private fun cachedDateFormat(): SimpleDateFormat =
     _cachedDateFormat ?: SimpleDateFormat("MMM d", Locale.getDefault()).also { _cachedDateFormat = it }
 
-private fun suggestRegex(text: String): String =
-    text.replace(Regex("\\d+"), "\\\\d+")
-
-@Composable
-private fun IgnoreDialog(
-    entry: LogEntry,
-    onDismiss: () -> Unit,
-    onSave: (
-        titlePattern: String?,
-        titleIsRegex: Boolean,
-        bodyPattern: String?,
-        bodyIsRegex: Boolean,
-        blocksNotification: Boolean
-    ) -> Unit
-) {
-    val hasTitle = entry.title.isNotBlank()
-    val hasBody = entry.body.isNotBlank()
-
-    val initialTitle = if (hasTitle) entry.title else ""
-    val initialBody = if (hasTitle) "" else entry.body
-
-    var titleText by remember { mutableStateOf(initialTitle) }
-    var titleIsRegex by remember { mutableStateOf(false) }
-    var bodyText by remember { mutableStateOf(initialBody) }
-    var bodyIsRegex by remember { mutableStateOf(false) }
-    var blocksNotification by remember { mutableStateOf(false) }
-
-    var errorMessage by remember { mutableStateOf<String?>(null) }
-
-    AlertDialog(
-        modifier = Modifier.clearFocusOnTapOutside(),
-        onDismissRequest = onDismiss,
-        title = {
-            Text(
-                text = stringResource(R.string.pn_ignore_dialog_title),
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold
-            )
-        },
-        text = {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-            ) {
-                Surface(
-                    shape = RoundedCornerShape(10.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier.padding(10.dp),
-                        verticalArrangement = Arrangement.spacedBy(2.dp)
-                    ) {
-                        Text(
-                            text = entry.appName,
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        if (hasTitle) {
-                            Text(
-                                text = entry.title,
-                                style = MaterialTheme.typography.bodySmall,
-                                fontWeight = FontWeight.SemiBold,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-                        if (hasBody) {
-                            Text(
-                                text = entry.body,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-                    }
-                }
-
-                Surface(
-                    shape = RoundedCornerShape(8.dp),
-                    color = MaterialTheme.colorScheme.primaryContainer,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.NotificationsOff,
-                            contentDescription = null,
-                            modifier = Modifier.size(16.dp),
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer
-                        )
-                        Column {
-                            Text(
-                                text = stringResource(R.string.pn_ignore_dialog_scope_label, entry.appName),
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer
-                            )
-                            Text(
-                                text = stringResource(R.string.pn_ignore_dialog_scope_hint, entry.appName),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f)
-                            )
-                        }
-                    }
-                }
-
-                Text(
-                    text = stringResource(R.string.pn_ignore_scope_note),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-
-                Text(
-                    text = stringResource(R.string.pn_ignore_dialog_content_section),
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.SemiBold
-                )
-
-                Text(
-                    text = stringResource(R.string.pn_ignore_dialog_content_hint, entry.appName),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-
-                if (hasTitle) {
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        OutlinedTextField(
-                            value = titleText,
-                            onValueChange = {
-                                titleText = it
-                                errorMessage = null
-                            },
-                            label = { Text(stringResource(R.string.pn_ignore_dialog_match_title)) },
-                            placeholder = {
-                                Text(stringResource(
-                                    if (titleIsRegex) R.string.pn_ignore_dialog_hint_regex
-                                    else R.string.pn_ignore_dialog_hint_exact
-                                ))
-                            },
-                            modifier = Modifier.fillMaxWidth(),
-                            maxLines = 2,
-                            singleLine = false,
-                            textStyle = MaterialTheme.typography.bodySmall
-                        )
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    titleIsRegex = !titleIsRegex
-                                    titleText = if (titleIsRegex) suggestRegex(entry.title) else initialTitle
-                                    errorMessage = null
-                                }
-                                .padding(vertical = 8.dp)
-                        ) {
-                            Text(
-                                text = stringResource(R.string.pn_ignore_dialog_regex),
-                                style = MaterialTheme.typography.bodySmall,
-                                modifier = Modifier.weight(1f)
-                            )
-                            AppSwitch(
-                                checked = titleIsRegex,
-                                onCheckedChange = { checked ->
-                                    titleIsRegex = checked
-                                    titleText = if (checked) suggestRegex(entry.title) else initialTitle
-                                    errorMessage = null
-                                }
-                            )
-                        }
-                    }
-                }
-
-                if (hasBody) {
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        OutlinedTextField(
-                            value = bodyText,
-                            onValueChange = {
-                                bodyText = it
-                                errorMessage = null
-                            },
-                            label = { Text(stringResource(R.string.pn_ignore_dialog_match_body)) },
-                            placeholder = {
-                                Text(stringResource(
-                                    if (bodyIsRegex) R.string.pn_ignore_dialog_hint_regex
-                                    else R.string.pn_ignore_dialog_hint_exact
-                                ))
-                            },
-                            modifier = Modifier.fillMaxWidth(),
-                            maxLines = 3,
-                            singleLine = false,
-                            textStyle = MaterialTheme.typography.bodySmall
-                        )
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    bodyIsRegex = !bodyIsRegex
-                                    bodyText = if (bodyIsRegex) suggestRegex(entry.body) else initialBody
-                                    errorMessage = null
-                                }
-                                .padding(vertical = 8.dp)
-                        ) {
-                            Text(
-                                text = stringResource(R.string.pn_ignore_dialog_regex),
-                                style = MaterialTheme.typography.bodySmall,
-                                modifier = Modifier.weight(1f)
-                            )
-                            AppSwitch(
-                                checked = bodyIsRegex,
-                                onCheckedChange = { checked ->
-                                    bodyIsRegex = checked
-                                    bodyText = if (checked) suggestRegex(entry.body) else initialBody
-                                    errorMessage = null
-                                }
-                            )
-                        }
-                    }
-                }
-
-                FilterBlockRow(
-                    checked = blocksNotification,
-                    onCheckedChange = { blocksNotification = it }
-                )
-
-                errorMessage?.let { msg ->
-                    Text(
-                        text = msg,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.error
-                    )
-                }
-            }
-        },
-        confirmButton = {
-            Button(onClick = {
-                val useTitleFilter = hasTitle && titleText.isNotBlank()
-                val useBodyFilter = hasBody && bodyText.isNotBlank()
-                if (useTitleFilter && titleIsRegex) {
-                    try { Regex(titleText.trim()) } catch (e: Exception) {
-                        errorMessage = "Invalid title regex: ${e.message}"
-                        return@Button
-                    }
-                }
-                if (useBodyFilter && bodyIsRegex) {
-                    try { Regex(bodyText.trim()) } catch (e: Exception) {
-                        errorMessage = "Invalid body regex: ${e.message}"
-                        return@Button
-                    }
-                }
-                onSave(
-                    if (useTitleFilter) titleText.trim() else null,
-                    titleIsRegex,
-                    if (useBodyFilter) bodyText.trim() else null,
-                    bodyIsRegex,
-                    blocksNotification
-                )
-            }, shapes = ButtonDefaults.shapes()) {
-                Text(stringResource(R.string.pn_ignore_dialog_save))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) {
-                Text(stringResource(R.string.cancel))
-            }
-        }
-    )
-}
+private fun filterFrom(entry: LogEntry): IgnoreRule =
+    IgnoreRule(type = IgnoreType.APP, packageName = entry.packageName, appName = entry.appName)
+        .withPatterns(entry.title, false, if (entry.title.isBlank()) entry.body else "", false)

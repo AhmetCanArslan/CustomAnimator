@@ -830,6 +830,7 @@ Ignore a notification from the logs to suppress it in the future.</string>
     <string name="pn_filter_action_dismiss">Dismiss it</string>
     <string name="pn_filter_action_keep_desc">The notification still shows up in the shade. It is only left out of the history and your rules.</string>
     <string name="pn_filter_action_dismiss_desc">The notification is also dismissed from the shade. Ongoing notifications cannot be dismissed.</string>
+    <string name="pn_filter_from_log_cd">Filter notifications like this</string>
     <string name="pn_filter_pick_app">Choose an app</string>
     <string name="pn_filter_block">Remove notification</string>
     <string name="pn_filter_block_desc">Dismisses matching notifications from the notification shade</string>

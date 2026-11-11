@@ -772,6 +772,7 @@ Tagal ng Animator: %3$.2f</string>
     <string name="pn_filter_action_dismiss">Alisin</string>
     <string name="pn_filter_action_keep_desc">Makikita pa rin ang notification sa shade. Hindi lang ito isasama sa history at sa iyong mga rule.</string>
     <string name="pn_filter_action_dismiss_desc">Aalisin din ang notification sa shade. Hindi maaalis ang mga ongoing notification.</string>
+    <string name="pn_filter_from_log_cd">I-filter ang mga katulad na notification</string>
     <string name="pn_filter_pick_app">Pumili ng app</string>
     <string name="pn_filter_block">Alisin ang notification</string>
     <string name="pn_filter_block_desc">Inaalis sa notification shade ang mga tumutugmang notification</string>

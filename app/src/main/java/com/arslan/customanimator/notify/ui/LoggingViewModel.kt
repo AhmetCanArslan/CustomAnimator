@@ -7,7 +7,6 @@ import androidx.lifecycle.viewModelScope
 import com.arslan.customanimator.notify.data.IgnoreManager
 import com.arslan.customanimator.utils.AppIconBitmaps
 import com.arslan.customanimator.notify.data.IgnoreRule
-import com.arslan.customanimator.notify.data.IgnoreType
 import com.arslan.customanimator.notify.data.LogEntry
 import com.arslan.customanimator.notify.data.LoggingManager
 import com.arslan.customanimator.notify.data.LoggingPreferences
@@ -71,66 +70,8 @@ class LoggingViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    fun ignoreFromDialog(
-        entry: LogEntry,
-        titlePattern: String?,
-        titleIsRegex: Boolean,
-        bodyPattern: String?,
-        bodyIsRegex: Boolean,
-        blocksNotification: Boolean
-    ) {
-        viewModelScope.launch(Dispatchers.IO) {
-            if (titlePattern == null && bodyPattern == null) {
-                ignoreManager.addRule(
-                    IgnoreRule(
-                        type = IgnoreType.APP,
-                        packageName = entry.packageName,
-                        appName = entry.appName,
-                        blocksNotification = blocksNotification
-                    )
-                )
-                return@launch
-            }
-            if (titlePattern != null && bodyPattern != null) {
-                ignoreManager.addRule(
-                    IgnoreRule(
-                        type = IgnoreType.TITLE_AND_BODY,
-                        packageName = entry.packageName,
-                        appName = entry.appName,
-                        blocksNotification = blocksNotification,
-                        matchValue = titlePattern,
-                        isRegex = titleIsRegex,
-                        matchValue2 = bodyPattern,
-                        isRegex2 = bodyIsRegex
-                    )
-                )
-                return@launch
-            }
-            if (titlePattern != null) {
-                ignoreManager.addRule(
-                    IgnoreRule(
-                        type = IgnoreType.TITLE,
-                        packageName = entry.packageName,
-                        appName = entry.appName,
-                        blocksNotification = blocksNotification,
-                        matchValue = titlePattern,
-                        isRegex = titleIsRegex
-                    )
-                )
-            }
-            if (bodyPattern != null) {
-                ignoreManager.addRule(
-                    IgnoreRule(
-                        type = IgnoreType.BODY,
-                        packageName = entry.packageName,
-                        appName = entry.appName,
-                        blocksNotification = blocksNotification,
-                        matchValue = bodyPattern,
-                        isRegex = bodyIsRegex
-                    )
-                )
-            }
-        }
+    fun saveFilter(rule: IgnoreRule) {
+        viewModelScope.launch(Dispatchers.IO) { ignoreManager.saveRule(rule) }
     }
 
     fun clearLogs() {

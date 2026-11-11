@@ -816,6 +816,7 @@
     <string name="pn_filter_action_dismiss">أزله</string>
     <string name="pn_filter_action_keep_desc">يبقى الإشعار ظاهرًا في اللوحة، لكنه يُستبعد من السجل ومن قواعدك.</string>
     <string name="pn_filter_action_dismiss_desc">يُزال الإشعار من اللوحة أيضًا. لا يمكن إزالة الإشعارات المستمرة.</string>
+    <string name="pn_filter_from_log_cd">فلترة الإشعارات المشابهة</string>
     <string name="pn_filter_pick_app">اختر تطبيقًا</string>
     <string name="pn_filter_block">إزالة الإشعار</string>
     <string name="pn_filter_block_desc">يحذف الإشعارات المطابقة من لوحة الإشعارات</string>
