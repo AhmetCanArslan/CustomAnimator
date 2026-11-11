@@ -1,5 +1,6 @@
 package com.arslan.customanimator
 
+import com.arslan.customanimator.utils.PremiumLimits
 import android.text.format.Formatter
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -73,11 +74,13 @@ fun ApkExtractorScreen(
         }
     }
     val startExport: (ApkExtractorApp, ApkExtractorFormat) -> Unit = { app, format ->
-        if (ApkExtractorManager.needsStoragePermission(context)) {
-            pendingExport = app to format
-            storagePermission.launch(ApkExtractorManager.STORAGE_PERMISSION)
-        } else {
-            export(app, format)
+        runWithUseLimit(context, PremiumLimits.Limited.APK_EXTRACTOR) {
+            if (ApkExtractorManager.needsStoragePermission(context)) {
+                pendingExport = app to format
+                storagePermission.launch(ApkExtractorManager.STORAGE_PERMISSION)
+            } else {
+                export(app, format)
+            }
         }
     }
     val onAppClick: (InstalledAppInfo) -> Unit = { picked ->
