@@ -194,7 +194,6 @@ private fun searchEntries(): List<SearchEntry> = listOf(
     HomeTab.BATTERY.row(R.string.bt_trigger_level, R.string.bt_trigger_level_desc),
     HomeTab.BATTERY.row(R.string.bt_auto_mode, R.string.bt_auto_mode_desc),
     HomeTab.BATTERY.row(R.string.bt_sticky, R.string.bt_sticky_desc),
-    HomeTab.BATTERY.row(R.string.bt_app_standby, R.string.bt_app_standby_desc),
     HomeTab.BATTERY.row(R.string.bt_adaptive_battery, R.string.bt_adaptive_battery_desc),
     HomeTab.BATTERY.row(R.string.bt_app_auto_restriction, R.string.bt_app_auto_restriction_desc),
     HomeTab.BATTERY.row(R.string.bt_cached_freezer, R.string.bt_cached_freezer_desc, Icons.Filled.Memory),

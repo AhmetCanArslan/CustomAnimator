@@ -66,7 +66,6 @@ fun BatteryScreenContent(
     val autoMode = remember(refreshToken) {
         mgr.getGlobalInt(resolver, mgr.KEY_AUTOMATIC_POWER_SAVE_MODE, 0)
     }
-    val appStandby = remember(refreshToken) { mgr.getGlobalInt(resolver, mgr.KEY_APP_STANDBY, 1) == 1 }
     val adaptiveBattery = remember(refreshToken) {
         mgr.getGlobalInt(resolver, mgr.KEY_ADAPTIVE_BATTERY, 1) == 1
     }
@@ -442,14 +441,6 @@ fun BatteryScreenContent(
         item {
             AppCard(contentPadding = 0.dp) {
                 Column {
-                    BatteryToggleRow(
-                        title = stringResource(R.string.bt_app_standby),
-                        description = stringResource(R.string.bt_app_standby_desc),
-                        checked = appStandby,
-                        enabled = canWrite
-                    ) { writeGlobal(mgr.KEY_APP_STANDBY, if (it) "1" else "0") }
-
-                    HorizontalDivider()
                     BatteryToggleRow(
                         title = stringResource(R.string.bt_adaptive_battery),
                         description = stringResource(R.string.bt_adaptive_battery_desc),
