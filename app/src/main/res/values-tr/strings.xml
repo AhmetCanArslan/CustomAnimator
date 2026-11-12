@@ -2162,7 +2162,7 @@ Animatör Süresi: %3$.2f</string>
     <string name="data_usage_removed_apps">Kaldırılan uygulamalar</string>
     <string name="data_limits">Veri Kotaları</string>
     <string name="data_limits_desc">Bir uygulama günde çok fazla mobil veri kullandığında uyarı alın veya internetini kesin</string>
-    <string name="data_limits_info">Her uygulama için günlük mobil veri sınırı belirleyin. Uygulama açıkken kullanımı birkaç dakikada bir kontrol edilir; sınıra ulaşınca bildirim alırsınız ve isterseniz uygulamanın interneti gece yarısına kadar kesilir. Wi-Fi kullanımı sınıra sayılmaz.</string>
+    <string name="data_limits_info">Her uygulama için günlük mobil veri sınırı belirleyin. Mobil veri kullanımı arttığında sistem bu uygulamaya haber verir, arka planda sürekli kontrol yapılmaz; bir uygulama sınıra ulaşınca bildirim alırsınız ve isterseniz interneti gece yarısına kadar kesilir. Wi-Fi kullanımı sınıra sayılmaz.</string>
     <string name="data_limit_used_today">Bugün: %1$s</string>
     <string name="data_limit_per_day">Sınır: günde %1$s</string>
     <string name="data_limit_megabytes">Günlük mobil veri sınırı (MB)</string>

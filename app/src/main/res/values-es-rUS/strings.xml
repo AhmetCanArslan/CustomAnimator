@@ -2154,7 +2154,7 @@ Duración del Animador: %3$.2f</string>
     <string name="data_usage_removed_apps">Apps eliminadas</string>
     <string name="data_limits">Límites de datos</string>
     <string name="data_limits_desc">Recibe un aviso o corta el internet de una app cuando usa demasiados datos móviles en un día</string>
-    <string name="data_limits_info">Define un límite diario de datos móviles por app. Mientras la app está abierta, su uso se revisa cada pocos minutos; al llegar al límite recibes una notificación y, si lo eliges, la app se queda sin internet hasta la medianoche. El Wi-Fi no cuenta para el límite.</string>
+    <string name="data_limits_info">Define un límite diario de datos móviles por app. El sistema avisa a esta app cuando aumenta el uso de datos móviles, así que no se revisa nada periódicamente en segundo plano; cuando una app llega a su límite recibes una notificación y, si lo eliges, se queda sin internet hasta la medianoche. El Wi-Fi no cuenta para el límite.</string>
     <string name="data_limit_used_today">Hoy: %1$s</string>
     <string name="data_limit_per_day">Límite: %1$s por día</string>
     <string name="data_limit_megabytes">Límite diario de datos móviles (MB)</string>

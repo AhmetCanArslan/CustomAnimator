@@ -2207,7 +2207,7 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="data_usage_removed_apps">Removed apps</string>
     <string name="data_limits">Data Limits</string>
     <string name="data_limits_desc">Get warned or cut an app\'s internet when it uses too much mobile data in a day</string>
-    <string name="data_limits_info">Set a daily mobile data limit per app. While the app is open, its use is checked every few minutes; when it reaches the limit you get a notification and, if you choose, the app loses internet until midnight. Wi-Fi does not count toward the limit.</string>
+    <string name="data_limits_info">Set a daily mobile data limit per app. The system tells this app when mobile data use grows, so nothing is polled in the background; when an app reaches its limit you get a notification and, if you choose, it loses internet until midnight. Wi-Fi does not count toward the limit.</string>
     <string name="data_limit_used_today">Today: %1$s</string>
     <string name="data_limit_per_day">Limit: %1$s per day</string>
     <string name="data_limit_megabytes">Daily mobile data limit (MB)</string>

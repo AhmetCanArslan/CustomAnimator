@@ -2154,7 +2154,7 @@ Durasi Animator: %3$.2f</string>
     <string name="data_usage_removed_apps">Aplikasi yang dihapus</string>
     <string name="data_limits">Batas Data</string>
     <string name="data_limits_desc">Dapatkan peringatan atau putuskan internet aplikasi saat memakai terlalu banyak data seluler dalam sehari</string>
-    <string name="data_limits_info">Tetapkan batas data seluler harian per aplikasi. Selama aplikasi terbuka, penggunaannya diperiksa setiap beberapa menit; saat mencapai batas Anda mendapat notifikasi dan, jika dipilih, aplikasi kehilangan internet hingga tengah malam. Wi-Fi tidak dihitung dalam batas.</string>
+    <string name="data_limits_info">Tetapkan batas data seluler harian per aplikasi. Sistem memberi tahu aplikasi ini saat penggunaan data seluler bertambah, jadi tidak ada pemeriksaan berkala di latar belakang; saat aplikasi mencapai batasnya Anda mendapat notifikasi dan, jika dipilih, aplikasi kehilangan internet hingga tengah malam. Wi-Fi tidak dihitung dalam batas.</string>
     <string name="data_limit_used_today">Hari ini: %1$s</string>
     <string name="data_limit_per_day">Batas: %1$s per hari</string>
     <string name="data_limit_megabytes">Batas data seluler harian (MB)</string>

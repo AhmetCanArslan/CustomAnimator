@@ -2174,7 +2174,7 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="data_usage_removed_apps">App rimosse</string>
     <string name="data_limits">Limiti dati</string>
     <string name="data_limits_desc">Ricevi un avviso o togli internet a un\'app quando usa troppi dati mobili in un giorno</string>
-    <string name="data_limits_info">Imposta un limite giornaliero di dati mobili per app. Mentre l\'app è aperta, l\'uso viene controllato ogni pochi minuti; quando raggiunge il limite ricevi una notifica e, se lo scegli, l\'app resta senza internet fino a mezzanotte. Il Wi-Fi non conta nel limite.</string>
+    <string name="data_limits_info">Imposta un limite giornaliero di dati mobili per app. Il sistema avvisa questa app quando l\'uso dei dati mobili aumenta, quindi non c\'è alcun controllo periodico in background; quando un\'app raggiunge il limite ricevi una notifica e, se lo scegli, resta senza internet fino a mezzanotte. Il Wi-Fi non conta nel limite.</string>
     <string name="data_limit_used_today">Oggi: %1$s</string>
     <string name="data_limit_per_day">Limite: %1$s al giorno</string>
     <string name="data_limit_megabytes">Limite giornaliero dati mobili (MB)</string>
