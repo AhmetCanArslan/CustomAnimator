@@ -2127,7 +2127,7 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="backup_section_presets">Presets, profiles and tiles</string>
     <string name="backup_section_presets_desc">Animation, width and terminal presets, toggle tiles and profiles</string>
     <string name="backup_section_app_lists">App lists</string>
-    <string name="backup_section_app_lists_desc">Auto Force-Stop, Permission Disabler, Close Apps and Game Mode lists</string>
+    <string name="backup_section_app_lists_desc">Auto Force-Stop, Permission Disabler, Close Apps, Game Mode lists and data limits</string>
     <string name="backup_section_buttons">Button remapping</string>
     <string name="backup_section_buttons_desc">Power and volume button actions</string>
     <string name="backup_section_app_settings">App settings</string>
@@ -2193,6 +2193,20 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="data_usage_amount" translatable="false">%1$s %2$s</string>
     <string name="data_usage_tethering">Hotspot &amp; tethering</string>
     <string name="data_usage_removed_apps">Removed apps</string>
+    <string name="data_limits">Data Limits</string>
+    <string name="data_limits_desc">Get warned or cut an app\'s internet when it uses too much mobile data in a day</string>
+    <string name="data_limits_info">Set a daily mobile data limit per app. While the app is open, its use is checked every few minutes; when it reaches the limit you get a notification and, if you choose, the app loses internet until midnight. Wi-Fi does not count toward the limit.</string>
+    <string name="data_limit_used_today">Today: %1$s</string>
+    <string name="data_limit_per_day">Limit: %1$s per day</string>
+    <string name="data_limit_megabytes">Daily mobile data limit (MB)</string>
+    <string name="data_limit_block">Cut internet when reached</string>
+    <string name="data_limit_block_desc">Blocks all of the app\'s internet, Wi-Fi included, until midnight</string>
+    <string name="data_limit_remove">Remove limit</string>
+    <string name="data_limit_exceeded_title">%1$s reached its data limit</string>
+    <string name="data_limit_exceeded_text">Used %1$s of mobile data today; the limit is %2$s.</string>
+    <string name="data_limit_exceeded_blocked_text">Used %1$s of mobile data today; the limit is %2$s. Its internet is off until midnight.</string>
+    <string name="data_limit_channel_name">Data limits</string>
+    <string name="data_limit_channel_desc">Alerts when an app reaches its daily mobile data limit</string>
     <string name="permission_report">Permission report</string>
     <string name="permission_report_desc">Which apps hold location, camera, contacts and other sensitive permissions</string>
     <string name="permission_report_info">Lists the sensitive permissions each app has been granted, grouped by type. Tap an app to open its info page. Revoking a permission may close the app; it can ask for it again the next time it needs it.</string>
