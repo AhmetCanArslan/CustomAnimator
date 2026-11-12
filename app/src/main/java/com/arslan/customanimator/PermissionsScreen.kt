@@ -1,6 +1,8 @@
 package com.arslan.customanimator
 
 import android.Manifest
+import android.app.AppOpsManager
+import android.os.Process
 import android.content.ClipData
 import android.app.NotificationManager
 import android.content.ClipboardManager
@@ -23,6 +25,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BatteryFull
+import androidx.compose.material.icons.filled.DataUsage
 import androidx.compose.material.icons.filled.Downloading
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.CheckCircle
@@ -78,7 +81,8 @@ enum class AppPermission {
     OVERLAY,
     BATTERY_UNRESTRICTED,
     SCREENSHOT_FOLDER,
-    PROMOTED_NOTIFICATIONS
+    PROMOTED_NOTIFICATIONS,
+    USAGE_ACCESS
 }
 
 data class PermissionEntry(
@@ -117,6 +121,19 @@ fun isPermissionGranted(context: Context, permission: AppPermission): Boolean = 
     AppPermission.PROMOTED_NOTIFICATIONS ->
         !LiveUpdatesManager.isSupported() ||
             context.getSystemService(NotificationManager::class.java).canPostPromotedNotifications()
+
+    AppPermission.USAGE_ACCESS -> hasUsageAccess(context)
+}
+
+private fun hasUsageAccess(context: Context): Boolean {
+    val appOps = context.getSystemService(AppOpsManager::class.java)
+    val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        appOps.unsafeCheckOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), context.packageName)
+    } else {
+        @Suppress("DEPRECATION")
+        appOps.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), context.packageName)
+    }
+    return mode == AppOpsManager.MODE_ALLOWED
 }
 
 private val NOTIFY_BASE_REQUIRED = listOf(
@@ -148,6 +165,8 @@ val LIVE_UPDATES_PERMISSIONS = listOf(
     AppPermission.PROMOTED_NOTIFICATIONS
 )
 
+val DATA_LIMIT_PERMISSIONS = listOf(AppPermission.USAGE_ACCESS)
+
 val SCREENSHOT_PERMISSIONS = listOf(
     AppPermission.SCREENSHOT_FOLDER,
     AppPermission.POST_NOTIFICATIONS,
@@ -165,7 +184,8 @@ private val NOTIFICATION_PERMISSIONS = listOfNotNull(
 private val OTHER_PERMISSIONS = listOf(
     AppPermission.OVERLAY,
     AppPermission.BATTERY_UNRESTRICTED,
-    AppPermission.SCREENSHOT_FOLDER
+    AppPermission.SCREENSHOT_FOLDER,
+    AppPermission.USAGE_ACCESS
 )
 
 private val PERMISSION_ICONS = mapOf(
@@ -176,7 +196,8 @@ private val PERMISSION_ICONS = mapOf(
     AppPermission.OVERLAY to Icons.Filled.Layers,
     AppPermission.BATTERY_UNRESTRICTED to Icons.Filled.BatteryFull,
     AppPermission.SCREENSHOT_FOLDER to Icons.Filled.Folder,
-    AppPermission.PROMOTED_NOTIFICATIONS to Icons.Filled.Downloading
+    AppPermission.PROMOTED_NOTIFICATIONS to Icons.Filled.Downloading,
+    AppPermission.USAGE_ACCESS to Icons.Filled.DataUsage
 )
 
 private val PERMISSION_TITLES = mapOf(
@@ -187,7 +208,8 @@ private val PERMISSION_TITLES = mapOf(
     AppPermission.OVERLAY to R.string.pn_permission_overlay_title,
     AppPermission.BATTERY_UNRESTRICTED to R.string.pn_permission_run_background,
     AppPermission.SCREENSHOT_FOLDER to R.string.screenshot_perm_folder,
-    AppPermission.PROMOTED_NOTIFICATIONS to R.string.permission_live_updates
+    AppPermission.PROMOTED_NOTIFICATIONS to R.string.permission_live_updates,
+    AppPermission.USAGE_ACCESS to R.string.permission_usage_access
 )
 
 private val PERMISSION_DESCRIPTIONS = mapOf(
@@ -198,7 +220,8 @@ private val PERMISSION_DESCRIPTIONS = mapOf(
     AppPermission.OVERLAY to R.string.permission_overlay_desc,
     AppPermission.BATTERY_UNRESTRICTED to R.string.pn_permission_run_background_desc,
     AppPermission.SCREENSHOT_FOLDER to R.string.permission_screenshot_folder_desc,
-    AppPermission.PROMOTED_NOTIFICATIONS to R.string.permission_live_updates_desc
+    AppPermission.PROMOTED_NOTIFICATIONS to R.string.permission_live_updates_desc,
+    AppPermission.USAGE_ACCESS to R.string.permission_usage_access_desc
 )
 
 private fun descriptionOf(permission: AppPermission, granted: Boolean, isShizukuAvailable: Boolean): Int = when {
@@ -270,6 +293,14 @@ private fun grantSecureSettings(context: Context): Boolean {
     return granted
 }
 
+private fun grantUsageAccess(context: Context): Boolean {
+    val granted = ShizukuHelper.executeShellCommand(
+        arrayOf("appops", "set", context.packageName, "GET_USAGE_STATS", "allow")
+    )
+    if (!granted) Toast.makeText(context, ShizukuHelper.failureMessage(context), Toast.LENGTH_SHORT).show()
+    return granted
+}
+
 private fun settingsIntentOf(context: Context, permission: AppPermission): Intent {
     if (permission == AppPermission.NOTIFICATION_ACCESS) {
         return Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
@@ -335,6 +366,8 @@ fun rememberPermissionRequester(
 
             AppPermission.SCREENSHOT_FOLDER -> screenshotFolderLauncher.launch(ScreenshotFolder.initialUri)
 
+            AppPermission.USAGE_ACCESS -> if (grantUsageAccess(context)) onChanged()
+
             AppPermission.NOTIFICATION_ACCESS,
             AppPermission.PROMOTED_NOTIFICATIONS,
             AppPermission.OVERLAY,
@@ -366,7 +399,11 @@ fun PermissionsScreen(
     val otherItems = key(refresh.intValue) {
         permissionEntries(
             OTHER_PERMISSIONS,
-            setOfNotNull(AppPermission.SCREENSHOT_FOLDER, AppPermission.OVERLAY.takeIf { it !in notifyRequired })
+            setOfNotNull(
+                AppPermission.SCREENSHOT_FOLDER,
+                AppPermission.USAGE_ACCESS,
+                AppPermission.OVERLAY.takeIf { it !in notifyRequired }
+            )
         )
     }
     val allEntries = systemEntries + notificationItems + otherItems
