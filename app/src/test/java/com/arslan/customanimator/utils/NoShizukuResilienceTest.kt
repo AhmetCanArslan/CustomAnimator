@@ -168,6 +168,12 @@ class NoShizukuResilienceTest {
     }
 
     @Test
+    fun wifiAnalyzerScansNothingWithoutShizuku() {
+        assertFalse(WifiAnalyzerManager.startScan())
+        assertNull(WifiAnalyzerManager.results())
+    }
+
+    @Test
     fun permissionRevokeFailsWithoutShizuku() {
         val holder = PermissionHolder("com.example.app", listOf("android.permission.CAMERA"))
         assertFalse(PermissionReportManager.revoke(holder))
