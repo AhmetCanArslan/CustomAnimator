@@ -140,11 +140,7 @@ fun StandbyBucketScreen(
             onDismiss = { editing = null },
             onChoose = { bucket ->
                 editing = null
-                if (bucket == null) {
-                    choose(app.packageName, null)
-                } else {
-                    runWithAppLimit(context, overrides.keys, app.packageName) { choose(app.packageName, bucket) }
-                }
+                choose(app.packageName, bucket)
             }
         )
     }
