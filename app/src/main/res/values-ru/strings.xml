@@ -470,6 +470,8 @@
     <string name="premium_feature_unlimited_items">Неограниченные ярлыки и правила уведомлений</string>
     <string name="premium_feature_buttons">Двойное и тройное нажатие и переназначение кнопок громкости</string>
     <string name="premium_feature_advanced">Редактор базы настроек, тесты состояния устройства, разрешение и FPS для каждой игры</string>
+    <string name="premium_feature_insights">Операции приложений, группы ожидания, история активности, лимиты трафика, анализатор Wi-Fi, отчёт о батарее и инструменты NFC</string>
+    <string name="premium_feature_required">%1$s требует Premium.</string>
     <string name="premium_button_required">Двойное и тройное нажатие и кнопки громкости требуют Premium.</string>
     <string name="premium_settings_database_required">Редактор базы данных настроек требует Premium.</string>
     <string name="fps_meter_hint">Перетащите счётчик, чтобы переместить его. Выключите, чтобы убрать наложение.</string>

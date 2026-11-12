@@ -470,6 +470,8 @@ Animatör Süresi: %3$.2f</string>
     <string name="premium_feature_unlimited_items">Sınırsız kısayol ve bildirim kuralı</string>
     <string name="premium_feature_buttons">Çift basma, üçlü basma ve ses tuşu atamaları</string>
     <string name="premium_feature_advanced">Ayar veritabanı düzenleyicisi, cihaz sağlığı testleri ve oyun başına çözünürlük ile FPS</string>
+    <string name="premium_feature_insights">Uygulama işlemleri, bekleme grupları, etkinlik geçmişi, veri kotaları, Wi-Fi analizörü, pil raporu ve NFC araçları</string>
+    <string name="premium_feature_required">%1$s Premium gerektirir.</string>
     <string name="premium_button_required">Çift basış, üçlü basış ve ses tuşları Premium gerektirir.</string>
     <string name="premium_settings_database_required">Ayar veritabanı düzenleyicisi Premium gerektirir.</string>
     <string name="fps_meter_hint">Sayacı sürükleyerek taşıyabilirsiniz. Katmanı kaldırmak için bunu kapatın.</string>

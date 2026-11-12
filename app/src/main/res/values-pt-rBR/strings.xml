@@ -470,6 +470,8 @@ Duração do Animador: %3$.2f</string>
     <string name="premium_feature_unlimited_items">Atalhos e regras de notificação ilimitados</string>
     <string name="premium_feature_buttons">Remapeamento de toque duplo, toque triplo e botões de volume</string>
     <string name="premium_feature_advanced">Editor do banco de dados de configurações, testes de saúde do aparelho e resolução e FPS por jogo</string>
+    <string name="premium_feature_insights">Operações de apps, grupos de espera, histórico de atividade, limites de dados, analisador de Wi-Fi, relatório da bateria e ferramentas NFC</string>
+    <string name="premium_feature_required">%1$s exige Premium.</string>
     <string name="premium_button_required">Toque duplo, triplo e botões de volume exigem Premium.</string>
     <string name="premium_settings_database_required">O editor do banco de dados de configurações exige Premium.</string>
     <string name="fps_meter_hint">Arraste o contador para movê-lo. Desative para remover a sobreposição.</string>

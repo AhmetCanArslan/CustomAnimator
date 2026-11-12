@@ -470,6 +470,8 @@ Tagal ng Animator: %3$.2f</string>
     <string name="premium_feature_unlimited_items">Walang limitasyong shortcut at notification rule</string>
     <string name="premium_feature_buttons">Pag-remap ng double press, triple press at volume key</string>
     <string name="premium_feature_advanced">Settings database editor, mga device health test at resolution at FPS kada laro</string>
+    <string name="premium_feature_insights">App Ops, standby bucket, kasaysayan ng aktibidad, mga limit sa data, Wi-Fi analyzer, ulat ng baterya at mga NFC tool</string>
+    <string name="premium_feature_required">Kailangan ng Premium ang %1$s.</string>
     <string name="premium_button_required">Kailangan ng Premium ang double press, triple press at volume button.</string>
     <string name="premium_settings_database_required">Kailangan ng Premium ang editor ng settings database.</string>
     <string name="fps_meter_hint">I-drag ang counter para ilipat ito. I-off ito para alisin ang overlay.</string>

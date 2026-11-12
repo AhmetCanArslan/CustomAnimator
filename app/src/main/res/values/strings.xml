@@ -690,6 +690,8 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="premium_feature_unlimited_items">Unlimited shortcuts and notification rules</string>
     <string name="premium_feature_buttons">Double press, triple press and volume key remapping</string>
     <string name="premium_feature_advanced">Settings database editor, device health tests and per-game resolution and FPS</string>
+    <string name="premium_feature_insights">App Ops, standby buckets, activity history, data limits, Wi-Fi analyzer, battery report and NFC tools</string>
+    <string name="premium_feature_required">%1$s needs Premium.</string>
     <string name="premium_button_required">Double press, triple press and volume buttons need Premium.</string>
     <string name="premium_settings_database_required">The settings database editor needs Premium.</string>
     <string name="sound_tile_label">Sound</string>

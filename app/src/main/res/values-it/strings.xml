@@ -490,6 +490,8 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="premium_feature_unlimited_items">Scorciatoie e regole di notifica illimitate</string>
     <string name="premium_feature_buttons">Rimappatura di doppia pressione, tripla pressione e tasti del volume</string>
     <string name="premium_feature_advanced">Editor del database delle impostazioni, test di salute del dispositivo e risoluzione e FPS per gioco</string>
+    <string name="premium_feature_insights">Operazioni app, gruppi di standby, cronologia attività, limiti dati, analizzatore Wi-Fi, report batteria e strumenti NFC</string>
+    <string name="premium_feature_required">%1$s richiede Premium.</string>
     <string name="premium_button_required">Doppia pressione, tripla pressione e tasti del volume richiedono Premium.</string>
     <string name="premium_settings_database_required">L\'editor del database delle impostazioni richiede Premium.</string>
     <string name="fps_meter_hint">Trascina il contatore per spostarlo. Disattiva per rimuovere l\'overlay.</string>

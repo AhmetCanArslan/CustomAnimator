@@ -470,6 +470,8 @@ Durasi Animator: %3$.2f</string>
     <string name="premium_feature_unlimited_items">Pintasan dan aturan notifikasi tanpa batas</string>
     <string name="premium_feature_buttons">Pemetaan ulang tekan dua kali, tekan tiga kali, dan tombol volume</string>
     <string name="premium_feature_advanced">Editor database setelan, tes kesehatan perangkat, serta resolusi dan FPS per game</string>
+    <string name="premium_feature_insights">Operasi aplikasi, bucket standby, riwayat aktivitas, batas data, penganalisis Wi-Fi, laporan baterai, dan alat NFC</string>
+    <string name="premium_feature_required">%1$s memerlukan Premium.</string>
     <string name="premium_button_required">Tekan dua kali, tiga kali, dan tombol volume memerlukan Premium.</string>
     <string name="premium_settings_database_required">Editor database pengaturan memerlukan Premium.</string>
     <string name="fps_meter_hint">Seret penghitung untuk memindahkannya. Matikan ini untuk menghapus overlay.</string>

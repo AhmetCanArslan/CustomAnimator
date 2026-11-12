@@ -676,6 +676,8 @@
     <string name="premium_feature_unlimited_items">اختصارات وقواعد إشعارات غير محدودة</string>
     <string name="premium_feature_buttons">تعيين الضغط المزدوج والثلاثي وأزرار الصوت</string>
     <string name="premium_feature_advanced">محرر قاعدة بيانات الإعدادات واختبارات صحة الجهاز ودقة ومعدل إطارات لكل لعبة</string>
+    <string name="premium_feature_insights">عمليات التطبيقات ومجموعات الاستعداد وسجل النشاط وحدود البيانات ومحلل Wi-Fi وتقرير البطارية وأدوات NFC</string>
+    <string name="premium_feature_required">%1$s يتطلب النسخة المدفوعة.</string>
     <string name="premium_button_required">الضغط المزدوج والثلاثي وأزرار الصوت تتطلب النسخة المدفوعة.</string>
     <string name="premium_settings_database_required">محرر قاعدة بيانات الإعدادات يتطلب النسخة المدفوعة.</string>
     <string name="sound_tile_label">الصوت</string>
