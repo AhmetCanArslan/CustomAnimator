@@ -2111,5 +2111,30 @@ Duração do Animador: %3$.2f</string>
     <string name="app_op_mode_ignore_desc">Bloqueado silenciosamente; o app recebe dados vazios ou nenhum</string>
     <string name="app_op_mode_default">Padrão</string>
     <string name="app_op_mode_default_desc">Deixe o Android e as permissões do app decidirem</string>
+    <string name="permission_report">Relatório de permissões</string>
+    <string name="permission_report_desc">Apps com permissões de localização, câmera, contatos e outras permissões sensíveis</string>
+    <string name="permission_report_info">Lista as permissões sensíveis concedidas a cada app, agrupadas por tipo. Toque em um app para abrir a página de informações dele. Revogar uma permissão pode fechar o app; ele poderá pedi-la de novo quando precisar.</string>
+    <string name="permission_report_empty">Nenhum app tem permissões sensíveis</string>
+    <string name="permission_report_revoke">Revogar</string>
+    <string name="permission_report_revoke_all">Revogar de todos os apps</string>
+    <string name="permission_group_location">Localização</string>
+    <string name="permission_group_contacts">Contatos</string>
+    <string name="permission_group_phone">Telefone</string>
+    <string name="permission_group_call_log">Registro de chamadas</string>
+    <string name="permission_group_sms">SMS</string>
+    <string name="permission_group_calendar">Agenda</string>
+    <string name="permission_group_storage">Arquivos e mídia</string>
+    <string name="permission_group_nearby_devices">Dispositivos por perto</string>
+    <string name="permission_group_body_sensors">Sensores corporais</string>
+    <string name="permission_group_physical_activity">Atividade física</string>
+    <string name="permission_group_notifications">Notificações</string>
     <string name="qs_tiles_builtin_lock_screen_desc">Desligue a tela e bloqueie o dispositivo com o Shizuku</string>
+    <plurals name="permission_report_app_count">
+        <item quantity="one">%1$d app</item>
+        <item quantity="other">%1$d apps</item>
+    </plurals>
+    <plurals name="permission_report_revoke_all_confirm">
+        <item quantity="one">Revogar %1$s de %2$d app? Ele pode fechar se estiver em execução.</item>
+        <item quantity="other">Revogar %1$s de %2$d apps? Apps em execução podem fechar.</item>
+    </plurals>
 </resources>

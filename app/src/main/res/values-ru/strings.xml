@@ -2113,5 +2113,34 @@
     <string name="app_op_mode_ignore_desc">Тихо блокируется; приложение получает пустые данные или ничего</string>
     <string name="app_op_mode_default">По умолчанию</string>
     <string name="app_op_mode_default_desc">Решают Android и разрешения приложения</string>
+    <string name="permission_report">Отчёт о разрешениях</string>
+    <string name="permission_report_desc">Приложения с доступом к местоположению, камере, контактам и другим важным данным</string>
+    <string name="permission_report_info">Показывает важные разрешения, выданные каждому приложению, с группировкой по типу. Нажмите на приложение, чтобы открыть его страницу сведений. Отзыв разрешения может закрыть приложение; оно сможет запросить его снова, когда понадобится.</string>
+    <string name="permission_report_empty">Нет приложений с важными разрешениями</string>
+    <string name="permission_report_revoke">Отозвать</string>
+    <string name="permission_report_revoke_all">Отозвать у всех приложений</string>
+    <string name="permission_group_location">Местоположение</string>
+    <string name="permission_group_contacts">Контакты</string>
+    <string name="permission_group_phone">Телефон</string>
+    <string name="permission_group_call_log">Список вызовов</string>
+    <string name="permission_group_sms">SMS</string>
+    <string name="permission_group_calendar">Календарь</string>
+    <string name="permission_group_storage">Файлы и медиаконтент</string>
+    <string name="permission_group_nearby_devices">Устройства поблизости</string>
+    <string name="permission_group_body_sensors">Нательные датчики</string>
+    <string name="permission_group_physical_activity">Физическая активность</string>
+    <string name="permission_group_notifications">Уведомления</string>
     <string name="qs_tiles_builtin_lock_screen_desc">Выключить экран и заблокировать устройство через Shizuku</string>
+    <plurals name="permission_report_app_count">
+        <item quantity="one">%1$d приложение</item>
+        <item quantity="few">%1$d приложения</item>
+        <item quantity="many">%1$d приложений</item>
+        <item quantity="other">%1$d приложения</item>
+    </plurals>
+    <plurals name="permission_report_revoke_all_confirm">
+        <item quantity="one">Отозвать «%1$s» у %2$d приложения? Если оно запущено, оно может закрыться.</item>
+        <item quantity="few">Отозвать «%1$s» у %2$d приложений? Запущенные приложения могут закрыться.</item>
+        <item quantity="many">Отозвать «%1$s» у %2$d приложений? Запущенные приложения могут закрыться.</item>
+        <item quantity="other">Отозвать «%1$s» у %2$d приложения? Запущенные приложения могут закрыться.</item>
+    </plurals>
 </resources>

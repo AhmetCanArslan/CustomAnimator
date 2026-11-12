@@ -2119,5 +2119,30 @@ Animatör Süresi: %3$.2f</string>
     <string name="app_op_mode_ignore_desc">Sessizce engellenir; uygulama boş veri alır veya hiç veri almaz</string>
     <string name="app_op_mode_default">Varsayılan</string>
     <string name="app_op_mode_default_desc">Android ve uygulamanın izinleri karar versin</string>
+    <string name="permission_report">İzin raporu</string>
+    <string name="permission_report_desc">Konum, kamera, kişiler ve diğer hassas izinlere sahip uygulamalar</string>
+    <string name="permission_report_info">Her uygulamaya verilen hassas izinleri türe göre gruplayarak listeler. Bilgi sayfasını açmak için bir uygulamaya dokunun. Bir izni geri almak uygulamayı kapatabilir; uygulama ihtiyaç duyduğunda izni yeniden isteyebilir.</string>
+    <string name="permission_report_empty">Hassas izne sahip uygulama yok</string>
+    <string name="permission_report_revoke">Geri al</string>
+    <string name="permission_report_revoke_all">Tüm uygulamalardan geri al</string>
+    <string name="permission_group_location">Konum</string>
+    <string name="permission_group_contacts">Kişiler</string>
+    <string name="permission_group_phone">Telefon</string>
+    <string name="permission_group_call_log">Arama kayıtları</string>
+    <string name="permission_group_sms">SMS</string>
+    <string name="permission_group_calendar">Takvim</string>
+    <string name="permission_group_storage">Dosyalar ve medya</string>
+    <string name="permission_group_nearby_devices">Yakındaki cihazlar</string>
+    <string name="permission_group_body_sensors">Vücut sensörleri</string>
+    <string name="permission_group_physical_activity">Fiziksel aktivite</string>
+    <string name="permission_group_notifications">Bildirimler</string>
     <string name="qs_tiles_builtin_lock_screen_desc">Ekranı Shizuku ile kapatıp cihazı kilitle</string>
+    <plurals name="permission_report_app_count">
+        <item quantity="one">%1$d uygulama</item>
+        <item quantity="other">%1$d uygulama</item>
+    </plurals>
+    <plurals name="permission_report_revoke_all_confirm">
+        <item quantity="one">%1$s izni %2$d uygulamadan geri alınsın mı? Çalışıyorsa kapanabilir.</item>
+        <item quantity="other">%1$s izni %2$d uygulamadan geri alınsın mı? Çalışan uygulamalar kapanabilir.</item>
+    </plurals>
 </resources>

@@ -2111,5 +2111,30 @@ Tagal ng Animator: %3$.2f</string>
     <string name="app_op_mode_ignore_desc">Tahimik na hinaharangan; walang laman o walang data ang nakukuha ng app</string>
     <string name="app_op_mode_default">Default</string>
     <string name="app_op_mode_default_desc">Hayaang ang Android at ang mga pahintulot ng app ang magpasya</string>
+    <string name="permission_report">Ulat ng pahintulot</string>
+    <string name="permission_report_desc">Mga app na may pahintulot sa lokasyon, camera, contact at iba pang sensitibong pahintulot</string>
+    <string name="permission_report_info">Inililista ang mga sensitibong pahintulot na ibinigay sa bawat app, nakagrupo ayon sa uri. I-tap ang app para buksan ang info page nito. Maaaring magsara ang app kapag binawi ang pahintulot; puwede itong humingi ulit kapag kailangan.</string>
+    <string name="permission_report_empty">Walang app na may sensitibong pahintulot</string>
+    <string name="permission_report_revoke">Bawiin</string>
+    <string name="permission_report_revoke_all">Bawiin sa lahat ng app</string>
+    <string name="permission_group_location">Lokasyon</string>
+    <string name="permission_group_contacts">Mga contact</string>
+    <string name="permission_group_phone">Telepono</string>
+    <string name="permission_group_call_log">Mga log ng tawag</string>
+    <string name="permission_group_sms">SMS</string>
+    <string name="permission_group_calendar">Kalendaryo</string>
+    <string name="permission_group_storage">Mga file at media</string>
+    <string name="permission_group_nearby_devices">Mga kalapit na device</string>
+    <string name="permission_group_body_sensors">Mga sensor ng katawan</string>
+    <string name="permission_group_physical_activity">Pisikal na aktibidad</string>
+    <string name="permission_group_notifications">Mga notification</string>
     <string name="qs_tiles_builtin_lock_screen_desc">I-off ang screen at i-lock ang device gamit ang Shizuku</string>
+    <plurals name="permission_report_app_count">
+        <item quantity="one">%1$d app</item>
+        <item quantity="other">%1$d na app</item>
+    </plurals>
+    <plurals name="permission_report_revoke_all_confirm">
+        <item quantity="one">Bawiin ang %1$s sa %2$d app? Maaari itong magsara kung tumatakbo.</item>
+        <item quantity="other">Bawiin ang %1$s sa %2$d na app? Maaaring magsara ang mga tumatakbong app.</item>
+    </plurals>
 </resources>

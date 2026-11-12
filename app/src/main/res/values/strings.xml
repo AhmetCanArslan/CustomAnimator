@@ -2163,5 +2163,30 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="app_op_mode_default">Default</string>
     <string name="app_op_mode_default_desc">Let Android and the app\'s permissions decide</string>
     <string name="app_op_status" translatable="false">%1$s · %2$s</string>
+    <string name="permission_report">Permission report</string>
+    <string name="permission_report_desc">Which apps hold location, camera, contacts and other sensitive permissions</string>
+    <string name="permission_report_info">Lists the sensitive permissions each app has been granted, grouped by type. Tap an app to open its info page. Revoking a permission may close the app; it can ask for it again the next time it needs it.</string>
+    <string name="permission_report_empty">No app holds a sensitive permission</string>
+    <string name="permission_report_revoke">Revoke</string>
+    <string name="permission_report_revoke_all">Revoke from all apps</string>
+    <string name="permission_group_location">Location</string>
+    <string name="permission_group_contacts">Contacts</string>
+    <string name="permission_group_phone">Phone</string>
+    <string name="permission_group_call_log">Call logs</string>
+    <string name="permission_group_sms">SMS</string>
+    <string name="permission_group_calendar">Calendar</string>
+    <string name="permission_group_storage">Files and media</string>
+    <string name="permission_group_nearby_devices">Nearby devices</string>
+    <string name="permission_group_body_sensors">Body sensors</string>
+    <string name="permission_group_physical_activity">Physical activity</string>
+    <string name="permission_group_notifications">Notifications</string>
     <string name="qs_tiles_builtin_lock_screen_desc">Turn the screen off and lock the device with Shizuku</string>
+    <plurals name="permission_report_app_count">
+        <item quantity="one">%1$d app</item>
+        <item quantity="other">%1$d apps</item>
+    </plurals>
+    <plurals name="permission_report_revoke_all_confirm">
+        <item quantity="one">Revoke %1$s from %2$d app? It may close if it is running.</item>
+        <item quantity="other">Revoke %1$s from %2$d apps? Apps that are running may close.</item>
+    </plurals>
 </resources>

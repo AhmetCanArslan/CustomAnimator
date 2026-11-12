@@ -2150,5 +2150,38 @@
     <string name="app_op_mode_ignore_desc">محظور بصمت؛ يحصل التطبيق على بيانات فارغة أو لا شيء</string>
     <string name="app_op_mode_default">افتراضي</string>
     <string name="app_op_mode_default_desc">دع أندرويد وأذونات التطبيق تقرر</string>
+    <string name="permission_report">تقرير الأذونات</string>
+    <string name="permission_report_desc">التطبيقات التي تملك أذونات الموقع والكاميرا وجهات الاتصال وغيرها من الأذونات الحساسة</string>
+    <string name="permission_report_info">يعرض الأذونات الحساسة الممنوحة لكل تطبيق مجمعة حسب النوع. انقر على تطبيق لفتح صفحة معلوماته. قد يؤدي إلغاء إذن إلى إغلاق التطبيق، ويمكنه طلبه مجددًا عند الحاجة.</string>
+    <string name="permission_report_empty">لا يوجد تطبيق يملك إذنًا حساسًا</string>
+    <string name="permission_report_revoke">إلغاء</string>
+    <string name="permission_report_revoke_all">إلغاء من كل التطبيقات</string>
+    <string name="permission_group_location">الموقع</string>
+    <string name="permission_group_contacts">جهات الاتصال</string>
+    <string name="permission_group_phone">الهاتف</string>
+    <string name="permission_group_call_log">سجلات المكالمات</string>
+    <string name="permission_group_sms">الرسائل القصيرة</string>
+    <string name="permission_group_calendar">التقويم</string>
+    <string name="permission_group_storage">الملفات والوسائط</string>
+    <string name="permission_group_nearby_devices">الأجهزة المجاورة</string>
+    <string name="permission_group_body_sensors">أجهزة استشعار الجسم</string>
+    <string name="permission_group_physical_activity">النشاط البدني</string>
+    <string name="permission_group_notifications">الإشعارات</string>
     <string name="qs_tiles_builtin_lock_screen_desc">أطفئ الشاشة واقفل الجهاز باستخدام شيزوكو</string>
+    <plurals name="permission_report_app_count">
+        <item quantity="zero">%1$d تطبيق</item>
+        <item quantity="one">تطبيق واحد</item>
+        <item quantity="two">تطبيقان</item>
+        <item quantity="few">%1$d تطبيقات</item>
+        <item quantity="many">%1$d تطبيقًا</item>
+        <item quantity="other">%1$d تطبيق</item>
+    </plurals>
+    <plurals name="permission_report_revoke_all_confirm">
+        <item quantity="zero">إلغاء %1$s من %2$d تطبيق؟ قد تُغلق التطبيقات التي تعمل.</item>
+        <item quantity="one">إلغاء %1$s من تطبيق واحد (%2$d)؟ قد يُغلق إذا كان يعمل.</item>
+        <item quantity="two">إلغاء %1$s من تطبيقين (%2$d)؟ قد تُغلق التطبيقات التي تعمل.</item>
+        <item quantity="few">إلغاء %1$s من %2$d تطبيقات؟ قد تُغلق التطبيقات التي تعمل.</item>
+        <item quantity="many">إلغاء %1$s من %2$d تطبيقًا؟ قد تُغلق التطبيقات التي تعمل.</item>
+        <item quantity="other">إلغاء %1$s من %2$d تطبيق؟ قد تُغلق التطبيقات التي تعمل.</item>
+    </plurals>
 </resources>
