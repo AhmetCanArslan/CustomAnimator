@@ -17,6 +17,7 @@ import com.arslan.customanimator.PermissionReportScreen
 import com.arslan.customanimator.TrackerScannerScreen
 import com.arslan.customanimator.AppTargetsScreen
 import com.arslan.customanimator.ActivityHistoryScreen
+import com.arslan.customanimator.DataLimitScreen
 import com.arslan.customanimator.ApkExtractorScreen
 import com.arslan.customanimator.ApkInstallerScreen
 import com.arslan.customanimator.AppThreadingScreen
@@ -179,6 +180,11 @@ class ScreenLayoutTest {
     @Test
     fun activityHistoryScreenFitsSmallPhones() = screenFits(R.string.activity_history) {
         ActivityHistoryScreen(onBack = {}, hasShizukuPermission = false)
+    }
+
+    @Test
+    fun dataLimitScreenFitsSmallPhones() = screenFits(R.string.data_limits) {
+        DataLimitScreen(onBack = {}, hasShizukuPermission = false)
     }
 
     @Test
