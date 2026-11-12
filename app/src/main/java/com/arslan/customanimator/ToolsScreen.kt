@@ -234,26 +234,26 @@ fun ToolsScreenContent(
                 },
                 {
                     NavigationRow(
-                        icon = Icons.Filled.PrivacyTip,
+                        icon = if (isPremium) Icons.Filled.PrivacyTip else Icons.Filled.Lock,
                         title = stringResource(R.string.app_ops),
                         description = stringResource(R.string.app_ops_desc),
-                        onClick = onNavigateToAppOps
+                        onClick = { runWithPremiumFeature(context, R.string.app_ops, onNavigateToAppOps) }
                     )
                 },
                 {
                     NavigationRow(
-                        icon = Icons.Filled.History,
+                        icon = if (isPremium) Icons.Filled.History else Icons.Filled.Lock,
                         title = stringResource(R.string.activity_history),
                         description = stringResource(R.string.activity_history_desc),
-                        onClick = onNavigateToActivityHistory
+                        onClick = { runWithPremiumFeature(context, R.string.activity_history, onNavigateToActivityHistory) }
                     )
                 },
                 {
                     NavigationRow(
-                        icon = Icons.Filled.DataUsage,
+                        icon = if (isPremium) Icons.Filled.DataUsage else Icons.Filled.Lock,
                         title = stringResource(R.string.data_limits),
                         description = stringResource(R.string.data_limits_desc),
-                        onClick = onNavigateToDataLimits
+                        onClick = { runWithPremiumFeature(context, R.string.data_limits, onNavigateToDataLimits) }
                     )
                 }
             )
@@ -481,10 +481,10 @@ fun ToolsScreenContent(
                 },
                 {
                     NavigationRow(
-                        icon = Icons.Filled.NetworkCheck,
+                        icon = if (isPremium) Icons.Filled.NetworkCheck else Icons.Filled.Lock,
                         title = stringResource(R.string.wifi_analyzer),
                         description = stringResource(R.string.wifi_analyzer_desc),
-                        onClick = onNavigateToWifiAnalyzer
+                        onClick = { runWithPremiumFeature(context, R.string.wifi_analyzer, onNavigateToWifiAnalyzer) }
                     )
                 },
                 {
