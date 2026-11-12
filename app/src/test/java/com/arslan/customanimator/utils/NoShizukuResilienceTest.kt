@@ -150,6 +150,15 @@ class NoShizukuResilienceTest {
     }
 
     @Test
+    fun activityHistoryReadsNothingWithoutShizuku() {
+        assertNull(ActivityHistoryManager.privacy())
+        assertNull(ActivityHistoryManager.vibrations())
+        assertNull(ActivityHistoryManager.alarms())
+        assertNull(ActivityHistoryManager.sensors())
+        assertNull(ActivityHistoryManager.dataUsage())
+    }
+
+    @Test
     fun permissionRevokeFailsWithoutShizuku() {
         val holder = PermissionHolder("com.example.app", listOf("android.permission.CAMERA"))
         assertFalse(PermissionReportManager.revoke(holder))
