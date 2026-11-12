@@ -530,6 +530,8 @@ Tagal ng Animator: %3$.2f</string>
     <string name="live_updates_navigation_apps_desc">Kusang nakikilala ang mga app na nagmamarka ng notification nila bilang navigation. Piliin dito ang iba pa.</string>
     <string name="permission_live_updates">Ipakita ang mga live update</string>
     <string name="permission_live_updates_desc">Pinapayagang lumabas ang mga ginayang notification bilang live update sa status bar</string>
+    <string name="permission_usage_access">Access sa paggamit</string>
+    <string name="permission_usage_access_desc">Hinahayaan ang Data Limits na maabisuhan ng system kapag lumaki ang paggamit ng mobile data, sa halip na magsuri ayon sa timer</string>
     <string name="otp_copier_enable">Awtomatikong kopyahin ang mga code</string>
     <string name="otp_copier_enable_desc">Inilalagay ang code sa clipboard pagdating ng notification nito</string>
     <string name="otp_copier_toast">Magpakita ng mensahe kapag nakopya</string>

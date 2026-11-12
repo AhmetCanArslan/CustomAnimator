@@ -122,6 +122,8 @@
     <string name="live_updates_navigation_apps_desc">يتم التقاط التطبيقات التي تضع علامة الملاحة على إشعارها تلقائيًا. اختر غيرها هنا.</string>
     <string name="permission_live_updates">عرض التحديثات المباشرة</string>
     <string name="permission_live_updates_desc">يسمح بظهور الإشعارات المعكوسة كتحديثات مباشرة في شريط الحالة</string>
+    <string name="permission_usage_access">الوصول إلى الاستخدام</string>
+    <string name="permission_usage_access_desc">يتيح لحدود البيانات تلقي إشعار من النظام عند زيادة استخدام بيانات الجوال بدلًا من الفحص الدوري</string>
     <string name="otp_copier_enable">نسخ الرموز تلقائيًا</string>
     <string name="otp_copier_enable_desc">يضع الرمز في الحافظة فور وصول إشعاره</string>
     <string name="otp_copier_toast">إظهار رسالة عند النسخ</string>

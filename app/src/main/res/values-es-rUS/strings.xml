@@ -530,6 +530,8 @@ Duración del Animador: %3$.2f</string>
     <string name="live_updates_navigation_apps_desc">Las apps que marcan su notificación como navegación se detectan solas. Selecciona otras aquí.</string>
     <string name="permission_live_updates">Mostrar actualizaciones en vivo</string>
     <string name="permission_live_updates_desc">Permite que las notificaciones replicadas aparezcan como actualizaciones en vivo en la barra de estado</string>
+    <string name="permission_usage_access">Acceso al uso</string>
+    <string name="permission_usage_access_desc">Permite que Límites de datos reciba un aviso del sistema cuando aumenta el uso de datos móviles, en lugar de revisar con un temporizador</string>
     <string name="otp_copier_enable">Copiar códigos automáticamente</string>
     <string name="otp_copier_enable_desc">Pone el código en el portapapeles en cuanto llega su notificación</string>
     <string name="otp_copier_toast">Mostrar un mensaje al copiar</string>

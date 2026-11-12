@@ -130,6 +130,8 @@
     <string name="live_updates_navigation_apps_desc">Apps that mark their notification as navigation are picked up on their own. Select any others here.</string>
     <string name="permission_live_updates">Show live updates</string>
     <string name="permission_live_updates_desc">Lets mirrored notifications appear as live updates in the status bar</string>
+    <string name="permission_usage_access">Usage access</string>
+    <string name="permission_usage_access_desc">Lets Data Limits get notified by the system when mobile data use grows, instead of checking on a timer</string>
     <string name="otp_copier_enable">Copy codes automatically</string>
     <string name="otp_copier_enable_desc">Puts the code on the clipboard as soon as its notification arrives</string>
     <string name="otp_copier_toast">Show a message when copied</string>

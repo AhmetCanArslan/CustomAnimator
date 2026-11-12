@@ -530,6 +530,8 @@ Durasi Animator: %3$.2f</string>
     <string name="live_updates_navigation_apps_desc">Aplikasi yang menandai notifikasinya sebagai navigasi dikenali otomatis. Pilih yang lain di sini.</string>
     <string name="permission_live_updates">Tampilkan pembaruan langsung</string>
     <string name="permission_live_updates_desc">Memungkinkan notifikasi cerminan tampil sebagai pembaruan langsung di bilah status</string>
+    <string name="permission_usage_access">Akses penggunaan</string>
+    <string name="permission_usage_access_desc">Memungkinkan Batas Data diberi tahu oleh sistem saat penggunaan data seluler bertambah, bukan memeriksa dengan timer</string>
     <string name="otp_copier_enable">Salin kode secara otomatis</string>
     <string name="otp_copier_enable_desc">Menaruh kode di papan klip begitu notifikasinya tiba</string>
     <string name="otp_copier_toast">Tampilkan pesan saat disalin</string>

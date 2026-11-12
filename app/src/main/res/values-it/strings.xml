@@ -550,6 +550,8 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="live_updates_navigation_apps_desc">Le app che contrassegnano la notifica come navigazione vengono rilevate da sole. Seleziona qui le altre.</string>
     <string name="permission_live_updates">Mostra aggiornamenti in tempo reale</string>
     <string name="permission_live_updates_desc">Consente alle notifiche replicate di apparire come aggiornamenti in tempo reale nella barra di stato</string>
+    <string name="permission_usage_access">Accesso all\'utilizzo</string>
+    <string name="permission_usage_access_desc">Consente a Limiti dati di ricevere un avviso dal sistema quando l\'uso dei dati mobili aumenta, invece di controllare a intervalli</string>
     <string name="otp_copier_enable">Copia i codici automaticamente</string>
     <string name="otp_copier_enable_desc">Mette il codice negli appunti appena arriva la notifica</string>
     <string name="otp_copier_toast">Mostra un messaggio alla copia</string>

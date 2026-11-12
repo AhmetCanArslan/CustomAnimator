@@ -530,6 +530,8 @@
     <string name="live_updates_navigation_apps_desc">Приложения, помечающие уведомление как навигацию, определяются сами. Остальные выберите здесь.</string>
     <string name="permission_live_updates">Показ live-обновлений</string>
     <string name="permission_live_updates_desc">Позволяет дублированным уведомлениям появляться как live-обновления в строке состояния</string>
+    <string name="permission_usage_access">Доступ к истории использования</string>
+    <string name="permission_usage_access_desc">Позволяет лимитам трафика получать уведомления от системы о росте мобильного трафика вместо проверок по таймеру</string>
     <string name="otp_copier_enable">Копировать коды автоматически</string>
     <string name="otp_copier_enable_desc">Помещает код в буфер обмена, как только приходит уведомление</string>
     <string name="otp_copier_toast">Показывать сообщение при копировании</string>
