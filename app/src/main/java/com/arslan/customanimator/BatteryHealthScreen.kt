@@ -6,6 +6,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -210,6 +212,7 @@ fun BatteryHealthScreen(
     val context = LocalContext.current
     val resources = LocalResources.current
     val openSetup = LocalOpenSetupGuide.current
+    val isPremium by rememberIsPremium()
     var snapshot by remember { mutableStateOf<BatteryHealthSnapshot?>(null) }
     var usage by remember { mutableStateOf<BatteryUsageSnapshot?>(null) }
 
@@ -277,7 +280,7 @@ fun BatteryHealthScreen(
                 metricsItem(R.string.bh_section_overview) { overviewRows(resources, current) }
             }
 
-            usage?.let { batteryUsageItems(resources, it) }
+            usage?.let { batteryUsageItems(resources, it, isPremium) }
 
             if (current != null && !current.isEmpty) {
                 batteryDetailItems(resources, current)
@@ -294,8 +297,10 @@ private fun LazyListScope.metricsItem(titleRes: Int, rows: () -> List<Pair<Strin
     item { BatteryMetricsCard(title = stringResource(titleRes), rows = resolved) }
 }
 
-private fun LazyListScope.batteryUsageItems(resources: Resources, usage: BatteryUsageSnapshot) {
-    usage.report?.let { report -> metricsItem(R.string.bh_section_report) { reportRows(resources, report) } }
+private fun LazyListScope.batteryUsageItems(resources: Resources, usage: BatteryUsageSnapshot, isPremium: Boolean) {
+    usage.report?.let { report ->
+        if (isPremium) metricsItem(R.string.bh_section_report) { reportRows(resources, report) } else item { LockedReportCard() }
+    }
     metricsItem(R.string.bh_section_usage) { labeledRows(resources, USAGE_LABELS, usage.summary) }
     metricsItem(R.string.bh_section_components) { usage.components.map { (name, value) -> prettifyKey(name) to formatMah(value) } }
     metricsItem(R.string.bh_section_apps) { usage.apps.map { (name, value) -> name to formatMah(value) } }
@@ -363,6 +368,20 @@ private fun BatteryHealthHero(snapshot: BatteryHealthSnapshot) {
                 color = MaterialTheme.colorScheme.onPrimaryContainer
             )
         }
+    }
+}
+
+@Composable
+private fun LockedReportCard() {
+    val context = LocalContext.current
+    val message = premiumFeatureRequired(context, R.string.bh_section_report)
+    AppCard(contentPadding = 0.dp) {
+        NavigationRow(
+            icon = Icons.Filled.Lock,
+            title = stringResource(R.string.bh_section_report),
+            description = message,
+            onClick = { PremiumPaywall.show(message) }
+        )
     }
 }
 
