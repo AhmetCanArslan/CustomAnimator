@@ -258,6 +258,7 @@ private val NOTIFY_SCREENS = setOf(
 
 private val PREMIUM_SCREENS = mapOf(
     HomeScreen.SETTINGS_DATABASE to R.string.settings_database,
+    HomeScreen.STANDBY_BUCKETS to R.string.standby_buckets,
     HomeScreen.APP_OPS to R.string.app_ops,
     HomeScreen.ACTIVITY_HISTORY to R.string.activity_history,
     HomeScreen.DATA_LIMITS to R.string.data_limits,

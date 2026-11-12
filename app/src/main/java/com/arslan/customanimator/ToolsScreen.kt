@@ -226,10 +226,10 @@ fun ToolsScreenContent(
                 },
                 {
                     NavigationRow(
-                        icon = Icons.Filled.Snooze,
+                        icon = if (isPremium) Icons.Filled.Snooze else Icons.Filled.Lock,
                         title = stringResource(R.string.standby_buckets),
                         description = stringResource(R.string.standby_buckets_desc),
-                        onClick = onNavigateToStandbyBuckets
+                        onClick = { runWithPremiumFeature(context, R.string.standby_buckets, onNavigateToStandbyBuckets) }
                     )
                 },
                 {
