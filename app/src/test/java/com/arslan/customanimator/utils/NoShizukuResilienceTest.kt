@@ -63,6 +63,12 @@ class NoShizukuResilienceTest {
     }
 
     @Test
+    fun batteryReportIsEmptyWithoutShizuku() {
+        assertEquals("", BatteryReportManager.readUnplugHistory())
+        assertEquals(null, BatteryReportManager.parse(BatteryHealthManager.runForOutput(arrayOf("dumpsys", "batterystats", "--charged")), ""))
+    }
+
+    @Test
     fun nfcRadioToggleFailsWithoutShizuku() {
         assertFalse(NfcToolsManager.setEnabled(true))
         assertFalse(NfcToolsManager.setEnabled(false))
