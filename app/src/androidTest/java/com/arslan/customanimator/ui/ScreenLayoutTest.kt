@@ -246,6 +246,7 @@ class ScreenLayoutTest {
             onNavigateToAppOps = {},
             onNavigateToActivityHistory = {},
             onNavigateToDataLimits = {},
+            onNavigateToWifiAnalyzer = {},
             onNavigateToAutoForceStop = {},
             onNavigateToAutoPermissionDisabler = {},
             onNavigateToWifiPasswords = {},

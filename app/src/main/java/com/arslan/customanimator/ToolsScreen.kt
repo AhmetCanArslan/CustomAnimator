@@ -21,6 +21,7 @@ import androidx.compose.material.icons.filled.Downloading
 import androidx.compose.material.icons.filled.Password
 import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.DataUsage
+import androidx.compose.material.icons.filled.NetworkCheck
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.MonitorHeart
 import androidx.compose.material.icons.filled.Nfc
@@ -103,6 +104,7 @@ fun ToolsScreenContent(
     onNavigateToAppOps: () -> Unit,
     onNavigateToActivityHistory: () -> Unit,
     onNavigateToDataLimits: () -> Unit,
+    onNavigateToWifiAnalyzer: () -> Unit,
     onNavigateToAutoForceStop: () -> Unit,
     onNavigateToAutoPermissionDisabler: () -> Unit,
     listState: LazyListState = rememberLazyListState()
@@ -475,6 +477,14 @@ fun ToolsScreenContent(
                         title = stringResource(R.string.hotspot_manager),
                         description = stringResource(R.string.hotspot_manager_desc),
                         onClick = onNavigateToHotspotManager
+                    )
+                },
+                {
+                    NavigationRow(
+                        icon = Icons.Filled.NetworkCheck,
+                        title = stringResource(R.string.wifi_analyzer),
+                        description = stringResource(R.string.wifi_analyzer_desc),
+                        onClick = onNavigateToWifiAnalyzer
                     )
                 },
                 {

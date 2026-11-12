@@ -33,6 +33,7 @@ import androidx.compose.material.icons.automirrored.filled.AddToHomeScreen
 import androidx.compose.material.icons.filled.Alarm
 import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.DataUsage
+import androidx.compose.material.icons.filled.NetworkCheck
 import androidx.compose.material.icons.filled.HealthAndSafety
 import androidx.compose.material.icons.filled.Nfc
 import androidx.compose.material.icons.filled.Snooze
@@ -218,6 +219,7 @@ private fun searchEntries(): List<SearchEntry> = listOf(
     HomeTab.TOOLS.screen(HomeScreen.APP_TARGETS, R.string.app_targets, R.string.app_targets_desc, Icons.Filled.Update),
     HomeTab.TOOLS.screen(HomeScreen.ACTIVITY_HISTORY, R.string.activity_history, R.string.activity_history_desc, Icons.Filled.History),
     HomeTab.TOOLS.screen(HomeScreen.DATA_LIMITS, R.string.data_limits, R.string.data_limits_desc, Icons.Filled.DataUsage),
+    HomeTab.TOOLS.screen(HomeScreen.WIFI_ANALYZER, R.string.wifi_analyzer, R.string.wifi_analyzer_desc, Icons.Filled.NetworkCheck),
     HomeTab.TOOLS.screen(HomeScreen.DEBLOATER, R.string.debloater, R.string.debloater_desc, Icons.Filled.DeleteSweep),
     HomeTab.TOOLS.screen(HomeScreen.COMPILE_BOOSTER, R.string.compile_booster, R.string.more_compile_booster_desc, Icons.Filled.Speed),
     HomeTab.TOOLS.screen(HomeScreen.AUTO_FORCE_STOP, R.string.auto_force_stop, R.string.auto_force_stop_desc, Icons.Filled.PlaylistRemove),
