@@ -11,6 +11,11 @@ import com.arslan.customanimator.SettingsDatabaseScreen
 import com.arslan.customanimator.DeviceHealthScreen
 import com.arslan.customanimator.NfcToolsScreen
 import com.arslan.customanimator.StandbyBucketScreen
+import com.arslan.customanimator.AppOpsScreen
+import com.arslan.customanimator.AppOpsRecentScreen
+import com.arslan.customanimator.PermissionReportScreen
+import com.arslan.customanimator.TrackerScannerScreen
+import com.arslan.customanimator.AppTargetsScreen
 import com.arslan.customanimator.ApkExtractorScreen
 import com.arslan.customanimator.ApkInstallerScreen
 import com.arslan.customanimator.AppThreadingScreen
@@ -143,6 +148,31 @@ class ScreenLayoutTest {
     @Test
     fun standbyBucketScreenFitsSmallPhones() = screenFits(R.string.standby_buckets) {
         StandbyBucketScreen(onBack = {}, hasShizukuPermission = false)
+    }
+
+    @Test
+    fun appOpsScreenFitsSmallPhones() = screenFits(R.string.app_ops) {
+        AppOpsScreen(onBack = {}, onOpen = {}, hasShizukuPermission = false)
+    }
+
+    @Test
+    fun appOpsRecentScreenFitsSmallPhones() = screenFits(R.string.app_ops_recent) {
+        AppOpsRecentScreen(onBack = {}, hasShizukuPermission = false)
+    }
+
+    @Test
+    fun permissionReportScreenFitsSmallPhones() = screenFits(R.string.permission_report) {
+        PermissionReportScreen(onBack = {}, hasShizukuPermission = false)
+    }
+
+    @Test
+    fun trackerScannerScreenFitsSmallPhones() = screenFits(R.string.tracker_scanner) {
+        TrackerScannerScreen(onBack = {})
+    }
+
+    @Test
+    fun appTargetsScreenFitsSmallPhones() = screenFits(R.string.app_targets) {
+        AppTargetsScreen(onBack = {})
     }
 
     @Test
