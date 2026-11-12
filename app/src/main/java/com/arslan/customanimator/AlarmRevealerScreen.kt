@@ -1,8 +1,5 @@
 package com.arslan.customanimator
 
-import android.content.Intent
-import android.net.Uri
-import android.provider.Settings
 import android.widget.Toast
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -58,17 +55,6 @@ fun AlarmRevealerScreen(
         nextAlarm = AlarmRevealer.getNextAlarm(context)
         others = withContext(Dispatchers.IO) { AlarmRevealer.getScheduledAlarmClocks(context) }
         isLoading = false
-    }
-
-    val openAppInfo: (String) -> Unit = { packageName ->
-        runCatching {
-            context.startActivity(
-                Intent(
-                    Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                    Uri.parse("package:$packageName")
-                ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            )
-        }
     }
 
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
@@ -148,7 +134,7 @@ fun AlarmRevealerScreen(
                             if (alarm.packageName.isNotEmpty()) {
                                 Spacer(modifier = Modifier.height(12.dp))
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    Button(onClick = { openAppInfo(alarm.packageName) }, shapes = ButtonDefaults.shapes()) {
+                                    Button(onClick = { openAppInfo(context, alarm.packageName) }, shapes = ButtonDefaults.shapes()) {
                                         Text(stringResource(R.string.app_info), style = MaterialTheme.typography.bodySmall, maxLines = 1)
                                     }
                                     Button(
@@ -217,7 +203,7 @@ fun AlarmRevealerScreen(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
-                            Button(onClick = { openAppInfo(alarm.packageName) }, shapes = ButtonDefaults.shapes()) {
+                            Button(onClick = { openAppInfo(context, alarm.packageName) }, shapes = ButtonDefaults.shapes()) {
                                 Text(stringResource(R.string.app_info), style = MaterialTheme.typography.bodySmall, maxLines = 1)
                             }
                         }

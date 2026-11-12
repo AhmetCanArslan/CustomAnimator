@@ -1,6 +1,9 @@
 package com.arslan.customanimator
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -124,5 +127,14 @@ fun LazyListScope.appList(
     }
     items(state.visibleApps, key = { it.packageName }, contentType = { APP_ROW_CONTENT_TYPE }) { app ->
         Box(modifier = Modifier.animateItem()) { row(app) }
+    }
+}
+
+internal fun openAppInfo(context: Context, packageName: String) {
+    runCatching {
+        context.startActivity(
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        )
     }
 }
