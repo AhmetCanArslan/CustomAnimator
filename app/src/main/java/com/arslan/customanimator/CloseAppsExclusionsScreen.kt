@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import com.arslan.customanimator.utils.CloseAppsExclusionManager
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import com.arslan.customanimator.ui.components.ScreenTopBar
+import com.arslan.customanimator.ui.components.screenContentPadding
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -40,10 +41,8 @@ fun CloseAppsExclusionsScreen(
     ) { paddingValues ->
         LazyColumn(
             state = listState,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .padding(16.dp),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = screenContentPadding(paddingValues),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item {

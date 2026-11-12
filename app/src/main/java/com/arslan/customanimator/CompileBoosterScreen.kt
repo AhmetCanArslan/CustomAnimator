@@ -47,6 +47,7 @@ import com.arslan.customanimator.utils.PremiumLimits
 import java.text.NumberFormat
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import com.arslan.customanimator.ui.components.ScreenTopBar
+import com.arslan.customanimator.ui.components.screenContentPadding
 
 private enum class CompilePhase { IDLE, PREPARING, RUNNING, FINISHED }
 
@@ -136,10 +137,8 @@ fun CompileBoosterScreen(
     ) { paddingValues ->
         LazyColumn(
             state = listState,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .padding(16.dp),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = screenContentPadding(paddingValues),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             if (!hasShizukuPermission && phase == CompilePhase.IDLE) {
