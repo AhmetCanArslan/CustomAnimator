@@ -262,7 +262,8 @@ private val PREMIUM_SCREENS = mapOf(
     HomeScreen.APP_OPS to R.string.app_ops,
     HomeScreen.ACTIVITY_HISTORY to R.string.activity_history,
     HomeScreen.DATA_LIMITS to R.string.data_limits,
-    HomeScreen.WIFI_ANALYZER to R.string.wifi_analyzer
+    HomeScreen.WIFI_ANALYZER to R.string.wifi_analyzer,
+    HomeScreen.NFC_TOOLS to R.string.nfc_tools
 )
 
 private val SUB_SCREEN_PARENTS = mapOf(

@@ -489,10 +489,10 @@ fun ToolsScreenContent(
                 },
                 {
                     NavigationRow(
-                        icon = Icons.Filled.Nfc,
+                        icon = if (isPremium) Icons.Filled.Nfc else Icons.Filled.Lock,
                         title = stringResource(R.string.nfc_tools),
                         description = stringResource(R.string.nfc_tools_desc),
-                        onClick = onNavigateToNfcTools
+                        onClick = { runWithPremiumFeature(context, R.string.nfc_tools, onNavigateToNfcTools) }
                     )
                 }
             )
