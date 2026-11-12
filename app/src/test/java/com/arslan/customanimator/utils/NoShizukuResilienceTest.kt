@@ -142,6 +142,14 @@ class NoShizukuResilienceTest {
     }
 
     @Test
+    fun appOpsReadNothingAndRefuseChangesWithoutShizuku() {
+        assertTrue(AppOpsAuditManager.recentAccess(listOf("com.example.app")).isEmpty())
+        assertNull(AppOpsAuditManager.packageOps("com.example.app"))
+        assertFalse(AppOpsAuditManager.setMode("com.example.app", "CAMERA", AppOpMode.IGNORE, uidScoped = false))
+        assertFalse(AppOpsAuditManager.reset("com.example.app"))
+    }
+
+    @Test
     fun dozeWhitelistIsEmptyAndWritesFailWithoutShizuku() {
         assertTrue(DozeWhitelistManager.getWhitelist().isEmpty())
         assertTrue(DozeWhitelistManager.getWhitelistedPackages().isEmpty())
