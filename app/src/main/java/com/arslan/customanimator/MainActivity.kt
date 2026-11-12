@@ -256,6 +256,14 @@ private val NOTIFY_SCREENS = setOf(
     HomeScreen.NOTIFY_CREATE_PATTERN
 )
 
+private val PREMIUM_SCREENS = mapOf(
+    HomeScreen.SETTINGS_DATABASE to R.string.settings_database,
+    HomeScreen.APP_OPS to R.string.app_ops,
+    HomeScreen.ACTIVITY_HISTORY to R.string.activity_history,
+    HomeScreen.DATA_LIMITS to R.string.data_limits,
+    HomeScreen.WIFI_ANALYZER to R.string.wifi_analyzer
+)
+
 private val SUB_SCREEN_PARENTS = mapOf(
     HomeScreen.SOUND_TILE to HomeScreen.QS_TILES,
     HomeScreen.APP_OPS_RECENT to HomeScreen.APP_OPS,
@@ -616,7 +624,8 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
             HomeScreen.PROFILES -> profilesRefreshToken++
             else -> Unit
         }
-        if (screen in DEFAULT_RETURN_SCREENS) openRemembering(screen) else currentScreen = screen
+        val open = { if (screen in DEFAULT_RETURN_SCREENS) openRemembering(screen) else currentScreen = screen }
+        PREMIUM_SCREENS[screen]?.let { runWithPremiumFeature(context, it, open) } ?: open()
     }
     val openSearchTarget: (SearchTarget) -> Unit = { target ->
         showSearch = false
