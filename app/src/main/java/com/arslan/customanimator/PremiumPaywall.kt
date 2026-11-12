@@ -13,6 +13,7 @@ import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.SettingsSuggest
 import androidx.compose.material.icons.filled.SmartButton
 import androidx.compose.material3.Button
@@ -58,7 +59,8 @@ private val PREMIUM_FEATURES: List<Pair<ImageVector, Int>> = listOf(
     Icons.Filled.Apps to R.string.premium_feature_per_app,
     Icons.Filled.NotificationsActive to R.string.premium_feature_unlimited_items,
     Icons.Filled.SmartButton to R.string.premium_feature_buttons,
-    Icons.Filled.SettingsSuggest to R.string.premium_feature_advanced
+    Icons.Filled.SettingsSuggest to R.string.premium_feature_advanced,
+    Icons.Filled.PrivacyTip to R.string.premium_feature_insights
 )
 
 @Composable
