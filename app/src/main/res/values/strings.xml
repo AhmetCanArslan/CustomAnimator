@@ -972,7 +972,6 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="pn_widget_preview_title">Notification %1$d</string>
     <string name="pn_widget_preview_body">Notification content appears here</string>
     <string name="pn_widget_preview_app">App name</string>
-    <string name="pn_widget_preview_time">5 min ago</string>
     <string name="pn_widget_section_content">Content</string>
     <string name="pn_widget_section_rules">Rules</string>
     <string name="pn_widget_section_appearance">Appearance</string>

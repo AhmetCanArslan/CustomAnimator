@@ -915,7 +915,6 @@
     <string name="pn_widget_preview_title">Уведомление %1$d</string>
     <string name="pn_widget_preview_body">Здесь появится текст уведомления</string>
     <string name="pn_widget_preview_app">Название приложения</string>
-    <string name="pn_widget_preview_time">5 мин назад</string>
     <string name="pn_widget_section_content">Содержимое</string>
     <string name="pn_widget_section_rules">Правила</string>
     <string name="pn_widget_section_appearance">Внешний вид</string>

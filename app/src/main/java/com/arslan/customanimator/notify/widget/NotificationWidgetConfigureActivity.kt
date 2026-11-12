@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import android.text.format.DateUtils
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -378,9 +379,14 @@ private fun WidgetPreview(config: WidgetConfig) {
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
+                        val previewTime = DateUtils.formatDateTime(
+                            LocalContext.current,
+                            System.currentTimeMillis(),
+                            DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH
+                        )
                         val meta = buildList {
                             if (config.showAppName) add(stringResource(R.string.pn_widget_preview_app))
-                            if (config.showTime) add(stringResource(R.string.pn_widget_preview_time))
+                            if (config.showTime) add(previewTime)
                         }
                         if (meta.isNotEmpty()) {
                             Text(

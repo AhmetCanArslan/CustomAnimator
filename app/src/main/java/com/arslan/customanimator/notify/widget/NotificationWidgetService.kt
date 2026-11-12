@@ -78,11 +78,11 @@ private class NotificationWidgetFactory(
         if (config.showAppName) metaParts.add(item.appName)
         if (config.showTime) {
             metaParts.add(
-                DateUtils.getRelativeTimeSpanString(
+                DateUtils.formatDateTime(
+                    context,
                     item.timestamp,
-                    System.currentTimeMillis(),
-                    DateUtils.MINUTE_IN_MILLIS
-                ).toString()
+                    DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH
+                )
             )
         }
         views.setViewVisibility(R.id.item_meta, if (metaParts.isEmpty()) View.GONE else View.VISIBLE)

@@ -915,7 +915,6 @@ Tagal ng Animator: %3$.2f</string>
     <string name="pn_widget_preview_title">Notification %1$d</string>
     <string name="pn_widget_preview_body">Lalabas dito ang nilalaman ng notification</string>
     <string name="pn_widget_preview_app">Pangalan ng app</string>
-    <string name="pn_widget_preview_time">5 min ang nakalipas</string>
     <string name="pn_widget_section_content">Nilalaman</string>
     <string name="pn_widget_section_rules">Mga panuntunan</string>
     <string name="pn_widget_section_appearance">Hitsura</string>

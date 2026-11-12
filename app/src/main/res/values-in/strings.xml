@@ -915,7 +915,6 @@ Durasi Animator: %3$.2f</string>
     <string name="pn_widget_preview_title">Notifikasi %1$d</string>
     <string name="pn_widget_preview_body">Isi notifikasi muncul di sini</string>
     <string name="pn_widget_preview_app">Nama aplikasi</string>
-    <string name="pn_widget_preview_time">5 mnt lalu</string>
     <string name="pn_widget_section_content">Konten</string>
     <string name="pn_widget_section_rules">Aturan</string>
     <string name="pn_widget_section_appearance">Tampilan</string>

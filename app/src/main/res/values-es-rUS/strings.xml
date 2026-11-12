@@ -915,7 +915,6 @@ Duración del Animador: %3$.2f</string>
     <string name="pn_widget_preview_title">Notificación %1$d</string>
     <string name="pn_widget_preview_body">El contenido de la notificación aparece aquí</string>
     <string name="pn_widget_preview_app">Nombre de la app</string>
-    <string name="pn_widget_preview_time">hace 5 min</string>
     <string name="pn_widget_section_content">Contenido</string>
     <string name="pn_widget_section_rules">Reglas</string>
     <string name="pn_widget_section_appearance">Apariencia</string>

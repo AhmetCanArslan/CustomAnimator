@@ -935,7 +935,6 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="pn_widget_preview_title">Notifica %1$d</string>
     <string name="pn_widget_preview_body">Il contenuto della notifica appare qui</string>
     <string name="pn_widget_preview_app">Nome dell\'app</string>
-    <string name="pn_widget_preview_time">5 min fa</string>
     <string name="pn_widget_section_content">Contenuto</string>
     <string name="pn_widget_section_rules">Regole</string>
     <string name="pn_widget_section_appearance">Aspetto</string>

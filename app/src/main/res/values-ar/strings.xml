@@ -958,7 +958,6 @@
     <string name="pn_widget_preview_title">إشعار %1$d</string>
     <string name="pn_widget_preview_body">يظهر محتوى الإشعار هنا</string>
     <string name="pn_widget_preview_app">اسم التطبيق</string>
-    <string name="pn_widget_preview_time">قبل 5 دقائق</string>
     <string name="pn_widget_section_content">المحتوى</string>
     <string name="pn_widget_section_rules">القواعد</string>
     <string name="pn_widget_section_appearance">المظهر</string>
