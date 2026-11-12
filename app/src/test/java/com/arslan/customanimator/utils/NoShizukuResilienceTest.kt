@@ -48,6 +48,7 @@ class NoShizukuResilienceTest {
     fun userServiceCallsReturnNullWithoutShizuku() {
         assertNull(runBlocking { CarrierNameManager.resetCarrierName(context, 1) as? CarrierNameManager.Outcome.Success })
         assertNull(runBlocking { HotspotManager.readState(context) })
+        assertFalse(runBlocking { LiveActivityManager.watchTaskStack(context, android.os.Binder()) })
         assertEquals(
             WifiConfigReader.Result.Error(R.string.developer_needs_shizuku, needsShizukuPermission = true),
             runBlocking { WifiConfigReader.readSavedNetworks(context) }

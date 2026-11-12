@@ -11,24 +11,28 @@ import android.content.IntentFilter
 import android.graphics.Color
 import android.graphics.PixelFormat
 import android.graphics.drawable.GradientDrawable
+import android.os.Binder
 import android.os.Build
 import android.os.IBinder
+import android.os.Parcel
 import android.os.PowerManager
 import android.view.Gravity
 import android.view.WindowManager
 import android.widget.TextView
+import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.arslan.customanimator.MainActivity
 import com.arslan.customanimator.R
 import com.arslan.customanimator.utils.LiveActivityManager
+import com.arslan.customanimator.utils.ShizukuHelper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
@@ -38,8 +42,9 @@ class LiveActivityService : Service() {
     companion object {
         private const val CHANNEL_ID = "live_activity_channel"
         private const val NOTIF_ID = 4204
-        private const val POLL_INTERVAL_MS = 1000L
         private const val MAX_WIDTH_FRACTION = 0.6f
+
+        private val shutdownScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
         fun start(context: Context) {
             ContextCompat.startForegroundService(context, Intent(context, LiveActivityService::class.java))
@@ -53,14 +58,28 @@ class LiveActivityService : Service() {
     private lateinit var windowManager: WindowManager
     private var overlayView: TextView? = null
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-    private var pollJob: Job? = null
+    private var watchJob: Job? = null
+
+    @Volatile
+    private var registered = false
+
+    @Volatile
+    private var screenOn = true
+
+    private val refreshRequests = Channel<Unit>(Channel.CONFLATED)
+
+    private val taskStackListener = object : Binder() {
+        override fun onTransact(code: Int, data: Parcel, reply: Parcel?, flags: Int): Boolean {
+            if (code == INTERFACE_TRANSACTION) return super.onTransact(code, data, reply, flags)
+            if (screenOn) refreshRequests.trySend(Unit)
+            return true
+        }
+    }
 
     private val screenReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
-            when (intent?.action) {
-                Intent.ACTION_SCREEN_ON -> startPolling()
-                Intent.ACTION_SCREEN_OFF -> stopPolling()
-            }
+            screenOn = intent?.action == Intent.ACTION_SCREEN_ON
+            if (screenOn) refreshRequests.trySend(Unit)
         }
     }
 
@@ -69,6 +88,7 @@ class LiveActivityService : Service() {
     override fun onCreate() {
         super.onCreate()
         windowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
+        screenOn = (getSystemService(Context.POWER_SERVICE) as PowerManager).isInteractive
         createNotificationChannel()
         startForeground(NOTIF_ID, buildNotification())
         registerReceiver(
@@ -89,7 +109,7 @@ class LiveActivityService : Service() {
             shutDown()
             return START_NOT_STICKY
         }
-        startPolling()
+        startWatching()
         return START_STICKY
     }
 
@@ -136,29 +156,31 @@ class LiveActivityService : Service() {
             .isSuccess
     }
 
-    private fun startPolling() {
-        stopPolling()
-        if (overlayView == null) return
-        if (!(getSystemService(Context.POWER_SERVICE) as PowerManager).isInteractive) return
-        pollJob = scope.launch {
-            while (true) {
+    private fun startWatching() {
+        if (watchJob?.isActive == true) return
+        watchJob = scope.launch {
+            registered = withContext(Dispatchers.IO) {
+                LiveActivityManager.watchTaskStack(this@LiveActivityService, taskStackListener)
+            }
+            if (!registered) {
+                Toast.makeText(this@LiveActivityService, ShizukuHelper.failureMessage(this@LiveActivityService), Toast.LENGTH_SHORT).show()
+                shutDown()
+                return@launch
+            }
+            refreshRequests.trySend(Unit)
+            for (request in refreshRequests) {
                 if (!LiveActivityManager.canRun(this@LiveActivityService)) {
                     shutDown()
                     return@launch
                 }
                 withContext(Dispatchers.IO) { LiveActivityManager.resumedActivity() }?.let(::render)
-                delay(POLL_INTERVAL_MS)
             }
         }
     }
 
-    private fun stopPolling() {
-        pollJob?.cancel()
-        pollJob = null
-    }
-
     private fun render(activity: ComponentName) {
-        overlayView?.text = getString(R.string.live_activity_value, activity.packageName, activity.shortClassName)
+        val text = getString(R.string.live_activity_value, activity.packageName, activity.shortClassName)
+        overlayView?.takeIf { it.text.toString() != text }?.text = text
     }
 
     private fun createNotificationChannel() {
@@ -195,8 +217,12 @@ class LiveActivityService : Service() {
     }
 
     override fun onDestroy() {
-        stopPolling()
+        watchJob?.cancel()
         scope.cancel()
+        if (registered) {
+            val appContext = applicationContext
+            shutdownScope.launch { LiveActivityManager.unwatchTaskStack(appContext, taskStackListener) }
+        }
         runCatching { unregisterReceiver(screenReceiver) }
         overlayView?.let { view -> runCatching { windowManager.removeView(view) } }
         overlayView = null

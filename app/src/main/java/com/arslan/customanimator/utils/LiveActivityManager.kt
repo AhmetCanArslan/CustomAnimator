@@ -2,7 +2,10 @@ package com.arslan.customanimator.utils
 
 import android.content.ComponentName
 import android.content.Context
+import android.os.IBinder
 import android.provider.Settings
+import com.arslan.customanimator.service.ITaskStackUserService
+import com.arslan.customanimator.service.TaskStackUserService
 
 object LiveActivityManager {
 
@@ -11,6 +14,10 @@ object LiveActivityManager {
     private const val RESUMED_ACTIVITY_SCRIPT =
         "dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity'"
     private const val TOP_RESUMED_KEY = "topResumedActivity"
+
+    private val taskStackService = ShizukuUserService(
+        TaskStackUserService::class.java, "taskstack", daemon = false, revision = 1, ITaskStackUserService.Stub::asInterface
+    )
 
     private val COMPONENT_PATTERN = Regex("""\s([A-Za-z0-9_.]+)/([A-Za-z0-9_.$]+)""")
 
@@ -25,6 +32,18 @@ object LiveActivityManager {
 
     fun canRun(context: Context): Boolean =
         ShizukuHelper.hasShizukuPermission() && Settings.canDrawOverlays(context)
+
+    suspend fun watchTaskStack(context: Context, listener: IBinder): Boolean =
+        taskStackCall(context) { it.register(listener) }
+
+    suspend fun unwatchTaskStack(context: Context, listener: IBinder): Boolean =
+        taskStackCall(context) { it.unregister(listener) }
+
+    private suspend fun taskStackCall(context: Context, block: (ITaskStackUserService) -> Boolean): Boolean {
+        val result = taskStackService.call(context, block) == true
+        taskStackService.unbind()
+        return result
+    }
 
     fun resumedActivity(): ComponentName? {
         val result = ShizukuHelper.executeShellCommandWithOutput(arrayOf("sh", "-c", RESUMED_ACTIVITY_SCRIPT))
