@@ -2136,5 +2136,32 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="restore_choose_subtitle">Selected items replace what is on this device. Everything else stays as it is.</string>
     <string name="restore_selected">Restore</string>
     <string name="restore_empty">This backup has nothing to restore</string>
+    <string name="app_ops">App Ops</string>
+    <string name="app_ops_desc">See which apps used the camera, microphone, location or clipboard and restrict what they may do</string>
+    <string name="app_ops_info">Shows recent camera, microphone, location and clipboard access, and lets you change each app operation. Ignore blocks an operation quietly; some apps may stop working as expected. Reset returns every operation of an app to its default.</string>
+    <string name="app_ops_recent">Recent access</string>
+    <string name="app_ops_recent_desc">Camera, microphone, location and clipboard use by app</string>
+    <string name="app_ops_recent_empty">No recent camera, microphone, location or clipboard access</string>
+    <string name="app_ops_running">In use now</string>
+    <string name="app_ops_apps">Apps</string>
+    <string name="app_ops_reset">Reset to defaults</string>
+    <string name="app_op_camera">Camera</string>
+    <string name="app_op_microphone">Microphone</string>
+    <string name="app_op_fine_location">Precise location</string>
+    <string name="app_op_coarse_location">Approximate location</string>
+    <string name="app_op_clipboard">Read clipboard</string>
+    <string name="app_op_run_in_background">Run in background</string>
+    <string name="app_op_run_any_in_background">Run any background work</string>
+    <string name="app_op_wake_lock">Keep device awake</string>
+    <string name="app_op_overlay">Display over other apps</string>
+    <string name="app_op_mode_allow">Allow</string>
+    <string name="app_op_mode_allow_desc">The app may always perform this operation</string>
+    <string name="app_op_mode_foreground">Foreground only</string>
+    <string name="app_op_mode_foreground_desc">Allowed only while the app is on screen</string>
+    <string name="app_op_mode_ignore">Ignore</string>
+    <string name="app_op_mode_ignore_desc">Blocked quietly; the app gets empty or no data</string>
+    <string name="app_op_mode_default">Default</string>
+    <string name="app_op_mode_default_desc">Let Android and the app\'s permissions decide</string>
+    <string name="app_op_status" translatable="false">%1$s · %2$s</string>
     <string name="qs_tiles_builtin_lock_screen_desc">Turn the screen off and lock the device with Shizuku</string>
 </resources>
