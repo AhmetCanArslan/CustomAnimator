@@ -10,6 +10,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -69,6 +71,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.dp
 import com.arslan.customanimator.R
 import java.util.Locale
@@ -121,6 +124,22 @@ fun AppCard(
         .padding(contentPadding)
 
     Column(modifier = base, content = content)
+}
+
+@Composable
+fun screenContentPadding(
+    scaffoldPadding: PaddingValues,
+    horizontal: Dp = 16.dp,
+    top: Dp = 16.dp,
+    bottom: Dp = 16.dp
+): PaddingValues {
+    val direction = LocalLayoutDirection.current
+    return PaddingValues(
+        start = scaffoldPadding.calculateStartPadding(direction) + horizontal,
+        top = scaffoldPadding.calculateTopPadding() + top,
+        end = scaffoldPadding.calculateEndPadding(direction) + horizontal,
+        bottom = scaffoldPadding.calculateBottomPadding() + bottom
+    )
 }
 
 @Composable
