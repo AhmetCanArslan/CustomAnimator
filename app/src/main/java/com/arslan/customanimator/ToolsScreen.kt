@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.Downloading
 import androidx.compose.material.icons.filled.Password
 import androidx.compose.material.icons.filled.PrivacyTip
+import androidx.compose.material.icons.filled.DataUsage
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.MonitorHeart
 import androidx.compose.material.icons.filled.Nfc
@@ -101,6 +102,7 @@ fun ToolsScreenContent(
     onNavigateToStandbyBuckets: () -> Unit,
     onNavigateToAppOps: () -> Unit,
     onNavigateToActivityHistory: () -> Unit,
+    onNavigateToDataLimits: () -> Unit,
     onNavigateToAutoForceStop: () -> Unit,
     onNavigateToAutoPermissionDisabler: () -> Unit,
     listState: LazyListState = rememberLazyListState()
@@ -242,6 +244,14 @@ fun ToolsScreenContent(
                         title = stringResource(R.string.activity_history),
                         description = stringResource(R.string.activity_history_desc),
                         onClick = onNavigateToActivityHistory
+                    )
+                },
+                {
+                    NavigationRow(
+                        icon = Icons.Filled.DataUsage,
+                        title = stringResource(R.string.data_limits),
+                        description = stringResource(R.string.data_limits_desc),
+                        onClick = onNavigateToDataLimits
                     )
                 }
             )

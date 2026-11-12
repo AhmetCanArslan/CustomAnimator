@@ -221,7 +221,7 @@ enum class HomeScreen {
     NOTIFY_HOME, NOTIFY_RULES, NOTIFY_LOGGING, NOTIFY_IGNORED, NOTIFY_ADD_EDIT_RULE, NOTIFY_CREATE_PATTERN,
     QS_TILES, STATUS_BAR_ICONS, SYSTEM_COLORS, DEBLOATER, CLOSE_APPS_EXCLUSIONS, WHATSAPP_CLEANER, SHORTCUTS,
     BUTTON_REMAPPER, ICON_CHANGER, APK_EXTRACTOR, APK_INSTALLER, ACTIVITY_MANAGER, COMPILE_BOOSTER,
-    SETTINGS_DATABASE, DEVICE_HEALTH, STANDBY_BUCKETS, NFC_TOOLS, APP_OPS, ACTIVITY_HISTORY, APP_OPS_RECENT,
+    SETTINGS_DATABASE, DEVICE_HEALTH, STANDBY_BUCKETS, NFC_TOOLS, APP_OPS, ACTIVITY_HISTORY, DATA_LIMITS, APP_OPS_RECENT,
     PERMISSION_REPORT, TRACKER_SCANNER, APP_TARGETS
 }
 
@@ -292,6 +292,7 @@ private val SUB_SCREEN_TABS = mapOf(
     HomeScreen.STANDBY_BUCKETS to HomeTab.TOOLS,
     HomeScreen.APP_OPS to HomeTab.TOOLS,
     HomeScreen.ACTIVITY_HISTORY to HomeTab.TOOLS,
+    HomeScreen.DATA_LIMITS to HomeTab.TOOLS,
     HomeScreen.SCREENSHOT_ACTIONS to HomeTab.TOOLS,
     HomeScreen.AUTO_FORCE_STOP to HomeTab.TOOLS,
     HomeScreen.AUTO_PERMISSION_DISABLER to HomeTab.TOOLS,
@@ -416,6 +417,7 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
     val trackerScannerListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     val appTargetsListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     val activityHistoryListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
+    val dataLimitsListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     val screenshotActionsListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     val soundTileListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     val permissionsListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
@@ -805,6 +807,11 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
             onBack = { backToTab(HomeTab.TOOLS) },
             listState = activityHistoryListState
         )
+    } else if (targetScreen == HomeScreen.DATA_LIMITS) {
+        DataLimitScreen(
+            onBack = { backToTab(HomeTab.TOOLS) },
+            listState = dataLimitsListState
+        )
     } else if (targetScreen == HomeScreen.GRAPHICS_API_OVERRIDE) {
         GraphicsApiOverrideScreen(
             onBack = { backToTab(HomeTab.TOOLS) },
@@ -1037,6 +1044,7 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
             onNavigateToStandbyBuckets = { currentScreen = HomeScreen.STANDBY_BUCKETS },
             onNavigateToAppOps = { currentScreen = HomeScreen.APP_OPS },
             onNavigateToActivityHistory = { currentScreen = HomeScreen.ACTIVITY_HISTORY },
+            onNavigateToDataLimits = { currentScreen = HomeScreen.DATA_LIMITS },
             onNavigateToAutoForceStop = { currentScreen = HomeScreen.AUTO_FORCE_STOP },
             onNavigateToAutoPermissionDisabler = { currentScreen = HomeScreen.AUTO_PERMISSION_DISABLER },
             listState = toolsListState

@@ -239,6 +239,7 @@ class ScreenLayoutTest {
             onNavigateToStandbyBuckets = {},
             onNavigateToAppOps = {},
             onNavigateToActivityHistory = {},
+            onNavigateToDataLimits = {},
             onNavigateToAutoForceStop = {},
             onNavigateToAutoPermissionDisabler = {},
             onNavigateToWifiPasswords = {},
