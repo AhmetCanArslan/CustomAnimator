@@ -150,6 +150,12 @@ class NoShizukuResilienceTest {
     }
 
     @Test
+    fun permissionRevokeFailsWithoutShizuku() {
+        val holder = PermissionHolder("com.example.app", listOf("android.permission.CAMERA"))
+        assertFalse(PermissionReportManager.revoke(holder))
+    }
+
+    @Test
     fun dozeWhitelistIsEmptyAndWritesFailWithoutShizuku() {
         assertTrue(DozeWhitelistManager.getWhitelist().isEmpty())
         assertTrue(DozeWhitelistManager.getWhitelistedPackages().isEmpty())
