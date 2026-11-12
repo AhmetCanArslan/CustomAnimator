@@ -18,6 +18,7 @@ import com.arslan.customanimator.TrackerScannerScreen
 import com.arslan.customanimator.AppTargetsScreen
 import com.arslan.customanimator.ActivityHistoryScreen
 import com.arslan.customanimator.DataLimitScreen
+import com.arslan.customanimator.WifiAnalyzerScreen
 import com.arslan.customanimator.ApkExtractorScreen
 import com.arslan.customanimator.ApkInstallerScreen
 import com.arslan.customanimator.AppThreadingScreen
@@ -185,6 +186,11 @@ class ScreenLayoutTest {
     @Test
     fun dataLimitScreenFitsSmallPhones() = screenFits(R.string.data_limits) {
         DataLimitScreen(onBack = {}, hasShizukuPermission = false)
+    }
+
+    @Test
+    fun wifiAnalyzerScreenFitsSmallPhones() = screenFits(R.string.wifi_analyzer) {
+        WifiAnalyzerScreen(onBack = {}, hasShizukuPermission = false)
     }
 
     @Test
