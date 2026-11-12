@@ -27,6 +27,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -70,6 +71,12 @@ fun DataLimitScreen(
     var editing by remember { mutableStateOf<InstalledAppInfo?>(null) }
     val appList = rememberAppListState(selectedPackages = limits.keys)
     val requestNotificationPermission = rememberNotificationPermissionRequest()
+    val permissionRefresh = rememberPermissionRefresh()
+    val requestPermission = rememberPermissionRequester(onChanged = {
+        permissionRefresh.intValue++
+        ForegroundAppWatcherService.sync(context)
+    })
+    val permissions = key(permissionRefresh.intValue) { permissionEntries(DATA_LIMIT_PERMISSIONS) }
 
     LaunchedEffect(hasShizukuPermission) {
         if (!hasShizukuPermission) return@LaunchedEffect
@@ -112,6 +119,15 @@ fun DataLimitScreen(
             if (!hasShizukuPermission) {
                 item(key = "setup") {
                     SetupNudgeCard(message = stringResource(R.string.developer_needs_shizuku), onOpenSetup = openSetup)
+                }
+            }
+            if (permissions.any { !it.granted }) {
+                item(key = "permissions") {
+                    PermissionSection(
+                        title = stringResource(R.string.permissions_title),
+                        entries = permissions,
+                        onGrant = requestPermission
+                    )
                 }
             }
             appList(appList) { app ->
