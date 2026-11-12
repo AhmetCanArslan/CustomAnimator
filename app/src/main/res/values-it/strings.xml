@@ -2171,6 +2171,13 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="tracker_category_session_recording">Registrazione sessioni</string>
     <string name="tracker_category_social">Accesso e condivisione social</string>
     <string name="tracker_category_location">Posizione</string>
+    <string name="app_targets">App obsolete</string>
+    <string name="app_targets_desc">App create per versioni di Android meno recenti e le protezioni che saltano</string>
+    <string name="app_targets_info">Mostra per quale versione di Android è stata creata ogni app. Android applica molte regole sulla privacy solo alle app che hanno come target una versione recente, quindi un\'app obsoleta può saltarle. Un\'app è considerata obsoleta quando ha come target due o più versioni sotto quella del dispositivo.</string>
+    <string name="app_targets_only_outdated">Solo app obsolete</string>
+    <string name="app_target_risk_install_permissions">Ottiene i permessi all\'installazione</string>
+    <string name="app_target_risk_background_location">La posizione include il background</string>
+    <string name="app_target_risk_legacy_storage">Vecchie regole di archiviazione</string>
     <plurals name="tracker_scanner_summary">
         <item quantity="one">%1$d di %2$d app analizzata ha tracker</item>
         <item quantity="other">%1$d di %2$d app analizzate hanno tracker</item>

@@ -2149,6 +2149,13 @@ Durasi Animator: %3$.2f</string>
     <string name="tracker_category_session_recording">Perekaman sesi</string>
     <string name="tracker_category_social">Login dan berbagi sosial</string>
     <string name="tracker_category_location">Lokasi</string>
+    <string name="app_targets">Aplikasi usang</string>
+    <string name="app_targets_desc">Aplikasi yang dibuat untuk versi Android lama dan perlindungan yang dilewatinya</string>
+    <string name="app_targets_info">Menampilkan versi Android yang menjadi target setiap aplikasi. Android menerapkan banyak aturan privasi hanya pada aplikasi yang menargetkan versi terbaru, sehingga aplikasi usang dapat melewatinya. Aplikasi dianggap usang jika targetnya dua versi atau lebih di bawah perangkat ini.</string>
+    <string name="app_targets_only_outdated">Hanya aplikasi usang</string>
+    <string name="app_target_risk_install_permissions">Mendapat izin saat dipasang</string>
+    <string name="app_target_risk_background_location">Lokasi mencakup latar belakang</string>
+    <string name="app_target_risk_legacy_storage">Aturan penyimpanan lama</string>
     <plurals name="tracker_scanner_summary">
         <item quantity="other">%1$d dari %2$d aplikasi yang dipindai memiliki pelacak</item>
     </plurals>

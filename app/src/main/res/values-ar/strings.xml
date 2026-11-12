@@ -2198,6 +2198,13 @@
     <string name="tracker_category_session_recording">تسجيل الجلسات</string>
     <string name="tracker_category_social">تسجيل الدخول والمشاركة الاجتماعية</string>
     <string name="tracker_category_location">الموقع</string>
+    <string name="app_targets">التطبيقات القديمة</string>
+    <string name="app_targets_desc">تطبيقات مصممة لإصدارات أندرويد أقدم والحمايات التي تتجاوزها</string>
+    <string name="app_targets_info">يعرض إصدار أندرويد الذي صُمم له كل تطبيق. يطبق أندرويد كثيرًا من قواعد الخصوصية فقط على التطبيقات التي تستهدف إصدارًا حديثًا، لذا قد يتجاوزها التطبيق القديم. يُعد التطبيق قديمًا إذا كان يستهدف إصدارًا أقل من إصدار هذا الجهاز باثنين أو أكثر.</string>
+    <string name="app_targets_only_outdated">التطبيقات القديمة فقط</string>
+    <string name="app_target_risk_install_permissions">يحصل على الأذونات عند التثبيت</string>
+    <string name="app_target_risk_background_location">الموقع يشمل الخلفية</string>
+    <string name="app_target_risk_legacy_storage">قواعد التخزين القديمة</string>
     <plurals name="tracker_scanner_summary">
         <item quantity="zero">%1$d من %2$d تطبيق مفحوص به متتبعات</item>
         <item quantity="one">%1$d من تطبيق مفحوص واحد (%2$d) به متتبعات</item>

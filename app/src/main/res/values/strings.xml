@@ -2203,6 +2203,14 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="tracker_category_session_recording">Session recording</string>
     <string name="tracker_category_social">Social login and sharing</string>
     <string name="tracker_category_location">Location</string>
+    <string name="app_targets">Outdated apps</string>
+    <string name="app_targets_desc">Apps built for older Android versions and the protections they skip</string>
+    <string name="app_targets_info">Shows which Android version each app was built for. Android applies many privacy rules only to apps that target a recent version, so an outdated app may skip them. An app counts as outdated when it targets two or more versions below this device.</string>
+    <string name="app_targets_only_outdated">Only outdated apps</string>
+    <string name="app_target_risk_install_permissions">Gets permissions at install</string>
+    <string name="app_target_risk_background_location">Location includes background</string>
+    <string name="app_target_risk_legacy_storage">Old storage rules</string>
+    <string name="app_targets_version" translatable="false">Android %1$s · API %2$d</string>
     <plurals name="tracker_scanner_summary">
         <item quantity="one">%1$d of %2$d scanned app has trackers</item>
         <item quantity="other">%1$d of %2$d scanned apps have trackers</item>

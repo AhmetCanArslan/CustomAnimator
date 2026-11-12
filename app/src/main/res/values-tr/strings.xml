@@ -2159,6 +2159,13 @@ Animatör Süresi: %3$.2f</string>
     <string name="tracker_category_session_recording">Oturum kaydı</string>
     <string name="tracker_category_social">Sosyal giriş ve paylaşım</string>
     <string name="tracker_category_location">Konum</string>
+    <string name="app_targets">Eski uygulamalar</string>
+    <string name="app_targets_desc">Eski Android sürümleri için yapılan uygulamalar ve atladıkları korumalar</string>
+    <string name="app_targets_info">Her uygulamanın hangi Android sürümü için yapıldığını gösterir. Android birçok gizlilik kuralını yalnızca yeni bir sürümü hedefleyen uygulamalara uygular; eski bir uygulama bunları atlayabilir. Bu cihazdan iki veya daha fazla sürüm geride kalan uygulamalar eski sayılır.</string>
+    <string name="app_targets_only_outdated">Yalnızca eski uygulamalar</string>
+    <string name="app_target_risk_install_permissions">İzinleri kurulumda alır</string>
+    <string name="app_target_risk_background_location">Konum arka planı da kapsar</string>
+    <string name="app_target_risk_legacy_storage">Eski depolama kuralları</string>
     <plurals name="tracker_scanner_summary">
         <item quantity="one">Taranan %2$d uygulamanın %1$d tanesinde takipçi var</item>
         <item quantity="other">Taranan %2$d uygulamanın %1$d tanesinde takipçi var</item>

@@ -2151,6 +2151,13 @@ Tagal ng Animator: %3$.2f</string>
     <string name="tracker_category_session_recording">Pag-record ng session</string>
     <string name="tracker_category_social">Social login at pagbabahagi</string>
     <string name="tracker_category_location">Lokasyon</string>
+    <string name="app_targets">Mga lumang app</string>
+    <string name="app_targets_desc">Mga app na ginawa para sa mas lumang Android at ang mga proteksyong nilalaktawan nila</string>
+    <string name="app_targets_info">Ipinapakita kung para sa aling bersyon ng Android ginawa ang bawat app. Maraming patakaran sa privacy ang ipinapatupad lang ng Android sa mga app na naka-target sa bagong bersyon, kaya maaaring malaktawan ito ng lumang app. Itinuturing na luma ang app kapag dalawa o higit pang bersyon ang mas mababa sa device na ito.</string>
+    <string name="app_targets_only_outdated">Mga lumang app lang</string>
+    <string name="app_target_risk_install_permissions">Kumukuha ng pahintulot sa pag-install</string>
+    <string name="app_target_risk_background_location">Kasama ang background sa lokasyon</string>
+    <string name="app_target_risk_legacy_storage">Lumang patakaran sa storage</string>
     <plurals name="tracker_scanner_summary">
         <item quantity="one">%1$d sa %2$d na na-scan na app ang may tracker</item>
         <item quantity="other">%1$d sa %2$d na na-scan na app ang may tracker</item>

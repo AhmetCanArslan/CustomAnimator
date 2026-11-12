@@ -2151,6 +2151,13 @@ Duración del Animador: %3$.2f</string>
     <string name="tracker_category_session_recording">Grabación de sesiones</string>
     <string name="tracker_category_social">Inicio de sesión y uso compartido social</string>
     <string name="tracker_category_location">Ubicación</string>
+    <string name="app_targets">Apps desactualizadas</string>
+    <string name="app_targets_desc">Apps creadas para versiones antiguas de Android y las protecciones que omiten</string>
+    <string name="app_targets_info">Muestra para qué versión de Android se creó cada app. Android aplica muchas reglas de privacidad solo a las apps que apuntan a una versión reciente, así que una app desactualizada puede omitirlas. Una app se considera desactualizada si apunta a dos o más versiones por debajo de este dispositivo.</string>
+    <string name="app_targets_only_outdated">Solo apps desactualizadas</string>
+    <string name="app_target_risk_install_permissions">Obtiene permisos al instalarse</string>
+    <string name="app_target_risk_background_location">La ubicación incluye segundo plano</string>
+    <string name="app_target_risk_legacy_storage">Reglas de almacenamiento antiguas</string>
     <plurals name="tracker_scanner_summary">
         <item quantity="one">%1$d de %2$d app analizada tiene rastreadores</item>
         <item quantity="other">%1$d de %2$d apps analizadas tienen rastreadores</item>
