@@ -396,8 +396,8 @@ Durasi Animator: %3$.2f</string>
     <string name="bt_doze_aggressive_desc">Masuk Doze sekitar 10 detik, bukan 30 menit</string>
     <string name="bt_doze_extreme">Ekstrem</string>
     <string name="bt_doze_extreme_desc">Masuk Doze hampir seketika dan tetap idle jauh lebih lama</string>
-    <string name="bt_app_standby">Bucket Siaga Aplikasi</string>
-    <string name="bt_app_standby_desc">Biarkan Android membatasi aplikasi yang jarang dibuka</string>
+    <string name="standby_buckets_all_apps">Terapkan ke semua aplikasi</string>
+    <string name="standby_buckets_all_apps_desc">Biarkan Android membatasi aplikasi yang jarang dibuka</string>
     <string name="bt_adaptive_battery">Baterai Adaptif</string>
     <string name="bt_adaptive_battery_desc">Batasi penggunaan baterai untuk aplikasi yang jarang digunakan</string>
     <string name="bt_app_auto_restriction">Batasi aplikasi otomatis</string>

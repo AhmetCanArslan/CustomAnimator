@@ -396,8 +396,8 @@ Duração do Animador: %3$.2f</string>
     <string name="bt_doze_aggressive_desc">Entrar em Doze em cerca de 10 segundos em vez de 30 minutos</string>
     <string name="bt_doze_extreme">Extremo</string>
     <string name="bt_doze_extreme_desc">Entrar em Doze quase imediatamente e ficar ocioso muito mais tempo</string>
-    <string name="bt_app_standby">Grupos de espera de apps</string>
-    <string name="bt_app_standby_desc">Deixar o Android limitar apps que você raramente abre</string>
+    <string name="standby_buckets_all_apps">Aplicar a todos os apps</string>
+    <string name="standby_buckets_all_apps_desc">Deixar o Android limitar apps que você raramente abre</string>
     <string name="bt_adaptive_battery">Bateria adaptativa</string>
     <string name="bt_adaptive_battery_desc">Limitar o uso de bateria de apps que você usa com pouca frequência</string>
     <string name="bt_app_auto_restriction">Restringir apps automaticamente</string>

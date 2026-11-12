@@ -396,8 +396,8 @@ Tagal ng Animator: %3$.2f</string>
     <string name="bt_doze_aggressive_desc">Pumasok sa Doze sa loob ng humigit-kumulang 10 segundo sa halip na 30 minuto</string>
     <string name="bt_doze_extreme">Sobrang higpit</string>
     <string name="bt_doze_extreme_desc">Pumasok sa Doze halos agad at manatiling idle nang mas matagal</string>
-    <string name="bt_app_standby">Mga App Standby bucket</string>
-    <string name="bt_app_standby_desc">Hayaang limitahan ng Android ang mga app na bihira mong buksan</string>
+    <string name="standby_buckets_all_apps">Ilapat sa lahat ng app</string>
+    <string name="standby_buckets_all_apps_desc">Hayaang limitahan ng Android ang mga app na bihira mong buksan</string>
     <string name="bt_adaptive_battery">Adaptive na Baterya</string>
     <string name="bt_adaptive_battery_desc">Limitahan ang paggamit ng baterya ng mga app na bihira mong gamitin</string>
     <string name="bt_app_auto_restriction">Awtomatikong limitahan ang apps</string>

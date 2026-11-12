@@ -396,8 +396,8 @@
     <string name="bt_doze_aggressive_desc">Переход в Doze примерно за 10 секунд вместо 30 минут</string>
     <string name="bt_doze_extreme">Экстремальный</string>
     <string name="bt_doze_extreme_desc">Переходить в Doze почти сразу и оставаться в простое намного дольше</string>
-    <string name="bt_app_standby">Группы ожидания приложений</string>
-    <string name="bt_app_standby_desc">Позволить Android ограничивать редко открываемые приложения</string>
+    <string name="standby_buckets_all_apps">Применять ко всем приложениям</string>
+    <string name="standby_buckets_all_apps_desc">Позволить Android ограничивать редко открываемые приложения</string>
     <string name="bt_adaptive_battery">Адаптивная батарея</string>
     <string name="bt_adaptive_battery_desc">Ограничивать расход батареи для редко используемых приложений</string>
     <string name="bt_app_auto_restriction">Автоограничение приложений</string>

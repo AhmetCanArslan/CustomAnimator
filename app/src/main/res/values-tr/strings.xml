@@ -396,8 +396,8 @@ Animatör Süresi: %3$.2f</string>
     <string name="bt_doze_aggressive_desc">30 dakika yerine yaklaşık 10 saniyede Doze\'a gir</string>
     <string name="bt_doze_extreme">Aşırı</string>
     <string name="bt_doze_extreme_desc">Neredeyse anında Doze\'a gir ve çok daha uzun süre boşta kal</string>
-    <string name="bt_app_standby">Uygulama Bekleme grupları</string>
-    <string name="bt_app_standby_desc">Android\'in nadiren açtığınız uygulamaları kısıtlamasına izin ver</string>
+    <string name="standby_buckets_all_apps">Tüm uygulamalara uygula</string>
+    <string name="standby_buckets_all_apps_desc">Android\'in nadiren açtığınız uygulamaları kısıtlamasına izin ver</string>
     <string name="bt_adaptive_battery">Uyarlanabilir Pil</string>
     <string name="bt_adaptive_battery_desc">Seyrek kullandığınız uygulamaların pil kullanımını sınırla</string>
     <string name="bt_app_auto_restriction">Uygulamaları otomatik kısıtla</string>

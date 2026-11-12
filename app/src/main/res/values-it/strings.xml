@@ -408,8 +408,8 @@ Durata animatore: %3$.2f</string>
     <string name="bt_doze_extreme">Estremo</string>
     <string name="bt_doze_extreme_desc">Entra in Doze quasi subito e resta inattivo molto più a lungo</string>
 
-    <string name="bt_app_standby">Bucket App Standby</string>
-    <string name="bt_app_standby_desc">Lascia che Android limiti le app che apri raramente</string>
+    <string name="standby_buckets_all_apps">Applica a tutte le app</string>
+    <string name="standby_buckets_all_apps_desc">Lascia che Android limiti le app che apri raramente</string>
     <string name="bt_adaptive_battery">Batteria adattiva</string>
     <string name="bt_adaptive_battery_desc">Limita il consumo di batteria delle app che usi di rado</string>
     <string name="bt_app_auto_restriction">Limita automaticamente le app</string>

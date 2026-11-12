@@ -606,8 +606,8 @@ Animator Duration: %3$.2f</string>
     <string name="bt_doze_extreme">Extreme</string>
     <string name="bt_doze_extreme_desc">Doze almost immediately and stay idle far longer</string>
 
-    <string name="bt_app_standby">App Standby buckets</string>
-    <string name="bt_app_standby_desc">Let Android throttle apps you rarely open</string>
+    <string name="standby_buckets_all_apps">Apply to all apps</string>
+    <string name="standby_buckets_all_apps_desc">Let Android throttle apps you rarely open</string>
     <string name="bt_adaptive_battery">Adaptive Battery</string>
     <string name="bt_adaptive_battery_desc">Limit battery for apps you use infrequently</string>
     <string name="bt_app_auto_restriction">Auto-restrict apps</string>

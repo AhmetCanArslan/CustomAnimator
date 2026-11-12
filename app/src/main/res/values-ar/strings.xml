@@ -594,8 +594,8 @@
     <string name="bt_doze_extreme">شديد</string>
     <string name="bt_doze_extreme_desc">دخول Doze فورًا تقريبًا والبقاء خاملاً لفترة أطول بكثير</string>
 
-    <string name="bt_app_standby">مجموعات استعداد التطبيقات</string>
-    <string name="bt_app_standby_desc">دع أندرويد يحد من التطبيقات التي نادرًا ما تفتحها</string>
+    <string name="standby_buckets_all_apps">تطبيق على كل التطبيقات</string>
+    <string name="standby_buckets_all_apps_desc">دع أندرويد يحد من التطبيقات التي نادرًا ما تفتحها</string>
     <string name="bt_adaptive_battery">البطارية التكيفية</string>
     <string name="bt_adaptive_battery_desc">الحد من استهلاك البطارية للتطبيقات التي تستخدمها نادرًا</string>
     <string name="bt_app_auto_restriction">التقييد التلقائي للتطبيقات</string>
