@@ -2207,6 +2207,28 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="data_limit_exceeded_blocked_text">Used %1$s of mobile data today; the limit is %2$s. Its internet is off until midnight.</string>
     <string name="data_limit_channel_name">Data limits</string>
     <string name="data_limit_channel_desc">Alerts when an app reaches its daily mobile data limit</string>
+    <string name="wifi_analyzer">Wi-Fi Analyzer</string>
+    <string name="wifi_analyzer_desc">See nearby networks, their signal and channels, and find the least crowded channel</string>
+    <string name="wifi_analyzer_info">Scans nearby Wi-Fi networks without location permission. Pick a band to see how crowded each channel is; the suggested channel is the one with the least overlapping signal, useful when setting up your router.</string>
+    <string name="wifi_analyzer_empty">No networks found on this band</string>
+    <string name="wifi_analyzer_channels">Channel usage</string>
+    <string name="wifi_analyzer_networks">Networks</string>
+    <string name="wifi_analyzer_best_channel">Least crowded channel: %1$d</string>
+    <string name="wifi_analyzer_hidden">Hidden network</string>
+    <string name="wifi_analyzer_connected">Connected</string>
+    <string name="wifi_analyzer_network_detail">Channel %1$d · %2$d dBm · %3$s</string>
+    <string name="wifi_analyzer_open">Open</string>
+    <plurals name="wifi_analyzer_network_count">
+        <item quantity="one">%1$d network</item>
+        <item quantity="other">%1$d networks</item>
+    </plurals>
+    <string name="wifi_band_2_4" translatable="false">2.4 GHz</string>
+    <string name="wifi_band_5" translatable="false">5 GHz</string>
+    <string name="wifi_band_6" translatable="false">6 GHz</string>
+    <string name="wifi_security_wpa3" translatable="false">WPA3</string>
+    <string name="wifi_security_wpa2" translatable="false">WPA2</string>
+    <string name="wifi_security_wpa" translatable="false">WPA</string>
+    <string name="wifi_security_wep" translatable="false">WEP</string>
     <string name="permission_report">Permission report</string>
     <string name="permission_report_desc">Which apps hold location, camera, contacts and other sensitive permissions</string>
     <string name="permission_report_info">Lists the sensitive permissions each app has been granted, grouped by type. Tap an app to open its info page. Revoking a permission may close the app; it can ask for it again the next time it needs it.</string>

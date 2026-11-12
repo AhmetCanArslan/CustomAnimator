@@ -2174,6 +2174,21 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="data_limit_exceeded_blocked_text">Ha usato %1$s di dati mobili oggi; il limite è %2$s. Internet è disattivato fino a mezzanotte.</string>
     <string name="data_limit_channel_name">Limiti dati</string>
     <string name="data_limit_channel_desc">Avvisa quando un\'app raggiunge il limite giornaliero di dati mobili</string>
+    <string name="wifi_analyzer">Analizzatore Wi-Fi</string>
+    <string name="wifi_analyzer_desc">Visualizza le reti vicine, il segnale e i canali, e trova il canale meno affollato</string>
+    <string name="wifi_analyzer_info">Analizza le reti Wi-Fi vicine senza autorizzazione alla posizione. Scegli una banda per vedere quanto è affollato ogni canale; il canale suggerito è quello con meno segnale sovrapposto, utile quando configuri il router.</string>
+    <string name="wifi_analyzer_empty">Nessuna rete trovata in questa banda</string>
+    <string name="wifi_analyzer_channels">Uso dei canali</string>
+    <string name="wifi_analyzer_networks">Reti</string>
+    <string name="wifi_analyzer_best_channel">Canale meno affollato: %1$d</string>
+    <string name="wifi_analyzer_hidden">Rete nascosta</string>
+    <string name="wifi_analyzer_connected">Connessa</string>
+    <string name="wifi_analyzer_network_detail">Canale %1$d · %2$d dBm · %3$s</string>
+    <string name="wifi_analyzer_open">Aperta</string>
+    <plurals name="wifi_analyzer_network_count">
+        <item quantity="one">%1$d rete</item>
+        <item quantity="other">%1$d reti</item>
+    </plurals>
     <string name="permission_report">Report autorizzazioni</string>
     <string name="permission_report_desc">App con autorizzazioni per posizione, fotocamera, contatti e altri dati sensibili</string>
     <string name="permission_report_info">Elenca le autorizzazioni sensibili concesse a ogni app, raggruppate per tipo. Tocca un\'app per aprirne la pagina informazioni. Revocare un\'autorizzazione può chiudere l\'app; potrà richiederla di nuovo quando servirà.</string>

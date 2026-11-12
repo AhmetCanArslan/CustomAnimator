@@ -2154,6 +2154,21 @@ Duración del Animador: %3$.2f</string>
     <string name="data_limit_exceeded_blocked_text">Usó %1$s de datos móviles hoy; el límite es %2$s. Su internet está desactivado hasta la medianoche.</string>
     <string name="data_limit_channel_name">Límites de datos</string>
     <string name="data_limit_channel_desc">Avisa cuando una app llega a su límite diario de datos móviles</string>
+    <string name="wifi_analyzer">Analizador de Wi-Fi</string>
+    <string name="wifi_analyzer_desc">Mira las redes cercanas, su señal y canales, y encuentra el canal menos congestionado</string>
+    <string name="wifi_analyzer_info">Escanea las redes Wi-Fi cercanas sin permiso de ubicación. Elige una banda para ver qué tan congestionado está cada canal; el canal sugerido es el de menor señal superpuesta, útil al configurar tu router.</string>
+    <string name="wifi_analyzer_empty">No se encontraron redes en esta banda</string>
+    <string name="wifi_analyzer_channels">Uso de canales</string>
+    <string name="wifi_analyzer_networks">Redes</string>
+    <string name="wifi_analyzer_best_channel">Canal menos congestionado: %1$d</string>
+    <string name="wifi_analyzer_hidden">Red oculta</string>
+    <string name="wifi_analyzer_connected">Conectada</string>
+    <string name="wifi_analyzer_network_detail">Canal %1$d · %2$d dBm · %3$s</string>
+    <string name="wifi_analyzer_open">Abierta</string>
+    <plurals name="wifi_analyzer_network_count">
+        <item quantity="one">%1$d red</item>
+        <item quantity="other">%1$d redes</item>
+    </plurals>
     <string name="permission_report">Informe de permisos</string>
     <string name="permission_report_desc">Apps con permisos de ubicación, cámara, contactos y otros permisos sensibles</string>
     <string name="permission_report_info">Muestra los permisos sensibles que se concedieron a cada app, agrupados por tipo. Presiona una app para abrir su página de información. Revocar un permiso puede cerrar la app; podrá volver a pedirlo cuando lo necesite.</string>

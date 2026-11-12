@@ -2154,6 +2154,21 @@ Duração do Animador: %3$.2f</string>
     <string name="data_limit_exceeded_blocked_text">Usou %1$s de dados móveis hoje; o limite é %2$s. A internet dele está desligada até a meia-noite.</string>
     <string name="data_limit_channel_name">Limites de dados</string>
     <string name="data_limit_channel_desc">Avisa quando um app atinge o limite diário de dados móveis</string>
+    <string name="wifi_analyzer">Analisador de Wi-Fi</string>
+    <string name="wifi_analyzer_desc">Veja redes próximas, sinal e canais, e encontre o canal menos congestionado</string>
+    <string name="wifi_analyzer_info">Verifica redes Wi-Fi próximas sem permissão de localização. Escolha uma banda para ver quão congestionado está cada canal; o canal sugerido é o com menos sinal sobreposto, útil ao configurar o roteador.</string>
+    <string name="wifi_analyzer_empty">Nenhuma rede encontrada nesta banda</string>
+    <string name="wifi_analyzer_channels">Uso de canais</string>
+    <string name="wifi_analyzer_networks">Redes</string>
+    <string name="wifi_analyzer_best_channel">Canal menos congestionado: %1$d</string>
+    <string name="wifi_analyzer_hidden">Rede oculta</string>
+    <string name="wifi_analyzer_connected">Conectada</string>
+    <string name="wifi_analyzer_network_detail">Canal %1$d · %2$d dBm · %3$s</string>
+    <string name="wifi_analyzer_open">Aberta</string>
+    <plurals name="wifi_analyzer_network_count">
+        <item quantity="one">%1$d rede</item>
+        <item quantity="other">%1$d redes</item>
+    </plurals>
     <string name="permission_report">Relatório de permissões</string>
     <string name="permission_report_desc">Apps com permissões de localização, câmera, contatos e outras permissões sensíveis</string>
     <string name="permission_report_info">Lista as permissões sensíveis concedidas a cada app, agrupadas por tipo. Toque em um app para abrir a página de informações dele. Revogar uma permissão pode fechar o app; ele poderá pedi-la de novo quando precisar.</string>

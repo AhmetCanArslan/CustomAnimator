@@ -2160,6 +2160,23 @@
     <string name="data_limit_exceeded_blocked_text">Сегодня израсходовано %1$s мобильного трафика; лимит %2$s. Интернет отключён до полуночи.</string>
     <string name="data_limit_channel_name">Лимиты трафика</string>
     <string name="data_limit_channel_desc">Уведомляет, когда приложение достигает дневного лимита мобильного трафика</string>
+    <string name="wifi_analyzer">Анализатор Wi-Fi</string>
+    <string name="wifi_analyzer_desc">Смотрите ближайшие сети, их сигнал и каналы и находите наименее загруженный канал</string>
+    <string name="wifi_analyzer_info">Сканирует ближайшие сети Wi-Fi без разрешения на геолокацию. Выберите диапазон, чтобы увидеть загруженность каждого канала; рекомендуемый канал — с наименьшим перекрытием сигналов, полезно при настройке роутера.</string>
+    <string name="wifi_analyzer_empty">В этом диапазоне сетей не найдено</string>
+    <string name="wifi_analyzer_channels">Загрузка каналов</string>
+    <string name="wifi_analyzer_networks">Сети</string>
+    <string name="wifi_analyzer_best_channel">Наименее загруженный канал: %1$d</string>
+    <string name="wifi_analyzer_hidden">Скрытая сеть</string>
+    <string name="wifi_analyzer_connected">Подключено</string>
+    <string name="wifi_analyzer_network_detail">Канал %1$d · %2$d дБм · %3$s</string>
+    <string name="wifi_analyzer_open">Открытая</string>
+    <plurals name="wifi_analyzer_network_count">
+        <item quantity="one">%1$d сеть</item>
+        <item quantity="few">%1$d сети</item>
+        <item quantity="many">%1$d сетей</item>
+        <item quantity="other">%1$d сети</item>
+    </plurals>
     <string name="permission_report">Отчёт о разрешениях</string>
     <string name="permission_report_desc">Приложения с доступом к местоположению, камере, контактам и другим важным данным</string>
     <string name="permission_report_info">Показывает важные разрешения, выданные каждому приложению, с группировкой по типу. Нажмите на приложение, чтобы открыть его страницу сведений. Отзыв разрешения может закрыть приложение; оно сможет запросить его снова, когда понадобится.</string>

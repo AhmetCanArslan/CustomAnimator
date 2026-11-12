@@ -2154,6 +2154,21 @@ Tagal ng Animator: %3$.2f</string>
     <string name="data_limit_exceeded_blocked_text">Gumamit ng %1$s na mobile data ngayon; ang limit ay %2$s. Patay ang internet nito hanggang hatinggabi.</string>
     <string name="data_limit_channel_name">Mga limit sa data</string>
     <string name="data_limit_channel_desc">Nag-aalerto kapag naabot ng app ang pang-araw-araw na limit sa mobile data</string>
+    <string name="wifi_analyzer">Wi-Fi Analyzer</string>
+    <string name="wifi_analyzer_desc">Tingnan ang mga kalapit na network, ang signal at channel nila, at hanapin ang pinakamaluwag na channel</string>
+    <string name="wifi_analyzer_info">Ini-scan ang mga kalapit na Wi-Fi network nang walang pahintulot sa lokasyon. Pumili ng band para makita kung gaano kasikip ang bawat channel; ang iminumungkahing channel ang may pinakakaunting nagsasapawang signal, kapaki-pakinabang sa pag-set up ng router.</string>
+    <string name="wifi_analyzer_empty">Walang nahanap na network sa band na ito</string>
+    <string name="wifi_analyzer_channels">Paggamit ng channel</string>
+    <string name="wifi_analyzer_networks">Mga network</string>
+    <string name="wifi_analyzer_best_channel">Pinakamaluwag na channel: %1$d</string>
+    <string name="wifi_analyzer_hidden">Nakatagong network</string>
+    <string name="wifi_analyzer_connected">Nakakonekta</string>
+    <string name="wifi_analyzer_network_detail">Channel %1$d · %2$d dBm · %3$s</string>
+    <string name="wifi_analyzer_open">Bukas</string>
+    <plurals name="wifi_analyzer_network_count">
+        <item quantity="one">%1$d network</item>
+        <item quantity="other">%1$d network</item>
+    </plurals>
     <string name="permission_report">Ulat ng pahintulot</string>
     <string name="permission_report_desc">Mga app na may pahintulot sa lokasyon, camera, contact at iba pang sensitibong pahintulot</string>
     <string name="permission_report_info">Inililista ang mga sensitibong pahintulot na ibinigay sa bawat app, nakagrupo ayon sa uri. I-tap ang app para buksan ang info page nito. Maaaring magsara ang app kapag binawi ang pahintulot; puwede itong humingi ulit kapag kailangan.</string>

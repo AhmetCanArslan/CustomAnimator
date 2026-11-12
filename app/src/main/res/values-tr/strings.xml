@@ -2162,6 +2162,21 @@ Animatör Süresi: %3$.2f</string>
     <string name="data_limit_exceeded_blocked_text">Bugün %1$s mobil veri kullandı; sınır %2$s. İnterneti gece yarısına kadar kapalı.</string>
     <string name="data_limit_channel_name">Veri kotaları</string>
     <string name="data_limit_channel_desc">Bir uygulama günlük mobil veri sınırına ulaştığında uyarır</string>
+    <string name="wifi_analyzer">Wi-Fi Analizörü</string>
+    <string name="wifi_analyzer_desc">Yakındaki ağları, sinyallerini ve kanallarını görün, en boş kanalı bulun</string>
+    <string name="wifi_analyzer_info">Yakındaki Wi-Fi ağlarını konum izni olmadan tarar. Her kanalın ne kadar kalabalık olduğunu görmek için bir bant seçin; önerilen kanal en az çakışan sinyale sahip olandır, modeminizi ayarlarken işe yarar.</string>
+    <string name="wifi_analyzer_empty">Bu bantta ağ bulunamadı</string>
+    <string name="wifi_analyzer_channels">Kanal kullanımı</string>
+    <string name="wifi_analyzer_networks">Ağlar</string>
+    <string name="wifi_analyzer_best_channel">En boş kanal: %1$d</string>
+    <string name="wifi_analyzer_hidden">Gizli ağ</string>
+    <string name="wifi_analyzer_connected">Bağlı</string>
+    <string name="wifi_analyzer_network_detail">Kanal %1$d · %2$d dBm · %3$s</string>
+    <string name="wifi_analyzer_open">Açık</string>
+    <plurals name="wifi_analyzer_network_count">
+        <item quantity="one">%1$d ağ</item>
+        <item quantity="other">%1$d ağ</item>
+    </plurals>
     <string name="permission_report">İzin raporu</string>
     <string name="permission_report_desc">Konum, kamera, kişiler ve diğer hassas izinlere sahip uygulamalar</string>
     <string name="permission_report_info">Her uygulamaya verilen hassas izinleri türe göre gruplayarak listeler. Bilgi sayfasını açmak için bir uygulamaya dokunun. Bir izni geri almak uygulamayı kapatabilir; uygulama ihtiyaç duyduğunda izni yeniden isteyebilir.</string>

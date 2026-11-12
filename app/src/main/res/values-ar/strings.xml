@@ -2201,6 +2201,25 @@
     <string name="data_limit_exceeded_blocked_text">استخدم %1$s من بيانات الجوال اليوم؛ والحد %2$s. الإنترنت متوقف حتى منتصف الليل.</string>
     <string name="data_limit_channel_name">حدود البيانات</string>
     <string name="data_limit_channel_desc">تنبيه عندما يبلغ تطبيق حده اليومي لبيانات الجوال</string>
+    <string name="wifi_analyzer">محلل Wi-Fi</string>
+    <string name="wifi_analyzer_desc">اعرض الشبكات القريبة وإشارتها وقنواتها، واعثر على القناة الأقل ازدحامًا</string>
+    <string name="wifi_analyzer_info">يفحص شبكات Wi-Fi القريبة دون إذن الموقع. اختر نطاقًا لترى مدى ازدحام كل قناة؛ القناة المقترحة هي الأقل تداخلًا في الإشارة، وهي مفيدة عند إعداد جهاز التوجيه.</string>
+    <string name="wifi_analyzer_empty">لم يتم العثور على شبكات في هذا النطاق</string>
+    <string name="wifi_analyzer_channels">استخدام القنوات</string>
+    <string name="wifi_analyzer_networks">الشبكات</string>
+    <string name="wifi_analyzer_best_channel">القناة الأقل ازدحامًا: %1$d</string>
+    <string name="wifi_analyzer_hidden">شبكة مخفية</string>
+    <string name="wifi_analyzer_connected">متصل</string>
+    <string name="wifi_analyzer_network_detail">القناة %1$d · %2$d dBm · %3$s</string>
+    <string name="wifi_analyzer_open">مفتوحة</string>
+    <plurals name="wifi_analyzer_network_count">
+        <item quantity="zero">%1$d شبكة</item>
+        <item quantity="one">شبكة واحدة</item>
+        <item quantity="two">شبكتان</item>
+        <item quantity="few">%1$d شبكات</item>
+        <item quantity="many">%1$d شبكة</item>
+        <item quantity="other">%1$d شبكة</item>
+    </plurals>
     <string name="permission_report">تقرير الأذونات</string>
     <string name="permission_report_desc">التطبيقات التي تملك أذونات الموقع والكاميرا وجهات الاتصال وغيرها من الأذونات الحساسة</string>
     <string name="permission_report_info">يعرض الأذونات الحساسة الممنوحة لكل تطبيق مجمعة حسب النوع. انقر على تطبيق لفتح صفحة معلوماته. قد يؤدي إلغاء إذن إلى إغلاق التطبيق، ويمكنه طلبه مجددًا عند الحاجة.</string>

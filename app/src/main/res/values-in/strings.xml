@@ -2154,6 +2154,21 @@ Durasi Animator: %3$.2f</string>
     <string name="data_limit_exceeded_blocked_text">Memakai %1$s data seluler hari ini; batasnya %2$s. Internetnya mati hingga tengah malam.</string>
     <string name="data_limit_channel_name">Batas data</string>
     <string name="data_limit_channel_desc">Memberi peringatan saat aplikasi mencapai batas data seluler hariannya</string>
+    <string name="wifi_analyzer">Penganalisis Wi-Fi</string>
+    <string name="wifi_analyzer_desc">Lihat jaringan di sekitar, sinyal dan salurannya, serta temukan saluran yang paling sepi</string>
+    <string name="wifi_analyzer_info">Memindai jaringan Wi-Fi di sekitar tanpa izin lokasi. Pilih pita untuk melihat seberapa padat setiap saluran; saluran yang disarankan adalah yang sinyal tumpang tindihnya paling sedikit, berguna saat menyiapkan router.</string>
+    <string name="wifi_analyzer_empty">Tidak ada jaringan di pita ini</string>
+    <string name="wifi_analyzer_channels">Penggunaan saluran</string>
+    <string name="wifi_analyzer_networks">Jaringan</string>
+    <string name="wifi_analyzer_best_channel">Saluran paling sepi: %1$d</string>
+    <string name="wifi_analyzer_hidden">Jaringan tersembunyi</string>
+    <string name="wifi_analyzer_connected">Terhubung</string>
+    <string name="wifi_analyzer_network_detail">Saluran %1$d · %2$d dBm · %3$s</string>
+    <string name="wifi_analyzer_open">Terbuka</string>
+    <plurals name="wifi_analyzer_network_count">
+        <item quantity="one">%1$d jaringan</item>
+        <item quantity="other">%1$d jaringan</item>
+    </plurals>
     <string name="permission_report">Laporan izin</string>
     <string name="permission_report_desc">Aplikasi yang memiliki izin lokasi, kamera, kontak, dan izin sensitif lainnya</string>
     <string name="permission_report_info">Menampilkan izin sensitif yang diberikan ke setiap aplikasi, dikelompokkan menurut jenis. Ketuk aplikasi untuk membuka halaman infonya. Mencabut izin dapat menutup aplikasi; aplikasi dapat memintanya lagi saat diperlukan.</string>
