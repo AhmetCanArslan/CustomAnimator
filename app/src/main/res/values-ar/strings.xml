@@ -1643,6 +1643,16 @@
     <string name="bh_estimated_capacity">السعة المقدّرة</string>
     <string name="bh_min_learned_capacity">أدنى سعة مكتسبة</string>
     <string name="bh_max_learned_capacity">أقصى سعة مكتسبة</string>
+    <string name="bh_section_report">تقرير البطارية</string>
+    <string name="bh_report_unplugged">فُصل الشاحن</string>
+    <string name="bh_report_elapsed">الوقت منذ فصل الشاحن</string>
+    <string name="bh_report_used">المستهلك</string>
+    <string name="bh_report_average">متوسط الاستهلاك</string>
+    <string name="bh_report_screen_on">الشاشة قيد التشغيل</string>
+    <string name="bh_report_screen_on_rate">الاستهلاك أثناء تشغيل الشاشة</string>
+    <string name="bh_report_screen_off">الشاشة متوقفة</string>
+    <string name="bh_report_screen_off_rate">الاستهلاك أثناء إيقاف الشاشة</string>
+    <string name="bh_report_duration">%1$d س %2$d د</string>
     <string name="bh_thermal_status">الحالة الحرارية</string>
     <string name="bh_thermal_none">عادية</string>
     <string name="bh_thermal_light">خفيفة</string>

@@ -1604,6 +1604,16 @@ Tagal ng Animator: %3$.2f</string>
     <string name="bh_estimated_capacity">Tinatayang kapasidad</string>
     <string name="bh_min_learned_capacity">Min na natutunang kapasidad</string>
     <string name="bh_max_learned_capacity">Max na natutunang kapasidad</string>
+    <string name="bh_section_report">Ulat ng baterya</string>
+    <string name="bh_report_unplugged">Tinanggal sa charger</string>
+    <string name="bh_report_elapsed">Oras mula nang tanggalin</string>
+    <string name="bh_report_used">Nagamit</string>
+    <string name="bh_report_average">Karaniwang konsumo</string>
+    <string name="bh_report_screen_on">Naka-on ang screen</string>
+    <string name="bh_report_screen_on_rate">Konsumo habang naka-on ang screen</string>
+    <string name="bh_report_screen_off">Naka-off ang screen</string>
+    <string name="bh_report_screen_off_rate">Konsumo habang naka-off ang screen</string>
+    <string name="bh_report_duration">%1$dh %2$dm</string>
     <string name="bh_thermal_status">Thermal status</string>
     <string name="bh_thermal_none">Normal</string>
     <string name="bh_thermal_light">Magaan</string>

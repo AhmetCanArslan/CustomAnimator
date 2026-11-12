@@ -1604,6 +1604,16 @@ Durasi Animator: %3$.2f</string>
     <string name="bh_estimated_capacity">Perkiraan kapasitas</string>
     <string name="bh_min_learned_capacity">Kapasitas terpelajari min</string>
     <string name="bh_max_learned_capacity">Kapasitas terpelajari maks</string>
+    <string name="bh_section_report">Laporan baterai</string>
+    <string name="bh_report_unplugged">Dicabut</string>
+    <string name="bh_report_elapsed">Waktu sejak dicabut</string>
+    <string name="bh_report_used">Terpakai</string>
+    <string name="bh_report_average">Rata-rata konsumsi</string>
+    <string name="bh_report_screen_on">Layar menyala</string>
+    <string name="bh_report_screen_on_rate">Konsumsi saat layar menyala</string>
+    <string name="bh_report_screen_off">Layar mati</string>
+    <string name="bh_report_screen_off_rate">Konsumsi saat layar mati</string>
+    <string name="bh_report_duration">%1$dj %2$dm</string>
     <string name="bh_thermal_status">Status termal</string>
     <string name="bh_thermal_none">Normal</string>
     <string name="bh_thermal_light">Ringan</string>

@@ -1604,6 +1604,16 @@ Duración del Animador: %3$.2f</string>
     <string name="bh_estimated_capacity">Capacidad estimada</string>
     <string name="bh_min_learned_capacity">Capacidad aprendida mín.</string>
     <string name="bh_max_learned_capacity">Capacidad aprendida máx.</string>
+    <string name="bh_section_report">Informe de batería</string>
+    <string name="bh_report_unplugged">Desconectado</string>
+    <string name="bh_report_elapsed">Tiempo desde la desconexión</string>
+    <string name="bh_report_used">Usado</string>
+    <string name="bh_report_average">Consumo promedio</string>
+    <string name="bh_report_screen_on">Pantalla encendida</string>
+    <string name="bh_report_screen_on_rate">Consumo con pantalla encendida</string>
+    <string name="bh_report_screen_off">Pantalla apagada</string>
+    <string name="bh_report_screen_off_rate">Consumo con pantalla apagada</string>
+    <string name="bh_report_duration">%1$d h %2$d min</string>
     <string name="bh_thermal_status">Estado térmico</string>
     <string name="bh_thermal_none">Normal</string>
     <string name="bh_thermal_light">Leve</string>

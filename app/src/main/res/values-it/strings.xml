@@ -1624,6 +1624,16 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="bh_estimated_capacity">Capacità stimata</string>
     <string name="bh_min_learned_capacity">Capacità appresa min</string>
     <string name="bh_max_learned_capacity">Capacità appresa max</string>
+    <string name="bh_section_report">Report batteria</string>
+    <string name="bh_report_unplugged">Scollegato</string>
+    <string name="bh_report_elapsed">Tempo dallo scollegamento</string>
+    <string name="bh_report_used">Usata</string>
+    <string name="bh_report_average">Consumo medio</string>
+    <string name="bh_report_screen_on">Schermo acceso</string>
+    <string name="bh_report_screen_on_rate">Consumo a schermo acceso</string>
+    <string name="bh_report_screen_off">Schermo spento</string>
+    <string name="bh_report_screen_off_rate">Consumo a schermo spento</string>
+    <string name="bh_report_duration">%1$d h %2$d min</string>
     <string name="bh_thermal_status">Stato termico</string>
     <string name="bh_thermal_none">Normale</string>
     <string name="bh_thermal_light">Lieve</string>

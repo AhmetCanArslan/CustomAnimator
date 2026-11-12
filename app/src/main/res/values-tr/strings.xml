@@ -1612,6 +1612,16 @@ Animatör Süresi: %3$.2f</string>
     <string name="bh_estimated_capacity">Tahmini kapasite</string>
     <string name="bh_min_learned_capacity">Min. öğrenilen kapasite</string>
     <string name="bh_max_learned_capacity">Maks. öğrenilen kapasite</string>
+    <string name="bh_section_report">Pil raporu</string>
+    <string name="bh_report_unplugged">Şarjdan çekildi</string>
+    <string name="bh_report_elapsed">Çekildiğinden beri</string>
+    <string name="bh_report_used">Kullanılan</string>
+    <string name="bh_report_average">Ortalama tüketim</string>
+    <string name="bh_report_screen_on">Ekran açık</string>
+    <string name="bh_report_screen_on_rate">Ekran açıkken tüketim</string>
+    <string name="bh_report_screen_off">Ekran kapalı</string>
+    <string name="bh_report_screen_off_rate">Ekran kapalıyken tüketim</string>
+    <string name="bh_report_duration">%1$dsa %2$ddk</string>
     <string name="bh_thermal_status">Termal durum</string>
     <string name="bh_thermal_none">Normal</string>
     <string name="bh_thermal_light">Hafif</string>

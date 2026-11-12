@@ -1606,6 +1606,16 @@
     <string name="bh_estimated_capacity">Расчётная ёмкость</string>
     <string name="bh_min_learned_capacity">Мин. изученная ёмкость</string>
     <string name="bh_max_learned_capacity">Макс. изученная ёмкость</string>
+    <string name="bh_section_report">Отчёт о батарее</string>
+    <string name="bh_report_unplugged">Отключено от зарядки</string>
+    <string name="bh_report_elapsed">Прошло с отключения</string>
+    <string name="bh_report_used">Израсходовано</string>
+    <string name="bh_report_average">Средний расход</string>
+    <string name="bh_report_screen_on">Экран включён</string>
+    <string name="bh_report_screen_on_rate">Расход при включённом экране</string>
+    <string name="bh_report_screen_off">Экран выключен</string>
+    <string name="bh_report_screen_off_rate">Расход при выключенном экране</string>
+    <string name="bh_report_duration">%1$d ч %2$d мин</string>
     <string name="bh_thermal_status">Тепловой статус</string>
     <string name="bh_thermal_none">Норма</string>
     <string name="bh_thermal_light">Лёгкий</string>

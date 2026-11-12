@@ -1417,6 +1417,16 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="bh_estimated_capacity">Estimated capacity</string>
     <string name="bh_min_learned_capacity">Min learned capacity</string>
     <string name="bh_max_learned_capacity">Max learned capacity</string>
+    <string name="bh_section_report">Battery report</string>
+    <string name="bh_report_unplugged">Unplugged</string>
+    <string name="bh_report_elapsed">Time since unplugged</string>
+    <string name="bh_report_used">Used</string>
+    <string name="bh_report_average">Average drain</string>
+    <string name="bh_report_screen_on">Screen on</string>
+    <string name="bh_report_screen_on_rate">Screen-on drain</string>
+    <string name="bh_report_screen_off">Screen off</string>
+    <string name="bh_report_screen_off_rate">Screen-off drain</string>
+    <string name="bh_report_duration">%1$dh %2$dm</string>
     <string name="bh_thermal_status">Thermal status</string>
     <string name="bh_thermal_none">Normal</string>
     <string name="bh_thermal_light">Light</string>
