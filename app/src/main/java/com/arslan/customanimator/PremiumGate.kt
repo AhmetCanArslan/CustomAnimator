@@ -64,11 +64,22 @@ fun runWithButtonPremium(context: Context, alreadySet: Boolean, action: () -> Un
 }
 
 fun runWithPremium(context: Context, @StringRes messageRes: Int, action: () -> Unit) {
+    runWithPremiumMessage(context.getString(messageRes), action)
+}
+
+fun premiumFeatureRequired(context: Context, @StringRes titleRes: Int): String =
+    context.getString(R.string.premium_feature_required, context.getString(titleRes))
+
+fun runWithPremiumFeature(context: Context, @StringRes titleRes: Int, action: () -> Unit) {
+    runWithPremiumMessage(premiumFeatureRequired(context, titleRes), action)
+}
+
+private fun runWithPremiumMessage(message: String, action: () -> Unit) {
     if (isPremiumNow()) {
         action()
         return
     }
-    PremiumPaywall.show(context.getString(messageRes))
+    PremiumPaywall.show(message)
 }
 
 @Composable
