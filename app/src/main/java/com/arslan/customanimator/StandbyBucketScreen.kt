@@ -33,8 +33,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.arslan.customanimator.data.InstalledAppInfo
 import com.arslan.customanimator.service.ForegroundAppWatcherService
+import com.arslan.customanimator.ui.components.AppCard
 import com.arslan.customanimator.ui.components.ScreenTopBar
+import com.arslan.customanimator.ui.components.ToggleRow
 import com.arslan.customanimator.ui.components.screenContentPadding
+import com.arslan.customanimator.utils.BatteryTweaksManager
 import com.arslan.customanimator.utils.LocalShizukuPermission
 import com.arslan.customanimator.utils.ShizukuHelper
 import com.arslan.customanimator.utils.StandbyBucket
@@ -63,6 +66,23 @@ fun StandbyBucketScreen(
     var editing by remember { mutableStateOf<InstalledAppInfo?>(null) }
     val appList = rememberAppListState(selectedPackages = overrides.keys)
     val requestNotificationPermission = rememberNotificationPermissionRequest()
+    var allAppsEnabled by remember {
+        mutableStateOf(BatteryTweaksManager.getGlobalInt(context.contentResolver, BatteryTweaksManager.KEY_APP_STANDBY, 1) == 1)
+    }
+    val setAllApps: (Boolean) -> Unit = { enabled ->
+        allAppsEnabled = enabled
+        coroutineScope.launch {
+            val success = withContext(Dispatchers.IO) {
+                BatteryTweaksManager.putGlobal(
+                    context, context.contentResolver, BatteryTweaksManager.KEY_APP_STANDBY, if (enabled) "1" else "0"
+                )
+            }
+            if (!success) {
+                allAppsEnabled = !enabled
+                Toast.makeText(context, ShizukuHelper.failureMessage(context), Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
 
     LaunchedEffect(hasShizukuPermission) {
         current = withContext(Dispatchers.IO) { StandbyBucketManager.currentBuckets() }
@@ -116,6 +136,17 @@ fun StandbyBucketScreen(
             if (!hasShizukuPermission) {
                 item(key = "setup") {
                     SetupNudgeCard(message = stringResource(R.string.developer_needs_shizuku), onOpenSetup = openSetup)
+                }
+            }
+            item(key = "all_apps") {
+                AppCard(contentPadding = 0.dp) {
+                    ToggleRow(
+                        title = stringResource(R.string.standby_buckets_all_apps),
+                        subtitle = stringResource(R.string.standby_buckets_all_apps_desc),
+                        checked = allAppsEnabled,
+                        enabled = hasShizukuPermission,
+                        onCheckedChange = setAllApps
+                    )
                 }
             }
             appList(appList) { app ->
