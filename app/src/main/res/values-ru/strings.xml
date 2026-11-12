@@ -2087,4 +2087,5 @@
     <string name="restore_choose_subtitle">Выбранное заменит данные на этом устройстве. Всё остальное останется без изменений.</string>
     <string name="restore_selected">Восстановить</string>
     <string name="restore_empty">В этой копии нечего восстанавливать</string>
+    <string name="qs_tiles_builtin_lock_screen_desc">Выключить экран и заблокировать устройство через Shizuku</string>
 </resources>

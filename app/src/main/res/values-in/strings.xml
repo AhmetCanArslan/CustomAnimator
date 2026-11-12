@@ -2085,4 +2085,5 @@ Durasi Animator: %3$.2f</string>
     <string name="restore_choose_subtitle">Item yang dipilih menggantikan yang ada di perangkat ini. Selebihnya tetap seperti semula.</string>
     <string name="restore_selected">Pulihkan</string>
     <string name="restore_empty">Cadangan ini tidak berisi apa pun untuk dipulihkan</string>
+    <string name="qs_tiles_builtin_lock_screen_desc">Matikan layar dan kunci perangkat dengan Shizuku</string>
 </resources>

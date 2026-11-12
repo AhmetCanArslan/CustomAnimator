@@ -2124,4 +2124,5 @@
     <string name="restore_choose_subtitle">تحل العناصر المحددة محل ما على هذا الجهاز. يبقى كل شيء آخر كما هو.</string>
     <string name="restore_selected">استعادة</string>
     <string name="restore_empty">لا يحتوي هذا النسخ الاحتياطي على شيء لاستعادته</string>
+    <string name="qs_tiles_builtin_lock_screen_desc">أطفئ الشاشة واقفل الجهاز باستخدام شيزوكو</string>
 </resources>

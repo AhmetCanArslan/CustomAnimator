@@ -2085,4 +2085,5 @@ Duración del Animador: %3$.2f</string>
     <string name="restore_choose_subtitle">Lo seleccionado reemplaza lo que hay en este dispositivo. Todo lo demás queda igual.</string>
     <string name="restore_selected">Restaurar</string>
     <string name="restore_empty">Esta copia no tiene nada que restaurar</string>
+    <string name="qs_tiles_builtin_lock_screen_desc">Apaga la pantalla y bloquea el dispositivo con Shizuku</string>
 </resources>

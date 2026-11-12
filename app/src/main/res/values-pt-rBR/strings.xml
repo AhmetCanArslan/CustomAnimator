@@ -2085,4 +2085,5 @@ Duração do Animador: %3$.2f</string>
     <string name="restore_choose_subtitle">Os itens selecionados substituem o que está neste aparelho. Todo o resto continua igual.</string>
     <string name="restore_selected">Restaurar</string>
     <string name="restore_empty">Este backup não tem nada para restaurar</string>
+    <string name="qs_tiles_builtin_lock_screen_desc">Desligue a tela e bloqueie o dispositivo com o Shizuku</string>
 </resources>

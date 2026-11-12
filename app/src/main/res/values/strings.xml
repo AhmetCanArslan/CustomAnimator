@@ -2136,4 +2136,5 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="restore_choose_subtitle">Selected items replace what is on this device. Everything else stays as it is.</string>
     <string name="restore_selected">Restore</string>
     <string name="restore_empty">This backup has nothing to restore</string>
+    <string name="qs_tiles_builtin_lock_screen_desc">Turn the screen off and lock the device with Shizuku</string>
 </resources>
