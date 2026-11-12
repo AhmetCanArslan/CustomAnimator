@@ -43,6 +43,7 @@ import com.arslan.customanimator.ui.components.StatusTone
 import com.arslan.customanimator.utils.LocalShizukuPermission
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import com.arslan.customanimator.ui.components.ScreenTopBar
+import com.arslan.customanimator.ui.components.screenContentPadding
 
 private const val ADAPTIVE_ICON_ZOOM = 1.5f
 private const val DISABLED_TILE_ALPHA = 0.5f
@@ -76,10 +77,8 @@ fun ShortcutsScreen(
     ) { paddingValues ->
         LazyColumn(
             state = listState,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .padding(16.dp),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = screenContentPadding(paddingValues),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item {

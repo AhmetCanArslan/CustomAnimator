@@ -44,6 +44,7 @@ import com.arslan.customanimator.data.ShortcutEntry
 import com.arslan.customanimator.service.PowerButtonService
 import com.arslan.customanimator.ui.components.IconBadge
 import com.arslan.customanimator.ui.components.ScreenTopBar
+import com.arslan.customanimator.ui.components.screenContentPadding
 import com.arslan.customanimator.ui.components.SliderRow
 import com.arslan.customanimator.utils.ButtonRemapperManager
 import com.arslan.customanimator.utils.ButtonRemapperManager.PowerLongPress
@@ -198,10 +199,8 @@ fun ButtonRemapperScreen(
     ) { paddingValues ->
         LazyColumn(
             state = listState,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .padding(16.dp)
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = screenContentPadding(paddingValues)
         ) {
             if (!ButtonRemapperManager.isSupported()) {
                 item { UnsupportedCard(stringResource(R.string.button_remapper_unsupported)) }

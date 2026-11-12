@@ -40,6 +40,7 @@ import kotlinx.coroutines.withContext
 import com.arslan.customanimator.utils.LocalShizukuPermission
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import com.arslan.customanimator.ui.components.ScreenTopBar
+import com.arslan.customanimator.ui.components.screenContentPadding
 import com.arslan.customanimator.ui.components.AppCard
 import com.arslan.customanimator.utils.ShizukuHelper
 
@@ -176,10 +177,9 @@ fun DebloaterScreen(
             state = listState,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues)
                 .consumeWindowInsets(paddingValues)
-                .imePadding()
-                .padding(16.dp),
+                .imePadding(),
+            contentPadding = screenContentPadding(paddingValues),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item(key = "info") {

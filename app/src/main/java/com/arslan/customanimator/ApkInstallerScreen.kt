@@ -31,6 +31,7 @@ import com.arslan.customanimator.data.ApkInstallerPackage
 import com.arslan.customanimator.ui.components.AppCard
 import com.arslan.customanimator.ui.components.IconBadge
 import com.arslan.customanimator.ui.components.ScreenTopBar
+import com.arslan.customanimator.ui.components.screenContentPadding
 import com.arslan.customanimator.utils.ApkInstallerManager
 import com.arslan.customanimator.utils.LocalShizukuPermission
 import kotlinx.coroutines.Dispatchers
@@ -101,9 +102,8 @@ fun ApkInstallerScreen(
             state = listState,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues)
-                .consumeWindowInsets(paddingValues)
-                .padding(16.dp),
+                .consumeWindowInsets(paddingValues),
+            contentPadding = screenContentPadding(paddingValues),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             if (!hasShizukuPermission) {
