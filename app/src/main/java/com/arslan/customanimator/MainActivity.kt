@@ -257,7 +257,11 @@ private val NOTIFY_SCREENS = setOf(
 )
 
 private val SUB_SCREEN_PARENTS = mapOf(
-    HomeScreen.SOUND_TILE to HomeScreen.QS_TILES
+    HomeScreen.SOUND_TILE to HomeScreen.QS_TILES,
+    HomeScreen.APP_OPS_RECENT to HomeScreen.APP_OPS,
+    HomeScreen.PERMISSION_REPORT to HomeScreen.APP_OPS,
+    HomeScreen.TRACKER_SCANNER to HomeScreen.APP_OPS,
+    HomeScreen.APP_TARGETS to HomeScreen.APP_OPS
 )
 
 private val SUB_SCREEN_TABS = mapOf(
@@ -286,6 +290,7 @@ private val SUB_SCREEN_TABS = mapOf(
     HomeScreen.DEVICE_HEALTH to HomeTab.TOOLS,
     HomeScreen.NFC_TOOLS to HomeTab.TOOLS,
     HomeScreen.STANDBY_BUCKETS to HomeTab.TOOLS,
+    HomeScreen.APP_OPS to HomeTab.TOOLS,
     HomeScreen.SCREENSHOT_ACTIONS to HomeTab.TOOLS,
     HomeScreen.AUTO_FORCE_STOP to HomeTab.TOOLS,
     HomeScreen.AUTO_PERMISSION_DISABLER to HomeTab.TOOLS,
@@ -404,6 +409,11 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
     val deviceHealthListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     val nfcToolsListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     val standbyBucketsListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
+    val appOpsListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
+    val appOpsRecentListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
+    val permissionReportListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
+    val trackerScannerListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
+    val appTargetsListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     val screenshotActionsListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     val soundTileListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     val permissionsListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
@@ -762,6 +772,32 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
             onBack = { backToTab(HomeTab.TOOLS) },
             listState = standbyBucketsListState
         )
+    } else if (targetScreen == HomeScreen.APP_OPS) {
+        AppOpsScreen(
+            onBack = { backToTab(HomeTab.TOOLS) },
+            onOpen = { currentScreen = it },
+            listState = appOpsListState
+        )
+    } else if (targetScreen == HomeScreen.APP_OPS_RECENT) {
+        AppOpsRecentScreen(
+            onBack = { currentScreen = HomeScreen.APP_OPS },
+            listState = appOpsRecentListState
+        )
+    } else if (targetScreen == HomeScreen.PERMISSION_REPORT) {
+        PermissionReportScreen(
+            onBack = { currentScreen = HomeScreen.APP_OPS },
+            listState = permissionReportListState
+        )
+    } else if (targetScreen == HomeScreen.TRACKER_SCANNER) {
+        TrackerScannerScreen(
+            onBack = { currentScreen = HomeScreen.APP_OPS },
+            listState = trackerScannerListState
+        )
+    } else if (targetScreen == HomeScreen.APP_TARGETS) {
+        AppTargetsScreen(
+            onBack = { currentScreen = HomeScreen.APP_OPS },
+            listState = appTargetsListState
+        )
     } else if (targetScreen == HomeScreen.GRAPHICS_API_OVERRIDE) {
         GraphicsApiOverrideScreen(
             onBack = { backToTab(HomeTab.TOOLS) },
@@ -992,6 +1028,7 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
             onNavigateToDeviceHealth = { currentScreen = HomeScreen.DEVICE_HEALTH },
             onNavigateToNfcTools = { currentScreen = HomeScreen.NFC_TOOLS },
             onNavigateToStandbyBuckets = { currentScreen = HomeScreen.STANDBY_BUCKETS },
+            onNavigateToAppOps = { currentScreen = HomeScreen.APP_OPS },
             onNavigateToAutoForceStop = { currentScreen = HomeScreen.AUTO_FORCE_STOP },
             onNavigateToAutoPermissionDisabler = { currentScreen = HomeScreen.AUTO_PERMISSION_DISABLER },
             listState = toolsListState

@@ -31,6 +31,7 @@ import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.automirrored.filled.AddToHomeScreen
 import androidx.compose.material.icons.filled.Alarm
+import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.HealthAndSafety
 import androidx.compose.material.icons.filled.Nfc
 import androidx.compose.material.icons.filled.Snooze
@@ -82,6 +83,8 @@ import androidx.compose.material.icons.filled.SensorsOff
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SettingsBackupRestore
 import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.Update
+import androidx.compose.material.icons.filled.TrackChanges
 import androidx.compose.material.icons.filled.SignalCellularAlt
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.StopCircle
@@ -208,6 +211,10 @@ private fun searchEntries(): List<SearchEntry> = listOf(
     HomeTab.TOOLS.screen(HomeScreen.DEVICE_HEALTH, R.string.device_health, R.string.device_health_desc, Icons.Filled.HealthAndSafety),
     HomeTab.TOOLS.screen(HomeScreen.NFC_TOOLS, R.string.nfc_tools, R.string.nfc_tools_desc, Icons.Filled.Nfc),
     HomeTab.TOOLS.screen(HomeScreen.STANDBY_BUCKETS, R.string.standby_buckets, R.string.standby_buckets_desc, Icons.Filled.Snooze),
+    HomeTab.TOOLS.screen(HomeScreen.APP_OPS, R.string.app_ops, R.string.app_ops_desc, Icons.Filled.PrivacyTip),
+    HomeTab.TOOLS.screen(HomeScreen.PERMISSION_REPORT, R.string.permission_report, R.string.permission_report_desc, Icons.Filled.Shield),
+    HomeTab.TOOLS.screen(HomeScreen.TRACKER_SCANNER, R.string.tracker_scanner, R.string.tracker_scanner_desc, Icons.Filled.TrackChanges),
+    HomeTab.TOOLS.screen(HomeScreen.APP_TARGETS, R.string.app_targets, R.string.app_targets_desc, Icons.Filled.Update),
     HomeTab.TOOLS.screen(HomeScreen.DEBLOATER, R.string.debloater, R.string.debloater_desc, Icons.Filled.DeleteSweep),
     HomeTab.TOOLS.screen(HomeScreen.COMPILE_BOOSTER, R.string.compile_booster, R.string.more_compile_booster_desc, Icons.Filled.Speed),
     HomeTab.TOOLS.screen(HomeScreen.AUTO_FORCE_STOP, R.string.auto_force_stop, R.string.auto_force_stop_desc, Icons.Filled.PlaylistRemove),

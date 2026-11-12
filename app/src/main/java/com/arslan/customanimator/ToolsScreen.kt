@@ -19,6 +19,7 @@ import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.Downloading
 import androidx.compose.material.icons.filled.Password
+import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.MonitorHeart
 import androidx.compose.material.icons.filled.Nfc
 import androidx.compose.material.icons.filled.Keyboard
@@ -97,6 +98,7 @@ fun ToolsScreenContent(
     onNavigateToDeviceHealth: () -> Unit,
     onNavigateToNfcTools: () -> Unit,
     onNavigateToStandbyBuckets: () -> Unit,
+    onNavigateToAppOps: () -> Unit,
     onNavigateToAutoForceStop: () -> Unit,
     onNavigateToAutoPermissionDisabler: () -> Unit,
     listState: LazyListState = rememberLazyListState()
@@ -222,6 +224,14 @@ fun ToolsScreenContent(
                         title = stringResource(R.string.standby_buckets),
                         description = stringResource(R.string.standby_buckets_desc),
                         onClick = onNavigateToStandbyBuckets
+                    )
+                },
+                {
+                    NavigationRow(
+                        icon = Icons.Filled.PrivacyTip,
+                        title = stringResource(R.string.app_ops),
+                        description = stringResource(R.string.app_ops_desc),
+                        onClick = onNavigateToAppOps
                     )
                 }
             )

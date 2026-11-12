@@ -201,6 +201,7 @@ class ScreenLayoutTest {
             onNavigateToDeviceHealth = {},
             onNavigateToNfcTools = {},
             onNavigateToStandbyBuckets = {},
+            onNavigateToAppOps = {},
             onNavigateToAutoForceStop = {},
             onNavigateToAutoPermissionDisabler = {},
             onNavigateToWifiPasswords = {},
