@@ -232,6 +232,7 @@ class ScreenLayoutTest {
             onNavigateToNfcTools = {},
             onNavigateToStandbyBuckets = {},
             onNavigateToAppOps = {},
+            onNavigateToActivityHistory = {},
             onNavigateToAutoForceStop = {},
             onNavigateToAutoPermissionDisabler = {},
             onNavigateToWifiPasswords = {},

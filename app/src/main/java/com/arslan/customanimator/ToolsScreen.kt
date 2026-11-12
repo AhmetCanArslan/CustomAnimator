@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.Downloading
 import androidx.compose.material.icons.filled.Password
 import androidx.compose.material.icons.filled.PrivacyTip
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.MonitorHeart
 import androidx.compose.material.icons.filled.Nfc
 import androidx.compose.material.icons.filled.Keyboard
@@ -99,6 +100,7 @@ fun ToolsScreenContent(
     onNavigateToNfcTools: () -> Unit,
     onNavigateToStandbyBuckets: () -> Unit,
     onNavigateToAppOps: () -> Unit,
+    onNavigateToActivityHistory: () -> Unit,
     onNavigateToAutoForceStop: () -> Unit,
     onNavigateToAutoPermissionDisabler: () -> Unit,
     listState: LazyListState = rememberLazyListState()
@@ -232,6 +234,14 @@ fun ToolsScreenContent(
                         title = stringResource(R.string.app_ops),
                         description = stringResource(R.string.app_ops_desc),
                         onClick = onNavigateToAppOps
+                    )
+                },
+                {
+                    NavigationRow(
+                        icon = Icons.Filled.History,
+                        title = stringResource(R.string.activity_history),
+                        description = stringResource(R.string.activity_history_desc),
+                        onClick = onNavigateToActivityHistory
                     )
                 }
             )

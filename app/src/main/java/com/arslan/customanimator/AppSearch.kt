@@ -215,6 +215,7 @@ private fun searchEntries(): List<SearchEntry> = listOf(
     HomeTab.TOOLS.screen(HomeScreen.PERMISSION_REPORT, R.string.permission_report, R.string.permission_report_desc, Icons.Filled.Shield),
     HomeTab.TOOLS.screen(HomeScreen.TRACKER_SCANNER, R.string.tracker_scanner, R.string.tracker_scanner_desc, Icons.Filled.TrackChanges),
     HomeTab.TOOLS.screen(HomeScreen.APP_TARGETS, R.string.app_targets, R.string.app_targets_desc, Icons.Filled.Update),
+    HomeTab.TOOLS.screen(HomeScreen.ACTIVITY_HISTORY, R.string.activity_history, R.string.activity_history_desc, Icons.Filled.History),
     HomeTab.TOOLS.screen(HomeScreen.DEBLOATER, R.string.debloater, R.string.debloater_desc, Icons.Filled.DeleteSweep),
     HomeTab.TOOLS.screen(HomeScreen.COMPILE_BOOSTER, R.string.compile_booster, R.string.more_compile_booster_desc, Icons.Filled.Speed),
     HomeTab.TOOLS.screen(HomeScreen.AUTO_FORCE_STOP, R.string.auto_force_stop, R.string.auto_force_stop_desc, Icons.Filled.PlaylistRemove),
