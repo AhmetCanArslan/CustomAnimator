@@ -64,6 +64,7 @@ import com.arslan.customanimator.utils.ShizukuState
 import com.arslan.customanimator.utils.LocalShizukuAvailable
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import com.arslan.customanimator.ui.components.ScreenTopBar
+import com.arslan.customanimator.ui.components.screenContentPadding
 
 private val GrantedGreen: Color
     @Composable
@@ -384,12 +385,9 @@ fun PermissionsScreen(
     ) { paddingValues ->
         LazyColumn(
             state = listState,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .padding(horizontal = 16.dp),
+            modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(24.dp),
-            contentPadding = PaddingValues(vertical = 16.dp)
+            contentPadding = screenContentPadding(paddingValues)
         ) {
             item {
                 PermissionsSummary(granted = grantedCount, total = allEntries.size)

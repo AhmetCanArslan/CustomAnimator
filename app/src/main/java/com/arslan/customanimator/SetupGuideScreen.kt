@@ -55,6 +55,7 @@ import com.arslan.customanimator.utils.ShizukuState
 import kotlinx.coroutines.delay
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import com.arslan.customanimator.ui.components.ScreenTopBar
+import com.arslan.customanimator.ui.components.screenContentPadding
 
 private enum class SetupRoute { PHONE_ONLY, COMPUTER }
 
@@ -130,12 +131,9 @@ fun SetupGuideScreen(
     ) { padding ->
         LazyColumn(
             state = listState,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .padding(horizontal = 16.dp),
+            modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(16.dp),
-            contentPadding = PaddingValues(vertical = 16.dp)
+            contentPadding = screenContentPadding(padding)
         ) {
             item { SetupStatusCard(stage = stage) }
 

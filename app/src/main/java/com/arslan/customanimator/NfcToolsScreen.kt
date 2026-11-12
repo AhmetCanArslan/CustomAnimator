@@ -11,9 +11,7 @@ import android.widget.Toast
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -44,6 +42,7 @@ import androidx.lifecycle.compose.currentStateAsState
 import com.arslan.customanimator.ui.components.AppCard
 import com.arslan.customanimator.ui.components.ConnectedChoiceGroup
 import com.arslan.customanimator.ui.components.ScreenTopBar
+import com.arslan.customanimator.ui.components.screenContentPadding
 import com.arslan.customanimator.utils.LocalShizukuPermission
 import com.arslan.customanimator.utils.NfcActionOutcome
 import com.arslan.customanimator.utils.NfcMemoryDump
@@ -202,10 +201,8 @@ fun NfcToolsScreen(
     ) { paddingValues ->
         LazyColumn(
             state = listState,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues),
-            contentPadding = PaddingValues(16.dp)
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = screenContentPadding(paddingValues)
         ) {
             if (!supported) {
                 nfcItem("nfc_unsupported") { UnsupportedCard(stringResource(R.string.nfc_tools_unsupported)) }
