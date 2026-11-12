@@ -28,6 +28,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.arslan.customanimator.ui.components.ConnectedChoiceGroup
 import com.arslan.customanimator.ui.components.ScreenTopBar
+import com.arslan.customanimator.ui.components.screenContentPadding
 import com.arslan.customanimator.ui.components.StatusPill
 import com.arslan.customanimator.ui.components.StatusTone
 import com.arslan.customanimator.ui.components.clearFocusOnTapOutside
@@ -161,10 +162,9 @@ fun SettingsDatabaseScreen(
             state = listState,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues)
                 .consumeWindowInsets(paddingValues)
-                .imePadding()
-                .padding(16.dp),
+                .imePadding(),
+            contentPadding = screenContentPadding(paddingValues),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item(key = "settings_database_info") {

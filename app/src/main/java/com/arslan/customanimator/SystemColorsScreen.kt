@@ -42,6 +42,7 @@ import com.arslan.customanimator.ui.components.ConnectedChoiceGroup
 import com.arslan.customanimator.ui.components.PaletteDots
 import com.arslan.customanimator.ui.components.PalettePreview
 import com.arslan.customanimator.ui.components.ScreenTopBar
+import com.arslan.customanimator.ui.components.screenContentPadding
 import com.arslan.customanimator.ui.components.previewScheme
 import com.arslan.customanimator.utils.LocalShizukuPermission
 import com.arslan.customanimator.utils.PaletteStyle
@@ -187,10 +188,8 @@ fun SystemColorsScreen(
     ) { paddingValues ->
         LazyColumn(
             state = listState,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .padding(16.dp),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = screenContentPadding(paddingValues),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             if (!SystemColorsManager.isSupported()) {
