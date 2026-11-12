@@ -19,6 +19,7 @@ import com.arslan.customanimator.R
 import com.arslan.customanimator.service.watcher.AppThreadingWatcher
 import com.arslan.customanimator.service.watcher.AppVisibilityWatcher
 import com.arslan.customanimator.service.watcher.AutoForceStopWatcher
+import com.arslan.customanimator.service.watcher.DataLimitWatcher
 import com.arslan.customanimator.service.watcher.PerAppRefreshRateWatcher
 import com.arslan.customanimator.service.watcher.PerAppWidthWatcher
 import com.arslan.customanimator.service.watcher.PermissionDisablerWatcher
@@ -57,7 +58,8 @@ class ForegroundAppWatcherService : Service() {
             PerAppWidthWatcher,
             PerAppRefreshRateWatcher,
             AppThreadingWatcher,
-            StandbyBucketWatcher
+            StandbyBucketWatcher,
+            DataLimitWatcher
         )
 
         fun sync(context: Context) {
