@@ -2189,4 +2189,26 @@ What you run is entirely your responsibility. The developer of this app cannot b
         <item quantity="one">Revoke %1$s from %2$d app? It may close if it is running.</item>
         <item quantity="other">Revoke %1$s from %2$d apps? Apps that are running may close.</item>
     </plurals>
+    <string name="tracker_scanner">Tracker scanner</string>
+    <string name="tracker_scanner_desc">Advertising, analytics and other tracking libraries built into apps</string>
+    <string name="tracker_scanner_info">Looks inside each app\'s code for known advertising, analytics, attribution and session recording libraries. A library being present does not prove it is active, and trackers with renamed code are not found. Nothing leaves your device.</string>
+    <string name="tracker_scanner_only_found">Only apps with trackers</string>
+    <string name="tracker_scanner_pending">Scanning…</string>
+    <string name="tracker_scanner_failed">Could not read this app</string>
+    <string name="tracker_scanner_none">No known trackers</string>
+    <string name="tracker_category_advertising">Advertising</string>
+    <string name="tracker_category_analytics">Analytics</string>
+    <string name="tracker_category_attribution">Install attribution</string>
+    <string name="tracker_category_crash_reporting">Crash reporting</string>
+    <string name="tracker_category_session_recording">Session recording</string>
+    <string name="tracker_category_social">Social login and sharing</string>
+    <string name="tracker_category_location">Location</string>
+    <plurals name="tracker_scanner_summary">
+        <item quantity="one">%1$d of %2$d scanned app has trackers</item>
+        <item quantity="other">%1$d of %2$d scanned apps have trackers</item>
+    </plurals>
+    <plurals name="tracker_scanner_count">
+        <item quantity="one">%1$d tracker</item>
+        <item quantity="other">%1$d trackers</item>
+    </plurals>
 </resources>

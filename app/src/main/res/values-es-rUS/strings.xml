@@ -2137,4 +2137,26 @@ Duración del Animador: %3$.2f</string>
         <item quantity="one">¿Revocar %1$s en %2$d app? Puede cerrarse si está en ejecución.</item>
         <item quantity="other">¿Revocar %1$s en %2$d apps? Las apps en ejecución pueden cerrarse.</item>
     </plurals>
+    <string name="tracker_scanner">Escáner de rastreadores</string>
+    <string name="tracker_scanner_desc">Bibliotecas de publicidad, análisis y otros rastreadores integradas en las apps</string>
+    <string name="tracker_scanner_info">Busca en el código de cada app bibliotecas conocidas de publicidad, análisis, atribución de instalaciones y grabación de sesiones. Que una biblioteca esté presente no prueba que esté activa, y no se detectan rastreadores con el código renombrado. Nada sale de tu dispositivo.</string>
+    <string name="tracker_scanner_only_found">Solo apps con rastreadores</string>
+    <string name="tracker_scanner_pending">Analizando…</string>
+    <string name="tracker_scanner_failed">No se pudo leer esta app</string>
+    <string name="tracker_scanner_none">Sin rastreadores conocidos</string>
+    <string name="tracker_category_advertising">Publicidad</string>
+    <string name="tracker_category_analytics">Análisis</string>
+    <string name="tracker_category_attribution">Atribución de instalaciones</string>
+    <string name="tracker_category_crash_reporting">Informes de fallos</string>
+    <string name="tracker_category_session_recording">Grabación de sesiones</string>
+    <string name="tracker_category_social">Inicio de sesión y uso compartido social</string>
+    <string name="tracker_category_location">Ubicación</string>
+    <plurals name="tracker_scanner_summary">
+        <item quantity="one">%1$d de %2$d app analizada tiene rastreadores</item>
+        <item quantity="other">%1$d de %2$d apps analizadas tienen rastreadores</item>
+    </plurals>
+    <plurals name="tracker_scanner_count">
+        <item quantity="one">%1$d rastreador</item>
+        <item quantity="other">%1$d rastreadores</item>
+    </plurals>
 </resources>

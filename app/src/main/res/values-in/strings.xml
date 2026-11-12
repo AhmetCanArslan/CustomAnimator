@@ -2135,4 +2135,24 @@ Durasi Animator: %3$.2f</string>
     <plurals name="permission_report_revoke_all_confirm">
         <item quantity="other">Cabut %1$s dari %2$d aplikasi? Aplikasi yang sedang berjalan mungkin tertutup.</item>
     </plurals>
+    <string name="tracker_scanner">Pemindai pelacak</string>
+    <string name="tracker_scanner_desc">Library iklan, analitik, dan pelacakan lain yang tertanam di aplikasi</string>
+    <string name="tracker_scanner_info">Mencari library iklan, analitik, atribusi pemasangan, dan perekaman sesi yang dikenal di dalam kode setiap aplikasi. Keberadaan library tidak membuktikan library itu aktif, dan pelacak dengan kode yang diganti namanya tidak ditemukan. Tidak ada data yang keluar dari perangkat.</string>
+    <string name="tracker_scanner_only_found">Hanya aplikasi dengan pelacak</string>
+    <string name="tracker_scanner_pending">Memindai…</string>
+    <string name="tracker_scanner_failed">Aplikasi ini tidak dapat dibaca</string>
+    <string name="tracker_scanner_none">Tidak ada pelacak yang dikenal</string>
+    <string name="tracker_category_advertising">Iklan</string>
+    <string name="tracker_category_analytics">Analitik</string>
+    <string name="tracker_category_attribution">Atribusi pemasangan</string>
+    <string name="tracker_category_crash_reporting">Pelaporan error</string>
+    <string name="tracker_category_session_recording">Perekaman sesi</string>
+    <string name="tracker_category_social">Login dan berbagi sosial</string>
+    <string name="tracker_category_location">Lokasi</string>
+    <plurals name="tracker_scanner_summary">
+        <item quantity="other">%1$d dari %2$d aplikasi yang dipindai memiliki pelacak</item>
+    </plurals>
+    <plurals name="tracker_scanner_count">
+        <item quantity="other">%1$d pelacak</item>
+    </plurals>
 </resources>

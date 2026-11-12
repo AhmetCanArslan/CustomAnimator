@@ -2143,4 +2143,30 @@
         <item quantity="many">Отозвать «%1$s» у %2$d приложений? Запущенные приложения могут закрыться.</item>
         <item quantity="other">Отозвать «%1$s» у %2$d приложения? Запущенные приложения могут закрыться.</item>
     </plurals>
+    <string name="tracker_scanner">Сканер трекеров</string>
+    <string name="tracker_scanner_desc">Рекламные, аналитические и другие следящие библиотеки внутри приложений</string>
+    <string name="tracker_scanner_info">Ищет в коде каждого приложения известные библиотеки рекламы, аналитики, атрибуции установок и записи сеансов. Наличие библиотеки не доказывает, что она активна, а трекеры с переименованным кодом не обнаруживаются. Данные не покидают устройство.</string>
+    <string name="tracker_scanner_only_found">Только приложения с трекерами</string>
+    <string name="tracker_scanner_pending">Сканирование…</string>
+    <string name="tracker_scanner_failed">Не удалось прочитать приложение</string>
+    <string name="tracker_scanner_none">Известных трекеров нет</string>
+    <string name="tracker_category_advertising">Реклама</string>
+    <string name="tracker_category_analytics">Аналитика</string>
+    <string name="tracker_category_attribution">Атрибуция установок</string>
+    <string name="tracker_category_crash_reporting">Отчёты о сбоях</string>
+    <string name="tracker_category_session_recording">Запись сеансов</string>
+    <string name="tracker_category_social">Вход и публикация в соцсетях</string>
+    <string name="tracker_category_location">Местоположение</string>
+    <plurals name="tracker_scanner_summary">
+        <item quantity="one">В %1$d из %2$d проверенного приложения есть трекеры</item>
+        <item quantity="few">В %1$d из %2$d проверенных приложений есть трекеры</item>
+        <item quantity="many">В %1$d из %2$d проверенных приложений есть трекеры</item>
+        <item quantity="other">В %1$d из %2$d проверенных приложений есть трекеры</item>
+    </plurals>
+    <plurals name="tracker_scanner_count">
+        <item quantity="one">%1$d трекер</item>
+        <item quantity="few">%1$d трекера</item>
+        <item quantity="many">%1$d трекеров</item>
+        <item quantity="other">%1$d трекера</item>
+    </plurals>
 </resources>

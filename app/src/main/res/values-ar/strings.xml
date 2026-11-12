@@ -2184,4 +2184,34 @@
         <item quantity="many">إلغاء %1$s من %2$d تطبيقًا؟ قد تُغلق التطبيقات التي تعمل.</item>
         <item quantity="other">إلغاء %1$s من %2$d تطبيق؟ قد تُغلق التطبيقات التي تعمل.</item>
     </plurals>
+    <string name="tracker_scanner">ماسح المتتبعات</string>
+    <string name="tracker_scanner_desc">مكتبات الإعلانات والتحليلات والتتبع المدمجة في التطبيقات</string>
+    <string name="tracker_scanner_info">يبحث في شيفرة كل تطبيق عن مكتبات الإعلانات والتحليلات وإسناد التثبيت وتسجيل الجلسات المعروفة. وجود مكتبة لا يثبت أنها نشطة، ولا يتم العثور على المتتبعات ذات الشيفرة المعاد تسميتها. لا يغادر أي شيء جهازك.</string>
+    <string name="tracker_scanner_only_found">التطبيقات التي بها متتبعات فقط</string>
+    <string name="tracker_scanner_pending">جارٍ الفحص…</string>
+    <string name="tracker_scanner_failed">تعذرت قراءة هذا التطبيق</string>
+    <string name="tracker_scanner_none">لا توجد متتبعات معروفة</string>
+    <string name="tracker_category_advertising">الإعلانات</string>
+    <string name="tracker_category_analytics">التحليلات</string>
+    <string name="tracker_category_attribution">إسناد التثبيت</string>
+    <string name="tracker_category_crash_reporting">الإبلاغ عن الأعطال</string>
+    <string name="tracker_category_session_recording">تسجيل الجلسات</string>
+    <string name="tracker_category_social">تسجيل الدخول والمشاركة الاجتماعية</string>
+    <string name="tracker_category_location">الموقع</string>
+    <plurals name="tracker_scanner_summary">
+        <item quantity="zero">%1$d من %2$d تطبيق مفحوص به متتبعات</item>
+        <item quantity="one">%1$d من تطبيق مفحوص واحد (%2$d) به متتبعات</item>
+        <item quantity="two">%1$d من تطبيقين مفحوصين (%2$d) بهما متتبعات</item>
+        <item quantity="few">%1$d من %2$d تطبيقات مفحوصة بها متتبعات</item>
+        <item quantity="many">%1$d من %2$d تطبيقًا مفحوصًا به متتبعات</item>
+        <item quantity="other">%1$d من %2$d تطبيق مفحوص به متتبعات</item>
+    </plurals>
+    <plurals name="tracker_scanner_count">
+        <item quantity="zero">%1$d متتبع</item>
+        <item quantity="one">متتبع واحد</item>
+        <item quantity="two">متتبعان</item>
+        <item quantity="few">%1$d متتبعات</item>
+        <item quantity="many">%1$d متتبعًا</item>
+        <item quantity="other">%1$d متتبع</item>
+    </plurals>
 </resources>

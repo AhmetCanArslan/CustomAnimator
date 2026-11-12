@@ -2137,4 +2137,26 @@ Tagal ng Animator: %3$.2f</string>
         <item quantity="one">Bawiin ang %1$s sa %2$d app? Maaari itong magsara kung tumatakbo.</item>
         <item quantity="other">Bawiin ang %1$s sa %2$d na app? Maaaring magsara ang mga tumatakbong app.</item>
     </plurals>
+    <string name="tracker_scanner">Tracker scanner</string>
+    <string name="tracker_scanner_desc">Mga library ng ads, analytics at iba pang pag-track na nasa loob ng mga app</string>
+    <string name="tracker_scanner_info">Hinahanap sa code ng bawat app ang mga kilalang library ng ads, analytics, attribution at session recording. Hindi patunay na aktibo ang isang library kahit naroon ito, at hindi nakikita ang mga tracker na pinalitan ang pangalan ng code. Walang lumalabas sa device mo.</string>
+    <string name="tracker_scanner_only_found">Mga app lang na may tracker</string>
+    <string name="tracker_scanner_pending">Sina-scan…</string>
+    <string name="tracker_scanner_failed">Hindi mabasa ang app na ito</string>
+    <string name="tracker_scanner_none">Walang kilalang tracker</string>
+    <string name="tracker_category_advertising">Advertising</string>
+    <string name="tracker_category_analytics">Analytics</string>
+    <string name="tracker_category_attribution">Install attribution</string>
+    <string name="tracker_category_crash_reporting">Pag-uulat ng crash</string>
+    <string name="tracker_category_session_recording">Pag-record ng session</string>
+    <string name="tracker_category_social">Social login at pagbabahagi</string>
+    <string name="tracker_category_location">Lokasyon</string>
+    <plurals name="tracker_scanner_summary">
+        <item quantity="one">%1$d sa %2$d na na-scan na app ang may tracker</item>
+        <item quantity="other">%1$d sa %2$d na na-scan na app ang may tracker</item>
+    </plurals>
+    <plurals name="tracker_scanner_count">
+        <item quantity="one">%1$d tracker</item>
+        <item quantity="other">%1$d na tracker</item>
+    </plurals>
 </resources>

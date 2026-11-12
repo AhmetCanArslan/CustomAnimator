@@ -2137,4 +2137,26 @@ Duração do Animador: %3$.2f</string>
         <item quantity="one">Revogar %1$s de %2$d app? Ele pode fechar se estiver em execução.</item>
         <item quantity="other">Revogar %1$s de %2$d apps? Apps em execução podem fechar.</item>
     </plurals>
+    <string name="tracker_scanner">Scanner de rastreadores</string>
+    <string name="tracker_scanner_desc">Bibliotecas de anúncios, análise e outros rastreadores embutidas nos apps</string>
+    <string name="tracker_scanner_info">Procura no código de cada app bibliotecas conhecidas de anúncios, análise, atribuição de instalação e gravação de sessão. A presença de uma biblioteca não prova que ela está ativa, e rastreadores com código renomeado não são encontrados. Nada sai do seu dispositivo.</string>
+    <string name="tracker_scanner_only_found">Somente apps com rastreadores</string>
+    <string name="tracker_scanner_pending">Verificando…</string>
+    <string name="tracker_scanner_failed">Não foi possível ler este app</string>
+    <string name="tracker_scanner_none">Nenhum rastreador conhecido</string>
+    <string name="tracker_category_advertising">Anúncios</string>
+    <string name="tracker_category_analytics">Análise</string>
+    <string name="tracker_category_attribution">Atribuição de instalação</string>
+    <string name="tracker_category_crash_reporting">Relatório de falhas</string>
+    <string name="tracker_category_session_recording">Gravação de sessão</string>
+    <string name="tracker_category_social">Login e compartilhamento social</string>
+    <string name="tracker_category_location">Localização</string>
+    <plurals name="tracker_scanner_summary">
+        <item quantity="one">%1$d de %2$d app verificado tem rastreadores</item>
+        <item quantity="other">%1$d de %2$d apps verificados têm rastreadores</item>
+    </plurals>
+    <plurals name="tracker_scanner_count">
+        <item quantity="one">%1$d rastreador</item>
+        <item quantity="other">%1$d rastreadores</item>
+    </plurals>
 </resources>

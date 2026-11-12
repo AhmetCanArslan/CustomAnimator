@@ -2145,4 +2145,26 @@ Animatör Süresi: %3$.2f</string>
         <item quantity="one">%1$s izni %2$d uygulamadan geri alınsın mı? Çalışıyorsa kapanabilir.</item>
         <item quantity="other">%1$s izni %2$d uygulamadan geri alınsın mı? Çalışan uygulamalar kapanabilir.</item>
     </plurals>
+    <string name="tracker_scanner">Takipçi tarayıcı</string>
+    <string name="tracker_scanner_desc">Uygulamalara gömülü reklam, analiz ve diğer takip kütüphaneleri</string>
+    <string name="tracker_scanner_info">Her uygulamanın kodunda bilinen reklam, analiz, kurulum ilişkilendirme ve oturum kaydı kütüphanelerini arar. Bir kütüphanenin bulunması etkin olduğunu kanıtlamaz; kodu yeniden adlandırılmış takipçiler bulunamaz. Hiçbir veri cihazından çıkmaz.</string>
+    <string name="tracker_scanner_only_found">Yalnızca takipçisi olanlar</string>
+    <string name="tracker_scanner_pending">Taranıyor…</string>
+    <string name="tracker_scanner_failed">Bu uygulama okunamadı</string>
+    <string name="tracker_scanner_none">Bilinen takipçi yok</string>
+    <string name="tracker_category_advertising">Reklam</string>
+    <string name="tracker_category_analytics">Analiz</string>
+    <string name="tracker_category_attribution">Kurulum ilişkilendirme</string>
+    <string name="tracker_category_crash_reporting">Çökme raporlama</string>
+    <string name="tracker_category_session_recording">Oturum kaydı</string>
+    <string name="tracker_category_social">Sosyal giriş ve paylaşım</string>
+    <string name="tracker_category_location">Konum</string>
+    <plurals name="tracker_scanner_summary">
+        <item quantity="one">Taranan %2$d uygulamanın %1$d tanesinde takipçi var</item>
+        <item quantity="other">Taranan %2$d uygulamanın %1$d tanesinde takipçi var</item>
+    </plurals>
+    <plurals name="tracker_scanner_count">
+        <item quantity="one">%1$d takipçi</item>
+        <item quantity="other">%1$d takipçi</item>
+    </plurals>
 </resources>

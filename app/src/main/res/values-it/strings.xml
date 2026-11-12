@@ -2157,4 +2157,26 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
         <item quantity="one">Revocare %1$s da %2$d app? Potrebbe chiudersi se è in esecuzione.</item>
         <item quantity="other">Revocare %1$s da %2$d app? Le app in esecuzione potrebbero chiudersi.</item>
     </plurals>
+    <string name="tracker_scanner">Scanner tracker</string>
+    <string name="tracker_scanner_desc">Librerie pubblicitarie, di analisi e altri tracker integrati nelle app</string>
+    <string name="tracker_scanner_info">Cerca nel codice di ogni app librerie note di pubblicità, analisi, attribuzione delle installazioni e registrazione delle sessioni. La presenza di una libreria non prova che sia attiva e i tracker con codice rinominato non vengono trovati. Nessun dato lascia il dispositivo.</string>
+    <string name="tracker_scanner_only_found">Solo app con tracker</string>
+    <string name="tracker_scanner_pending">Scansione…</string>
+    <string name="tracker_scanner_failed">Impossibile leggere questa app</string>
+    <string name="tracker_scanner_none">Nessun tracker noto</string>
+    <string name="tracker_category_advertising">Pubblicità</string>
+    <string name="tracker_category_analytics">Analisi</string>
+    <string name="tracker_category_attribution">Attribuzione installazioni</string>
+    <string name="tracker_category_crash_reporting">Segnalazione arresti anomali</string>
+    <string name="tracker_category_session_recording">Registrazione sessioni</string>
+    <string name="tracker_category_social">Accesso e condivisione social</string>
+    <string name="tracker_category_location">Posizione</string>
+    <plurals name="tracker_scanner_summary">
+        <item quantity="one">%1$d di %2$d app analizzata ha tracker</item>
+        <item quantity="other">%1$d di %2$d app analizzate hanno tracker</item>
+    </plurals>
+    <plurals name="tracker_scanner_count">
+        <item quantity="one">%1$d tracker</item>
+        <item quantity="other">%1$d tracker</item>
+    </plurals>
 </resources>
