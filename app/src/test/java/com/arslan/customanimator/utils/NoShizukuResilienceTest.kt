@@ -159,6 +159,15 @@ class NoShizukuResilienceTest {
     }
 
     @Test
+    fun dataLimitsCannotBlockOrReadUsageWithoutShizuku() {
+        val manager = DataLimitManager(context)
+        assertNull(DataLimitManager.todayMobileUsage())
+        assertFalse(manager.block("com.example.app", DataLimitManager.today()))
+        assertTrue(manager.blockedPackages().isEmpty())
+        assertTrue(manager.unblock("com.example.app"))
+    }
+
+    @Test
     fun permissionRevokeFailsWithoutShizuku() {
         val holder = PermissionHolder("com.example.app", listOf("android.permission.CAMERA"))
         assertFalse(PermissionReportManager.revoke(holder))

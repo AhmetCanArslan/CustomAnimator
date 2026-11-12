@@ -24,6 +24,7 @@ object BackupManager {
         "per_app_refresh_rate",
         "app_threading",
         "standby_buckets",
+        "data_limit_state",
         "game_tuning",
         "settings_database",
         "high_volume_warning",

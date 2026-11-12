@@ -33,7 +33,7 @@ enum class BackupSection(
     APP_LISTS(
         R.string.backup_section_app_lists,
         R.string.backup_section_app_lists_desc,
-        listOf("auto_force_stop", "auto_permission_disabler", "close_apps_exclusions", "game_mode_apps", "game_mode_exclusions")
+        listOf("auto_force_stop", "auto_permission_disabler", "close_apps_exclusions", "game_mode_apps", "game_mode_exclusions", "data_limits")
     ),
     BUTTONS(
         R.string.backup_section_buttons,
