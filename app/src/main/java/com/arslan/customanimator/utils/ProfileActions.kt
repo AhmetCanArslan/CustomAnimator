@@ -131,15 +131,6 @@ object ProfileActions {
 
     val batteryToggles: List<BatteryToggle> = listOf(
         BatteryToggle(
-            BatteryTweaksManager.KEY_APP_STANDBY, R.string.bt_app_standby, R.string.bt_app_standby_desc,
-            read = { BatteryTweaksManager.getGlobalInt(it.contentResolver, BatteryTweaksManager.KEY_APP_STANDBY, 1) == 1 },
-            write = { ctx, v ->
-                BatteryTweaksManager.putGlobal(
-                    ctx, ctx.contentResolver, BatteryTweaksManager.KEY_APP_STANDBY, if (v) "1" else "0"
-                )
-            }
-        ),
-        BatteryToggle(
             BatteryTweaksManager.KEY_ADAPTIVE_BATTERY, R.string.bt_adaptive_battery, R.string.bt_adaptive_battery_desc,
             read = {
                 BatteryTweaksManager.getGlobalInt(it.contentResolver, BatteryTweaksManager.KEY_ADAPTIVE_BATTERY, 1) == 1
