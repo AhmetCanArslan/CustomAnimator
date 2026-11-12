@@ -2111,6 +2111,35 @@ Tagal ng Animator: %3$.2f</string>
     <string name="app_op_mode_ignore_desc">Tahimik na hinaharangan; walang laman o walang data ang nakukuha ng app</string>
     <string name="app_op_mode_default">Default</string>
     <string name="app_op_mode_default_desc">Hayaang ang Android at ang mga pahintulot ng app ang magpasya</string>
+    <string name="activity_history">Kasaysayan ng Aktibidad</string>
+    <string name="activity_history_desc">Tingnan kung aling mga app ang gumamit ng camera, mikropono, lokasyon o data, nag-vibrate, gumising sa device o nagbasa ng sensor</string>
+    <string name="activity_history_info">Binabasa mula sa sariling tala ng Android. Saklaw ng Privacy ang humigit-kumulang huling 7 araw ng paggamit ng camera, mikropono at lokasyon. Ipinapakita ng Vibration ang mga pinakabago, binibilang ang mga paggising mula sa huling restart, at ipinapakita ng Sensors ang mga kamakailang pagrehistro. Ipinapakita ng Data ang paggamit ng mobile at Wi-Fi bawat araw hangga’t itinatago ito ng Android.</string>
+    <string name="activity_history_privacy">Privacy</string>
+    <string name="activity_history_vibration">Vibration</string>
+    <string name="activity_history_wakeups">Mga paggising</string>
+    <string name="activity_history_sensors">Mga sensor</string>
+    <string name="activity_history_empty">Wala pang naitala</string>
+    <string name="activity_history_manage">Pamahalaan ang app ops</string>
+    <string name="vibration_usage_alarm">Alarm</string>
+    <string name="vibration_usage_notification">Notification</string>
+    <string name="vibration_usage_ringtone">Ringtone</string>
+    <string name="vibration_usage_touch">Pagpindot</string>
+    <string name="vibration_usage_media">Media</string>
+    <string name="vibration_usage_other">Iba pa</string>
+    <plurals name="activity_history_times">
+        <item quantity="one">%1$d beses</item>
+        <item quantity="other">%1$d beses</item>
+    </plurals>
+    <plurals name="activity_history_wakeup_count">
+        <item quantity="one">%1$d paggising</item>
+        <item quantity="other">%1$d paggising</item>
+    </plurals>
+    <string name="activity_history_data">Data</string>
+    <string name="data_usage_mobile">Mobile data</string>
+    <string name="data_usage_wifi">Wi-Fi</string>
+    <string name="data_usage_background">%1$s sa background</string>
+    <string name="data_usage_tethering">Hotspot at tethering</string>
+    <string name="data_usage_removed_apps">Mga inalis na app</string>
     <string name="permission_report">Ulat ng pahintulot</string>
     <string name="permission_report_desc">Mga app na may pahintulot sa lokasyon, camera, contact at iba pang sensitibong pahintulot</string>
     <string name="permission_report_info">Inililista ang mga sensitibong pahintulot na ibinigay sa bawat app, nakagrupo ayon sa uri. I-tap ang app para buksan ang info page nito. Maaaring magsara ang app kapag binawi ang pahintulot; puwede itong humingi ulit kapag kailangan.</string>

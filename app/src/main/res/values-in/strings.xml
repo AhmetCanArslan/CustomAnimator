@@ -2111,6 +2111,35 @@ Durasi Animator: %3$.2f</string>
     <string name="app_op_mode_ignore_desc">Diblokir diam-diam; aplikasi mendapat data kosong atau tidak sama sekali</string>
     <string name="app_op_mode_default">Default</string>
     <string name="app_op_mode_default_desc">Biarkan Android dan izin aplikasi yang menentukan</string>
+    <string name="activity_history">Riwayat Aktivitas</string>
+    <string name="activity_history_desc">Lihat aplikasi mana yang memakai kamera, mikrofon, lokasi, atau data, bergetar, membangunkan perangkat, atau membaca sensor</string>
+    <string name="activity_history_info">Dibaca dari catatan Android sendiri. Privasi mencakup sekitar 7 hari terakhir penggunaan kamera, mikrofon, dan lokasi. Getaran menampilkan yang terbaru, pembangunan dihitung sejak mulai ulang terakhir, dan Sensor menampilkan pendaftaran terbaru. Data menampilkan penggunaan seluler dan Wi-Fi per hari selama Android menyimpannya.</string>
+    <string name="activity_history_privacy">Privasi</string>
+    <string name="activity_history_vibration">Getaran</string>
+    <string name="activity_history_wakeups">Pembangunan</string>
+    <string name="activity_history_sensors">Sensor</string>
+    <string name="activity_history_empty">Belum ada catatan</string>
+    <string name="activity_history_manage">Kelola operasi aplikasi</string>
+    <string name="vibration_usage_alarm">Alarm</string>
+    <string name="vibration_usage_notification">Notifikasi</string>
+    <string name="vibration_usage_ringtone">Nada dering</string>
+    <string name="vibration_usage_touch">Sentuhan</string>
+    <string name="vibration_usage_media">Media</string>
+    <string name="vibration_usage_other">Lainnya</string>
+    <plurals name="activity_history_times">
+        <item quantity="one">%1$d kali</item>
+        <item quantity="other">%1$d kali</item>
+    </plurals>
+    <plurals name="activity_history_wakeup_count">
+        <item quantity="one">%1$d pembangunan</item>
+        <item quantity="other">%1$d pembangunan</item>
+    </plurals>
+    <string name="activity_history_data">Data</string>
+    <string name="data_usage_mobile">Data seluler</string>
+    <string name="data_usage_wifi">Wi-Fi</string>
+    <string name="data_usage_background">%1$s di latar belakang</string>
+    <string name="data_usage_tethering">Hotspot &amp; tethering</string>
+    <string name="data_usage_removed_apps">Aplikasi yang dihapus</string>
     <string name="permission_report">Laporan izin</string>
     <string name="permission_report_desc">Aplikasi yang memiliki izin lokasi, kamera, kontak, dan izin sensitif lainnya</string>
     <string name="permission_report_info">Menampilkan izin sensitif yang diberikan ke setiap aplikasi, dikelompokkan menurut jenis. Ketuk aplikasi untuk membuka halaman infonya. Mencabut izin dapat menutup aplikasi; aplikasi dapat memintanya lagi saat diperlukan.</string>

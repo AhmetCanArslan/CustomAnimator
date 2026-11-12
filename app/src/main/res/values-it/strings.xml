@@ -2131,6 +2131,35 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="app_op_mode_ignore_desc">Bloccato in silenzio; l\'app riceve dati vuoti o nessun dato</string>
     <string name="app_op_mode_default">Predefinito</string>
     <string name="app_op_mode_default_desc">Lascia decidere ad Android e alle autorizzazioni dell\'app</string>
+    <string name="activity_history">Cronologia attività</string>
+    <string name="activity_history_desc">Scopri quali app hanno usato fotocamera, microfono, posizione o dati, hanno vibrato, riattivato il dispositivo o letto i sensori</string>
+    <string name="activity_history_info">Letto dai registri di Android. Privacy copre circa gli ultimi 7 giorni di uso di fotocamera, microfono e posizione. Vibrazione mostra le più recenti, i risvegli sono contati dall\'ultimo riavvio e Sensori mostra le registrazioni recenti. Dati mostra l\'uso giornaliero di rete mobile e Wi-Fi per tutto il tempo in cui Android lo conserva.</string>
+    <string name="activity_history_privacy">Privacy</string>
+    <string name="activity_history_vibration">Vibrazione</string>
+    <string name="activity_history_wakeups">Risvegli</string>
+    <string name="activity_history_sensors">Sensori</string>
+    <string name="activity_history_empty">Ancora nessuna registrazione</string>
+    <string name="activity_history_manage">Gestisci operazioni app</string>
+    <string name="vibration_usage_alarm">Sveglia</string>
+    <string name="vibration_usage_notification">Notifica</string>
+    <string name="vibration_usage_ringtone">Suoneria</string>
+    <string name="vibration_usage_touch">Tocco</string>
+    <string name="vibration_usage_media">Contenuti multimediali</string>
+    <string name="vibration_usage_other">Altro</string>
+    <plurals name="activity_history_times">
+        <item quantity="one">%1$d volta</item>
+        <item quantity="other">%1$d volte</item>
+    </plurals>
+    <plurals name="activity_history_wakeup_count">
+        <item quantity="one">%1$d risveglio</item>
+        <item quantity="other">%1$d risvegli</item>
+    </plurals>
+    <string name="activity_history_data">Dati</string>
+    <string name="data_usage_mobile">Dati mobili</string>
+    <string name="data_usage_wifi">Wi-Fi</string>
+    <string name="data_usage_background">%1$s in background</string>
+    <string name="data_usage_tethering">Hotspot e tethering</string>
+    <string name="data_usage_removed_apps">App rimosse</string>
     <string name="permission_report">Report autorizzazioni</string>
     <string name="permission_report_desc">App con autorizzazioni per posizione, fotocamera, contatti e altri dati sensibili</string>
     <string name="permission_report_info">Elenca le autorizzazioni sensibili concesse a ogni app, raggruppate per tipo. Tocca un\'app per aprirne la pagina informazioni. Revocare un\'autorizzazione può chiudere l\'app; potrà richiederla di nuovo quando servirà.</string>

@@ -2163,6 +2163,36 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="app_op_mode_default">Default</string>
     <string name="app_op_mode_default_desc">Let Android and the app\'s permissions decide</string>
     <string name="app_op_status" translatable="false">%1$s · %2$s</string>
+    <string name="activity_history">Activity History</string>
+    <string name="activity_history_desc">See which apps used the camera, microphone, location or data, vibrated, woke the device or read sensors</string>
+    <string name="activity_history_info">Read from Android\'s own records. Privacy covers about the last 7 days of camera, microphone and location use. Vibrations show the most recent ones, wake-ups count since the last restart, and sensors show recent registrations. Data shows mobile and Wi-Fi use per day for as long as Android keeps it.</string>
+    <string name="activity_history_privacy">Privacy</string>
+    <string name="activity_history_vibration">Vibration</string>
+    <string name="activity_history_wakeups">Wake-ups</string>
+    <string name="activity_history_sensors">Sensors</string>
+    <string name="activity_history_empty">Nothing recorded yet</string>
+    <string name="activity_history_manage">Manage app ops</string>
+    <string name="vibration_usage_alarm">Alarm</string>
+    <string name="vibration_usage_notification">Notification</string>
+    <string name="vibration_usage_ringtone">Ringtone</string>
+    <string name="vibration_usage_touch">Touch</string>
+    <string name="vibration_usage_media">Media</string>
+    <string name="vibration_usage_other">Other</string>
+    <plurals name="activity_history_times">
+        <item quantity="one">%1$d time</item>
+        <item quantity="other">%1$d times</item>
+    </plurals>
+    <plurals name="activity_history_wakeup_count">
+        <item quantity="one">%1$d wake-up</item>
+        <item quantity="other">%1$d wake-ups</item>
+    </plurals>
+    <string name="activity_history_data">Data</string>
+    <string name="data_usage_mobile">Mobile data</string>
+    <string name="data_usage_wifi">Wi-Fi</string>
+    <string name="data_usage_background">%1$s in background</string>
+    <string name="data_usage_amount" translatable="false">%1$s %2$s</string>
+    <string name="data_usage_tethering">Hotspot &amp; tethering</string>
+    <string name="data_usage_removed_apps">Removed apps</string>
     <string name="permission_report">Permission report</string>
     <string name="permission_report_desc">Which apps hold location, camera, contacts and other sensitive permissions</string>
     <string name="permission_report_info">Lists the sensitive permissions each app has been granted, grouped by type. Tap an app to open its info page. Revoking a permission may close the app; it can ask for it again the next time it needs it.</string>

@@ -2111,6 +2111,35 @@ Duración del Animador: %3$.2f</string>
     <string name="app_op_mode_ignore_desc">Bloqueado en silencio; la app recibe datos vacíos o ninguno</string>
     <string name="app_op_mode_default">Predeterminado</string>
     <string name="app_op_mode_default_desc">Deja que Android y los permisos de la app decidan</string>
+    <string name="activity_history">Historial de actividad</string>
+    <string name="activity_history_desc">Mira qué apps usaron la cámara, el micrófono, la ubicación o datos, vibraron, activaron el dispositivo o leyeron sensores</string>
+    <string name="activity_history_info">Se lee de los registros propios de Android. Privacidad abarca aproximadamente los últimos 7 días de uso de la cámara, el micrófono y la ubicación. Vibración muestra las más recientes, las activaciones se cuentan desde el último reinicio y Sensores muestra los registros recientes. Datos muestra el uso diario de datos móviles y Wi-Fi durante el tiempo que Android lo guarda.</string>
+    <string name="activity_history_privacy">Privacidad</string>
+    <string name="activity_history_vibration">Vibración</string>
+    <string name="activity_history_wakeups">Activaciones</string>
+    <string name="activity_history_sensors">Sensores</string>
+    <string name="activity_history_empty">Aún no hay registros</string>
+    <string name="activity_history_manage">Administrar operaciones de la app</string>
+    <string name="vibration_usage_alarm">Alarma</string>
+    <string name="vibration_usage_notification">Notificación</string>
+    <string name="vibration_usage_ringtone">Tono</string>
+    <string name="vibration_usage_touch">Toque</string>
+    <string name="vibration_usage_media">Multimedia</string>
+    <string name="vibration_usage_other">Otro</string>
+    <plurals name="activity_history_times">
+        <item quantity="one">%1$d vez</item>
+        <item quantity="other">%1$d veces</item>
+    </plurals>
+    <plurals name="activity_history_wakeup_count">
+        <item quantity="one">%1$d activación</item>
+        <item quantity="other">%1$d activaciones</item>
+    </plurals>
+    <string name="activity_history_data">Datos</string>
+    <string name="data_usage_mobile">Datos móviles</string>
+    <string name="data_usage_wifi">Wi-Fi</string>
+    <string name="data_usage_background">%1$s en segundo plano</string>
+    <string name="data_usage_tethering">Hotspot y anclaje</string>
+    <string name="data_usage_removed_apps">Apps eliminadas</string>
     <string name="permission_report">Informe de permisos</string>
     <string name="permission_report_desc">Apps con permisos de ubicación, cámara, contactos y otros permisos sensibles</string>
     <string name="permission_report_info">Muestra los permisos sensibles que se concedieron a cada app, agrupados por tipo. Presiona una app para abrir su página de información. Revocar un permiso puede cerrar la app; podrá volver a pedirlo cuando lo necesite.</string>

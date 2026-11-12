@@ -2119,6 +2119,35 @@ Animatör Süresi: %3$.2f</string>
     <string name="app_op_mode_ignore_desc">Sessizce engellenir; uygulama boş veri alır veya hiç veri almaz</string>
     <string name="app_op_mode_default">Varsayılan</string>
     <string name="app_op_mode_default_desc">Android ve uygulamanın izinleri karar versin</string>
+    <string name="activity_history">Etkinlik Geçmişi</string>
+    <string name="activity_history_desc">Kamera, mikrofon, konum veya veri kullanan, titreşen, cihazı uyandıran ya da sensör okuyan uygulamaları görün</string>
+    <string name="activity_history_info">Android\'in kendi kayıtlarından okunur. Gizlilik, son yaklaşık 7 günün kamera, mikrofon ve konum kullanımını kapsar. Titreşimler en son olanları, uyandırmalar son yeniden başlatmadan beri olan sayıyı, sensörler ise son kayıtları gösterir. Veri, Android\'in sakladığı süre boyunca günlük mobil ve Wi-Fi kullanımını gösterir.</string>
+    <string name="activity_history_privacy">Gizlilik</string>
+    <string name="activity_history_vibration">Titreşim</string>
+    <string name="activity_history_wakeups">Uyandırmalar</string>
+    <string name="activity_history_sensors">Sensörler</string>
+    <string name="activity_history_empty">Henüz kayıt yok</string>
+    <string name="activity_history_manage">Uygulama işlemlerini yönet</string>
+    <string name="vibration_usage_alarm">Alarm</string>
+    <string name="vibration_usage_notification">Bildirim</string>
+    <string name="vibration_usage_ringtone">Zil sesi</string>
+    <string name="vibration_usage_touch">Dokunma</string>
+    <string name="vibration_usage_media">Medya</string>
+    <string name="vibration_usage_other">Diğer</string>
+    <plurals name="activity_history_times">
+        <item quantity="one">%1$d kez</item>
+        <item quantity="other">%1$d kez</item>
+    </plurals>
+    <plurals name="activity_history_wakeup_count">
+        <item quantity="one">%1$d uyandırma</item>
+        <item quantity="other">%1$d uyandırma</item>
+    </plurals>
+    <string name="activity_history_data">Veri</string>
+    <string name="data_usage_mobile">Mobil veri</string>
+    <string name="data_usage_wifi">Wi-Fi</string>
+    <string name="data_usage_background">%1$s arka planda</string>
+    <string name="data_usage_tethering">Hotspot ve paylaşım</string>
+    <string name="data_usage_removed_apps">Kaldırılan uygulamalar</string>
     <string name="permission_report">İzin raporu</string>
     <string name="permission_report_desc">Konum, kamera, kişiler ve diğer hassas izinlere sahip uygulamalar</string>
     <string name="permission_report_info">Her uygulamaya verilen hassas izinleri türe göre gruplayarak listeler. Bilgi sayfasını açmak için bir uygulamaya dokunun. Bir izni geri almak uygulamayı kapatabilir; uygulama ihtiyaç duyduğunda izni yeniden isteyebilir.</string>
