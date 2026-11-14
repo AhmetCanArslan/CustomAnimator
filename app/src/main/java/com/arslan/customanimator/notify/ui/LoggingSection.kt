@@ -759,4 +759,4 @@ private fun cachedDateFormat(): SimpleDateFormat =
 
 private fun filterFrom(entry: LogEntry): IgnoreRule =
     IgnoreRule(type = IgnoreType.APP, packageName = entry.packageName, appName = entry.appName)
-        .withPatterns(entry.title, false, if (entry.title.isBlank()) entry.body else "", false)
+        .withPatterns(entry.title, false, entry.body, false)
