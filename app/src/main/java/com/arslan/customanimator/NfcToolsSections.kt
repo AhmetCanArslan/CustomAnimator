@@ -109,7 +109,7 @@ internal fun LazyListScope.nfcReadItems(tag: NfcTagInfo?, onSave: () -> Unit) {
     nfcItem("nfc_records_${tag.uid}") { NfcRecordsCard(tag.records) }
     nfcItem("nfc_save_tag") {
         Button(onClick = onSave, shapes = ButtonDefaults.shapes()) {
-            Text(stringResource(R.string.nfc_tools_save_card), style = MaterialTheme.typography.bodySmall, maxLines = 1)
+            Text(stringResource(R.string.nfc_tools_save_card), maxLines = 1)
         }
     }
 }
@@ -186,10 +186,10 @@ internal fun NfcWriteCard(
         Spacer(modifier = Modifier.height(16.dp))
         NfcButtonRow {
             Button(onClick = onWrite, enabled = canWrite, shapes = ButtonDefaults.shapes()) {
-                Text(stringResource(R.string.nfc_tools_mode_write), style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                Text(stringResource(R.string.nfc_tools_mode_write), maxLines = 1)
             }
             OutlinedButton(onClick = onSave, enabled = canWrite, shapes = ButtonDefaults.shapes()) {
-                Text(stringResource(R.string.nfc_tools_save_card), style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                Text(stringResource(R.string.nfc_tools_save_card), maxLines = 1)
             }
         }
     }
@@ -214,7 +214,7 @@ internal fun NfcPendingCard(action: NfcTagAction, onCancel: () -> Unit) {
                 Text(stringResource(textRes), style = MaterialTheme.typography.bodyMedium)
             }
             OutlinedButton(onClick = onCancel, shapes = ButtonDefaults.shapes()) {
-                Text(stringResource(R.string.cancel), style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                Text(stringResource(R.string.cancel), maxLines = 1)
             }
         }
     }
@@ -409,10 +409,10 @@ private fun NfcDumpCard(dump: NfcMemoryDump, onExport: () -> Unit, onSave: () ->
             )
             NfcButtonRow {
                 Button(onClick = onExport, shapes = ButtonDefaults.shapes()) {
-                    Text(stringResource(R.string.nfc_tools_export_dump), style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                    Text(stringResource(R.string.nfc_tools_export_dump), maxLines = 1)
                 }
                 OutlinedButton(onClick = onSave, shapes = ButtonDefaults.shapes()) {
-                    Text(stringResource(R.string.nfc_tools_save_card), style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                    Text(stringResource(R.string.nfc_tools_save_card), maxLines = 1)
                 }
             }
         }
@@ -445,14 +445,14 @@ private fun NfcSavedCard(
             card.dump?.let { LabeledValue(stringResource(R.string.nfc_tools_read_memory), stringResource(R.string.nfc_tools_bytes, it.size)) }
             NfcButtonRow {
                 Button(onClick = onWrite, shapes = ButtonDefaults.shapes()) {
-                    Text(stringResource(R.string.nfc_tools_mode_write), style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                    Text(stringResource(R.string.nfc_tools_mode_write), maxLines = 1)
                 }
                 OutlinedButton(
                     onClick = onDelete,
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
                     shapes = ButtonDefaults.shapes()
                 ) {
-                    Text(stringResource(R.string.delete), style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                    Text(stringResource(R.string.delete), maxLines = 1)
                 }
             }
         }

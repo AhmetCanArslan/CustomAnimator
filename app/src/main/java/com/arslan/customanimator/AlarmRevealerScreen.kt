@@ -133,7 +133,7 @@ fun AlarmRevealerScreen(
                                 Spacer(modifier = Modifier.height(12.dp))
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Button(onClick = { openAppInfo(context, alarm.packageName) }, shapes = ButtonDefaults.shapes()) {
-                                        Text(stringResource(R.string.app_info), style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                                        Text(stringResource(R.string.app_info), maxLines = 1)
                                     }
                                     OutlinedButton(
                                         onClick = {
@@ -193,7 +193,7 @@ fun AlarmRevealerScreen(
                                 )
                             }
                             Button(onClick = { openAppInfo(context, alarm.packageName) }, shapes = ButtonDefaults.shapes()) {
-                                Text(stringResource(R.string.app_info), style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                                Text(stringResource(R.string.app_info), maxLines = 1)
                             }
                         }
                     }

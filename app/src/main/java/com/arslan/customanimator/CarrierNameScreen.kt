@@ -123,7 +123,7 @@ fun CarrierNameScreen(
                             Button(onClick = {
                                 permissionLauncher.launch(Manifest.permission.READ_PHONE_STATE)
                             }, shapes = ButtonDefaults.shapes()) {
-                                Text(stringResource(R.string.grant), style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                                Text(stringResource(R.string.grant), maxLines = 1)
                             }
                         }
                     }
@@ -194,7 +194,7 @@ fun CarrierNameScreen(
                                 enabled = hasShizukuPermission && !isBusy && newName.isNotBlank(),
                                 shapes = ButtonDefaults.shapes()
                             ) {
-                                Text(stringResource(R.string.apply_settings), style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                                Text(stringResource(R.string.apply_settings), maxLines = 1)
                             }
                             OutlinedButton(
                                 onClick = {

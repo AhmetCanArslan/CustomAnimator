@@ -232,7 +232,7 @@ fun WarningCard(message: String, actionLabel: String, onAction: () -> Unit) {
             }
             Spacer(modifier = Modifier.height(8.dp))
             Button(onClick = onAction, modifier = Modifier.align(Alignment.End), shapes = ButtonDefaults.shapes()) {
-                Text(actionLabel, style = MaterialTheme.typography.bodySmall,)
+                Text(actionLabel)
             }
         }
     }

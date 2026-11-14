@@ -116,10 +116,7 @@ fun OnboardingScreen(onFinished: () -> Unit) {
                     enabled = !isLastPage,
                     shapes = ButtonDefaults.shapes()
                 ) {
-                    Text(
-                        text = if (isLastPage) "" else stringResource(R.string.onboarding_skip),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
+                    Text(text = if (isLastPage) "" else stringResource(R.string.onboarding_skip))
                 }
             }
 

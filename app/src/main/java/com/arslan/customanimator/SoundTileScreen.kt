@@ -144,7 +144,6 @@ fun SoundTileScreen(
                         OutlinedButton(onClick = { SoundTileActions.showVolumePanel(context) }, shapes = ButtonDefaults.shapes()) {
                             Text(
                                 stringResource(R.string.sound_tile_action_volume_panel),
-                                style = MaterialTheme.typography.bodySmall,
                                 maxLines = 1
                             )
                         }

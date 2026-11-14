@@ -359,7 +359,6 @@ fun ScreenshotActionsScreen(
                                 ) {
                                     Text(
                                         stringResource(R.string.screenshot_overlay_test),
-                                        style = MaterialTheme.typography.bodySmall,
                                         maxLines = 1
                                     )
                                 }
