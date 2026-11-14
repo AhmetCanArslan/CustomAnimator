@@ -119,24 +119,32 @@ private fun CollapsibleSectionTitle(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(onClick = onToggle)
-            .heightIn(min = 48.dp)
-            .padding(start = 8.dp, end = 12.dp),
+            .heightIn(min = 36.dp)
+            .padding(horizontal = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
             imageVector = icon,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.size(22.dp)
+            modifier = Modifier.size(18.dp)
         )
-        Box(modifier = Modifier.weight(1f)) { DevSectionTitle(title) }
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.weight(1f)
+        )
         Icon(
             imageVector = Icons.Filled.ExpandMore,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.graphicsLayer { rotationZ = rotation.value }
+            modifier = Modifier
+                .size(20.dp)
+                .graphicsLayer { rotationZ = rotation.value }
         )
     }
 }
