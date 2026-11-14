@@ -24,7 +24,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.arslan.customanimator.data.BatteryTweak
 import com.arslan.customanimator.service.BatteryAlertService
 import com.arslan.customanimator.utils.BatteryAlertPrefs
@@ -208,7 +207,7 @@ fun BatteryScreenContent(
             }
         }
 
-        item { BatterySectionTitle(stringResource(R.string.bt_section_saver)) }
+        item { LabelSectionTitle(stringResource(R.string.bt_section_saver)) }
         item {
             AppCard(contentPadding = 0.dp) {
                 Column {
@@ -283,7 +282,7 @@ fun BatteryScreenContent(
             }
         }
 
-        item { BatterySectionTitle(stringResource(R.string.bt_section_presets)) }
+        item { LabelSectionTitle(stringResource(R.string.bt_section_presets)) }
 
         if (!policySupported) {
             item {
@@ -391,7 +390,7 @@ fun BatteryScreenContent(
             }
         }
 
-        item { BatterySectionTitle(stringResource(R.string.bt_section_doze)) }
+        item { LabelSectionTitle(stringResource(R.string.bt_section_doze)) }
         items(mgr.dozePresets.size) { index ->
             val preset = mgr.dozePresets[index]
             val matches = if (dozeRaw.isNotBlank()) {
@@ -437,7 +436,7 @@ fun BatteryScreenContent(
             )
         }
 
-        item { BatterySectionTitle(stringResource(R.string.bt_section_background)) }
+        item { LabelSectionTitle(stringResource(R.string.bt_section_background)) }
         item {
             AppCard(contentPadding = 0.dp) {
                 Column {
@@ -475,7 +474,7 @@ fun BatteryScreenContent(
             }
         }
 
-        item { BatterySectionTitle(stringResource(R.string.bt_section_charging)) }
+        item { LabelSectionTitle(stringResource(R.string.bt_section_charging)) }
         item {
             AppCard(contentPadding = 0.dp) {
                 Column {
@@ -511,7 +510,7 @@ fun BatteryScreenContent(
             }
         }
 
-        item { BatterySectionTitle(stringResource(R.string.bt_section_alerts)) }
+        item { LabelSectionTitle(stringResource(R.string.bt_section_alerts)) }
         item {
             AppCard(contentPadding = 0.dp) {
                 Column {
@@ -627,17 +626,6 @@ fun BatteryScreenContent(
 
         item { Spacer(Modifier.height(24.dp)) }
     }
-}
-
-@Composable
-private fun BatterySectionTitle(title: String) {
-    Text(
-        text = title.uppercase(),
-        style = MaterialTheme.typography.labelMedium,
-        letterSpacing = 0.5.sp,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = 4.dp, top = 8.dp)
-    )
 }
 
 @Composable
