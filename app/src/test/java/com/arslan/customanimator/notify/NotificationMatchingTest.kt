@@ -5,6 +5,7 @@ import com.arslan.customanimator.notify.data.IgnoreRule
 import com.arslan.customanimator.notify.data.IgnoreType
 import com.arslan.customanimator.notify.data.bodyIsRegex
 import com.arslan.customanimator.notify.data.bodyPattern
+import com.arslan.customanimator.notify.data.literalToNumberRegex
 import com.arslan.customanimator.notify.data.titleIsRegex
 import com.arslan.customanimator.notify.data.titlePattern
 import com.arslan.customanimator.notify.data.withPatterns
@@ -116,6 +117,22 @@ class NotificationMatchingTest {
             isRegex = true
         )
         assertFalse(IgnoreMatcher.matches(broken, "com.example.chat", "([unclosed", ""))
+    }
+
+    @Test
+    fun literalToNumberRegexReplacesDigitsAndEscapesTheRest() {
+        assertEquals("Your code is \\d+", literalToNumberRegex(" Your code is 482913 "))
+        assertEquals("\\d+ new messages \\(\\d+\\.\\d+\\$\\)", literalToNumberRegex("12 new messages (3.50$)"))
+        assertEquals("Promo", literalToNumberRegex("Promo"))
+
+        val converted = IgnoreRule(
+            type = IgnoreType.BODY,
+            packageName = "com.example.bank",
+            matchValue = literalToNumberRegex("Paid 120.50 TL (card 4421)"),
+            isRegex = true
+        )
+        assertTrue(IgnoreMatcher.matches(converted, "com.example.bank", "", "Paid 9.99 TL (card 1234)"))
+        assertFalse(IgnoreMatcher.matches(converted, "com.example.bank", "", "Paid 9,99 TL (card 1234)"))
     }
 
     @Test

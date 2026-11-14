@@ -38,6 +38,7 @@ import com.arslan.customanimator.notify.data.LogEntry
 import com.arslan.customanimator.notify.data.LoggingManager
 import com.arslan.customanimator.notify.data.bodyIsRegex
 import com.arslan.customanimator.notify.data.bodyPattern
+import com.arslan.customanimator.notify.data.literalToNumberRegex
 import com.arslan.customanimator.notify.data.titleIsRegex
 import com.arslan.customanimator.notify.data.titlePattern
 import com.arslan.customanimator.notify.data.withPatterns
@@ -187,6 +188,19 @@ private fun FilterPatternField(
     onValueChange: (String) -> Unit,
     onRegexChange: (Boolean) -> Unit
 ) {
+    var literalBeforeRegex by rememberSaveable { mutableStateOf<String?>(null) }
+    var convertedRegex by rememberSaveable { mutableStateOf<String?>(null) }
+    val toggleRegex = {
+        if (isRegex) {
+            literalBeforeRegex?.takeIf { value == convertedRegex }?.let(onValueChange)
+        } else {
+            val converted = literalToNumberRegex(value)
+            literalBeforeRegex = value
+            convertedRegex = converted
+            onValueChange(converted)
+        }
+        onRegexChange(!isRegex)
+    }
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
@@ -201,7 +215,7 @@ private fun FilterPatternField(
         trailingIcon = {
             FilterChip(
                 selected = isRegex,
-                onClick = { onRegexChange(!isRegex) },
+                onClick = toggleRegex,
                 label = { Text(stringResource(R.string.pn_ignore_dialog_regex)) },
                 modifier = Modifier.padding(end = 8.dp)
             )

@@ -83,3 +83,9 @@ fun IgnoreRule.withPatterns(title: String, titleRegex: Boolean, body: String, bo
         else -> copy(type = IgnoreType.APP, matchValue = null, isRegex = false, matchValue2 = null, isRegex2 = false)
     }
 }
+
+private val DIGIT_RUN = Regex("\\d+")
+private val REGEX_META = Regex("[\\\\^$.|?*+()\\[\\]{}]")
+
+fun literalToNumberRegex(text: String): String =
+    text.trim().split(DIGIT_RUN).joinToString("\\d+") { part -> REGEX_META.replace(part) { "\\" + it.value } }
