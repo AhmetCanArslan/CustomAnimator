@@ -5,8 +5,6 @@ import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
@@ -89,7 +87,8 @@ private class CleanOutcome(val storageFreed: Long, val ramFreed: Long)
 @Composable
 fun OptimizerScreenContent(
     onNavigateToCloseAppsExclusions: () -> Unit,
-    onNavigateToWhatsAppCleaner: () -> Unit
+    onNavigateToWhatsAppCleaner: () -> Unit,
+    listState: LazyListState = rememberLazyListState()
 ) {
     var showBooster by rememberSaveable { mutableStateOf(false) }
 
@@ -99,7 +98,8 @@ fun OptimizerScreenContent(
         OptimizerHome(
             onOpenBooster = { showBooster = true },
             onNavigateToCloseAppsExclusions = onNavigateToCloseAppsExclusions,
-            onNavigateToWhatsAppCleaner = onNavigateToWhatsAppCleaner
+            onNavigateToWhatsAppCleaner = onNavigateToWhatsAppCleaner,
+            listState = listState
         )
     }
 }
@@ -108,7 +108,8 @@ fun OptimizerScreenContent(
 private fun OptimizerHome(
     onOpenBooster: () -> Unit,
     onNavigateToCloseAppsExclusions: () -> Unit,
-    onNavigateToWhatsAppCleaner: () -> Unit
+    onNavigateToWhatsAppCleaner: () -> Unit,
+    listState: LazyListState
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
@@ -146,57 +147,67 @@ private fun OptimizerHome(
         runWithUseLimit(context, feature, action)
     }
 
-    Column(
+    LazyColumn(
+        state = listState,
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
             .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         if (!hasShizukuPermission) {
-            SetupNudgeCard(
-                message = stringResource(R.string.developer_needs_shizuku),
-                onOpenSetup = openSetup
+            item(key = "setup") {
+                SetupNudgeCard(
+                    message = stringResource(R.string.developer_needs_shizuku),
+                    onOpenSetup = openSetup
+                )
+            }
+        }
+
+        item(key = "info") {
+            InfoCard(
+                dismissKey = "optimizer_info",
+                texts = listOf(stringResource(R.string.optimizer_info))
             )
         }
 
-        InfoCard(
-            dismissKey = "optimizer_info",
-            texts = listOf(stringResource(R.string.optimizer_info))
-        )
+        item(key = "booster") {
+            ActionCard(
+                icon = Icons.Filled.Bolt,
+                title = stringResource(R.string.optimizer_performance_booster),
+                description = stringResource(R.string.optimizer_performance_booster_desc),
+                buttonLabel = stringResource(R.string.boost_start),
+                locked = boosterLocked,
+                enabled = hasShizukuPermission && !isCleaning,
+                onClick = { gatedStart(PremiumLimits.Limited.BOOSTER, onOpenBooster) }
+            )
+        }
 
-        ActionCard(
-            icon = Icons.Filled.Bolt,
-            title = stringResource(R.string.optimizer_performance_booster),
-            description = stringResource(R.string.optimizer_performance_booster_desc),
-            buttonLabel = stringResource(R.string.boost_start),
-            locked = boosterLocked,
-            enabled = hasShizukuPermission && !isCleaning,
-            onClick = { gatedStart(PremiumLimits.Limited.BOOSTER, onOpenBooster) }
-        )
+        item(key = "cleaner") {
+            ActionCard(
+                icon = Icons.Filled.CleaningServices,
+                title = stringResource(R.string.optimizer_cleaner),
+                description = stringResource(R.string.optimizer_cleaner_desc),
+                buttonLabel = stringResource(
+                    if (isCleaning) R.string.optimizer_cleaning_label else R.string.optimizer_clean_start
+                ),
+                locked = cleanerLocked,
+                busy = isCleaning,
+                enabled = hasShizukuPermission && !isCleaning,
+                onClick = { gatedStart(PremiumLimits.Limited.CLEANER, ::startClean) }
+            )
+        }
 
-        ActionCard(
-            icon = Icons.Filled.CleaningServices,
-            title = stringResource(R.string.optimizer_cleaner),
-            description = stringResource(R.string.optimizer_cleaner_desc),
-            buttonLabel = stringResource(
-                if (isCleaning) R.string.optimizer_cleaning_label else R.string.optimizer_clean_start
-            ),
-            locked = cleanerLocked,
-            busy = isCleaning,
-            enabled = hasShizukuPermission && !isCleaning,
-            onClick = { gatedStart(PremiumLimits.Limited.CLEANER, ::startClean) }
-        )
-
-        QuickActionsCard(
-            enabled = hasShizukuPermission && !isCleaning,
-            runGated = { action -> gatedStart(PremiumLimits.Limited.CLEANER, action) },
-            onNavigateToCloseAppsExclusions = onNavigateToCloseAppsExclusions,
-            onNavigateToWhatsAppCleaner = onNavigateToWhatsAppCleaner
-        )
+        item(key = "quick_actions") {
+            QuickActionsCard(
+                enabled = hasShizukuPermission && !isCleaning,
+                runGated = { action -> gatedStart(PremiumLimits.Limited.CLEANER, action) },
+                onNavigateToCloseAppsExclusions = onNavigateToCloseAppsExclusions,
+                onNavigateToWhatsAppCleaner = onNavigateToWhatsAppCleaner
+            )
+        }
 
         cleanOutcome?.let { outcome ->
-            CleanResultCard(outcome = outcome)
+            item(key = "clean_result") { CleanResultCard(outcome = outcome) }
         }
     }
 }

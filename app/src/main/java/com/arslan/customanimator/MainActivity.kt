@@ -442,6 +442,7 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
     var notifyIgnoredReturnScreen by rememberSaveable { mutableStateOf(HomeScreen.NOTIFY_LOGGING) }
     val terminalTabListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     val batteryTabListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
+    val optimizerTabListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     var terminalCommand by rememberSaveable(stateSaver = TextFieldValue.Saver) {
         mutableStateOf(TextFieldValue(""))
     }
@@ -1027,7 +1028,8 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
         } else if (targetTab == HomeTab.OPTIMIZER) {
         OptimizerScreenContent(
             onNavigateToCloseAppsExclusions = { currentScreen = HomeScreen.CLOSE_APPS_EXCLUSIONS },
-            onNavigateToWhatsAppCleaner = { currentScreen = HomeScreen.WHATSAPP_CLEANER }
+            onNavigateToWhatsAppCleaner = { currentScreen = HomeScreen.WHATSAPP_CLEANER },
+            listState = optimizerTabListState
         )
         } else if (targetTab == HomeTab.DEVELOPER) {
         DeveloperScreenContent(
