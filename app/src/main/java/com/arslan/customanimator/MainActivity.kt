@@ -60,8 +60,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import androidx.compose.animation.core.*
 import kotlinx.coroutines.Dispatchers
@@ -69,7 +67,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.TextFieldValue
 import com.arslan.customanimator.notify.data.RulesManager
 import com.arslan.customanimator.notify.ui.AddEditRuleSection
@@ -343,7 +340,6 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
     val coroutineScope = rememberCoroutineScope()
     var isApplyingSettings by remember { mutableStateOf(false) }
     val widthPresetManager = remember { WidthPresetManager(context) }
-    val focusManager = LocalFocusManager.current
     
     val isShizukuAvailable = LocalShizukuAvailable.current
     val hasShizukuPermission = LocalShizukuPermission.current
@@ -1092,15 +1088,8 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
             state = widthTabListState,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp)
-                .pointerInput(Unit) {
-                    detectTapGestures(
-                        onTap = {
-                            focusManager.clearFocus()
-                        }
-                    )
-                },
             verticalArrangement = Arrangement.spacedBy(16.dp)
+                .padding(16.dp),
         ) {
             if (!hasWriteSecureSettings) {
                 item {
@@ -1404,15 +1393,8 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
             state = animationTabListState,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp)
-                .pointerInput(Unit) {
-                    detectTapGestures(
-                        onTap = {
-                            focusManager.clearFocus()
-                        }
-                    )
-                },
             verticalArrangement = Arrangement.spacedBy(16.dp)
+                .padding(16.dp),
         ) {
             if (!hasWriteSecureSettings) {
                 item {
@@ -1550,15 +1532,8 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
                     Card(
                         shape = AppShapes.card,
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-                        modifier = Modifier
-                        .fillMaxWidth()
-                        .pointerInput(Unit) {
-                            detectTapGestures(
-                                onTap = {
-                                    focusManager.clearFocus()
-                                }
-                            )
-                        }) {
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
