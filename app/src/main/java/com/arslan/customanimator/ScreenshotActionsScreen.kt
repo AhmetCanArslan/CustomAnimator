@@ -23,7 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.arslan.customanimator.screenshot.ScreenshotFolder
 import com.arslan.customanimator.screenshot.ScreenshotOverlay
 import com.arslan.customanimator.screenshot.ScreenshotPrefs
@@ -189,7 +188,7 @@ fun ScreenshotActionsScreen(
                     AnimatedVisibility(visible = watcherEnabled) {
                         Column {
                             HorizontalDivider(modifier = Modifier.padding(start = 16.dp))
-                            ScreenshotGroupLabel(stringResource(R.string.screenshot_group_buttons))
+                            CardGroupLabel(stringResource(R.string.screenshot_group_buttons), Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp))
                             ScreenshotToggleRow(
                                 icon = Icons.Filled.ContentCopy,
                                 title = stringResource(R.string.screenshot_notif_show_copy),
@@ -221,7 +220,7 @@ fun ScreenshotActionsScreen(
                                 }
                             )
                             HorizontalDivider(modifier = Modifier.padding(start = 16.dp))
-                            ScreenshotGroupLabel(stringResource(R.string.screenshot_group_timing))
+                            CardGroupLabel(stringResource(R.string.screenshot_group_timing), Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp))
                             ScreenshotSlider(
                                 label = stringResource(R.string.screenshot_delay_label),
                                 valueText = stringResource(R.string.screenshot_delay_value, delaySeconds),
@@ -272,7 +271,7 @@ fun ScreenshotActionsScreen(
                     AnimatedVisibility(visible = overlayEnabled) {
                         Column {
                             HorizontalDivider(modifier = Modifier.padding(start = 16.dp))
-                            ScreenshotGroupLabel(stringResource(R.string.screenshot_group_buttons))
+                            CardGroupLabel(stringResource(R.string.screenshot_group_buttons), Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp))
                             ScreenshotToggleRow(
                                 icon = Icons.Filled.ContentCopy,
                                 title = stringResource(R.string.screenshot_overlay_show_copy),
@@ -294,7 +293,7 @@ fun ScreenshotActionsScreen(
                                 }
                             )
                             HorizontalDivider(modifier = Modifier.padding(start = 16.dp))
-                            ScreenshotGroupLabel(stringResource(R.string.screenshot_group_timing))
+                            CardGroupLabel(stringResource(R.string.screenshot_group_timing), Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp))
                             ScreenshotSlider(
                                 label = stringResource(R.string.screenshot_overlay_timeout_label),
                                 valueText = stringResource(R.string.screenshot_overlay_timeout_value, overlayTimeout),
@@ -307,7 +306,7 @@ fun ScreenshotActionsScreen(
                                 modifier = TIMING_SLIDER_PADDING
                             )
                             HorizontalDivider(modifier = Modifier.padding(start = 16.dp))
-                            ScreenshotGroupLabel(stringResource(R.string.screenshot_group_position))
+                            CardGroupLabel(stringResource(R.string.screenshot_group_position), Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp))
                             Column(
                                 modifier = Modifier.padding(
                                     start = 16.dp,
@@ -371,17 +370,6 @@ fun ScreenshotActionsScreen(
             }
         }
     }
-}
-
-@Composable
-private fun ScreenshotGroupLabel(label: String) {
-    Text(
-        text = label.uppercase(),
-        style = MaterialTheme.typography.labelSmall,
-        letterSpacing = 0.5.sp,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp)
-    )
 }
 
 @Composable

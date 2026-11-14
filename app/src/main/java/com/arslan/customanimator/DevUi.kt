@@ -49,6 +49,17 @@ internal fun LabelSectionTitle(title: String) {
 }
 
 @Composable
+internal fun CardGroupLabel(label: String, modifier: Modifier = Modifier) {
+    Text(
+        text = label.uppercase(),
+        style = MaterialTheme.typography.labelSmall,
+        letterSpacing = 0.5.sp,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = modifier
+    )
+}
+
+@Composable
 internal fun LabeledValue(label: String, value: String) {
     Column {
         Text(label, style = MaterialTheme.typography.titleSmall)
@@ -471,13 +482,7 @@ internal fun RotationSelector(
     )
 
     Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-        Text(
-            text = stringResource(R.string.rotation_orientation).uppercase(),
-            style = MaterialTheme.typography.labelSmall,
-            letterSpacing = 0.5.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(bottom = 8.dp)
-        )
+        CardGroupLabel(stringResource(R.string.rotation_orientation), Modifier.padding(bottom = 8.dp))
         rotations.forEach { (value, label) ->
             Row(
                 modifier = Modifier
