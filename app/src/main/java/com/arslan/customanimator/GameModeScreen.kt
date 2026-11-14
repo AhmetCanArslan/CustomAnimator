@@ -97,148 +97,148 @@ fun GameModeScreenContent(
         }
     }
 
-        LazyColumn(
-            state = listState,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            if (!hasShizukuPermission) {
-                item {
-                    SetupNudgeCard(
-                        message = stringResource(R.string.game_mode_needs_shizuku),
-                        onOpenSetup = openSetup
-                    )
-                }
-            }
-
+    LazyColumn(
+        state = listState,
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        if (!hasShizukuPermission) {
             item {
-                AppCard(contentPadding = 0.dp) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Text(
-                            text = if (isActive) {
-                                stringResource(R.string.game_mode_status_active)
-                            } else {
-                                stringResource(R.string.game_mode_status_inactive)
-                            },
-                            style = MaterialTheme.typography.titleMedium
-                        )
-                        Text(
-                            text = stringResource(R.string.game_mode_target_count, targetCount),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        if (!isActive && gameModeLocked) {
-                            Text(
-                                text = stringResource(R.string.premium_trial_used, PremiumLimits.Limited.GAME_MODE.freeUses),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                        Button(
-                            onClick = {
-                                when {
-                                    !hasShizukuPermission -> Toast.makeText(
-                                        context,
-                                        resources.getString(R.string.game_mode_needs_shizuku),
-                                        Toast.LENGTH_SHORT
-                                    ).show()
-                                    isActive -> toggle(false)
-                                    selectedGames.isEmpty() -> Toast.makeText(
-                                        context,
-                                        resources.getString(R.string.game_mode_select_games_first),
-                                        Toast.LENGTH_SHORT
-                                    ).show()
-                                    else -> runWithUseLimit(context, PremiumLimits.Limited.GAME_MODE) { toggle(true) }
-                                }
-                            },
-                            enabled = !isBusy,
-                            modifier = Modifier.fillMaxWidth(),
-                            shapes = ButtonDefaults.shapes()
-                        ) {
-                            if (!isActive && gameModeLocked) {
-                                Icon(Icons.Filled.Lock, contentDescription = null, modifier = Modifier.size(18.dp))
-                                Spacer(Modifier.width(8.dp))
-                            }
-                            Text(
-                                text = when {
-                                    isBusy -> stringResource(R.string.working)
-                                    isActive -> stringResource(R.string.game_mode_turn_off)
-                                    else -> stringResource(R.string.game_mode_turn_on)
-                                }
-                            )
-                        }
-                    }
-                }
-            }
-
-            item {
-                InfoCard(
-                    dismissKey = "game_mode_info",
-                    texts = listOf(
-                        stringResource(R.string.game_mode_info),
-                        stringResource(R.string.game_mode_fixed_performance)
-                    )
+                SetupNudgeCard(
+                    message = stringResource(R.string.game_mode_needs_shizuku),
+                    onOpenSetup = openSetup
                 )
             }
+        }
 
-            item {
-                GameModeListSwitch(
-                    editingExclusions = editingExclusions,
-                    onEditingExclusionsChange = { editingExclusions = it }
-                )
-            }
-
-            item {
-                val listHint = when {
-                    editingExclusions && excludedApps.isEmpty() -> stringResource(R.string.game_mode_select_excluded)
-                    editingExclusions -> stringResource(R.string.game_mode_excluded_count, excludedApps.size)
-                    selectedGames.isEmpty() -> stringResource(R.string.game_mode_select_games)
-                    else -> stringResource(R.string.game_mode_games_count, selectedGames.size)
-                }
-                AnimatedContent(
-                    targetState = editingExclusions to listHint,
-                    transitionSpec = { horizontalPagerTransition(targetState.first) },
-                    contentKey = { it.first },
-                    label = "gameModeListHint"
-                ) { (_, hint) ->
+        item {
+            AppCard(contentPadding = 0.dp) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
                     Text(
-                        text = hint,
+                        text = if (isActive) {
+                            stringResource(R.string.game_mode_status_active)
+                        } else {
+                            stringResource(R.string.game_mode_status_inactive)
+                        },
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                    Text(
+                        text = stringResource(R.string.game_mode_target_count, targetCount),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                    if (!isActive && gameModeLocked) {
+                        Text(
+                            text = stringResource(R.string.premium_trial_used, PremiumLimits.Limited.GAME_MODE.freeUses),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Button(
+                        onClick = {
+                            when {
+                                !hasShizukuPermission -> Toast.makeText(
+                                    context,
+                                    resources.getString(R.string.game_mode_needs_shizuku),
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                                isActive -> toggle(false)
+                                selectedGames.isEmpty() -> Toast.makeText(
+                                    context,
+                                    resources.getString(R.string.game_mode_select_games_first),
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                                else -> runWithUseLimit(context, PremiumLimits.Limited.GAME_MODE) { toggle(true) }
+                            }
+                        },
+                        enabled = !isBusy,
+                        modifier = Modifier.fillMaxWidth(),
+                        shapes = ButtonDefaults.shapes()
+                    ) {
+                        if (!isActive && gameModeLocked) {
+                            Icon(Icons.Filled.Lock, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                            Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                        }
+                        Text(
+                            text = when {
+                                isBusy -> stringResource(R.string.working)
+                                isActive -> stringResource(R.string.game_mode_turn_off)
+                                else -> stringResource(R.string.game_mode_turn_on)
+                            }
+                        )
+                    }
                 }
             }
+        }
 
-            appList(appList) { app ->
-                val tunable = !editingExclusions && app.packageName in selectedGames && GameTuningManager.isSupported()
-                AppRow(
-                    app = app,
-                    checked = listedPackages.contains(app.packageName),
-                    onCheckedChange = {
-                        if (editingExclusions) {
-                            excludedApps = exclusionManager.togglePackage(app.packageName)
-                        } else {
-                            selectedGames = manager.togglePackage(app.packageName)
-                        }
-                    },
-                    subtitle = tunings[app.packageName]?.takeIf { tunable }?.let { gameTuningSummary(it) },
-                    trailing = if (tunable) {
-                        { GameTuningButton { tuningApp = app } }
-                    } else {
-                        null
-                    }
+        item {
+            InfoCard(
+                dismissKey = "game_mode_info",
+                texts = listOf(
+                    stringResource(R.string.game_mode_info),
+                    stringResource(R.string.game_mode_fixed_performance)
+                )
+            )
+        }
+
+        item {
+            GameModeListSwitch(
+                editingExclusions = editingExclusions,
+                onEditingExclusionsChange = { editingExclusions = it }
+            )
+        }
+
+        item {
+            val listHint = when {
+                editingExclusions && excludedApps.isEmpty() -> stringResource(R.string.game_mode_select_excluded)
+                editingExclusions -> stringResource(R.string.game_mode_excluded_count, excludedApps.size)
+                selectedGames.isEmpty() -> stringResource(R.string.game_mode_select_games)
+                else -> stringResource(R.string.game_mode_games_count, selectedGames.size)
+            }
+            AnimatedContent(
+                targetState = editingExclusions to listHint,
+                transitionSpec = { horizontalPagerTransition(targetState.first) },
+                contentKey = { it.first },
+                label = "gameModeListHint"
+            ) { (_, hint) ->
+                Text(
+                    text = hint,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-
-            item {
-                Spacer(modifier = Modifier.height(16.dp))
-            }
         }
+
+        appList(appList) { app ->
+            val tunable = !editingExclusions && app.packageName in selectedGames && GameTuningManager.isSupported()
+            AppRow(
+                app = app,
+                checked = listedPackages.contains(app.packageName),
+                onCheckedChange = {
+                    if (editingExclusions) {
+                        excludedApps = exclusionManager.togglePackage(app.packageName)
+                    } else {
+                        selectedGames = manager.togglePackage(app.packageName)
+                    }
+                },
+                subtitle = tunings[app.packageName]?.takeIf { tunable }?.let { gameTuningSummary(it) },
+                trailing = if (tunable) {
+                    { GameTuningButton { tuningApp = app } }
+                } else {
+                    null
+                }
+            )
+        }
+
+        item {
+            Spacer(modifier = Modifier.height(16.dp))
+        }
+    }
 
     tuningApp?.let { app ->
         GameTuningSheet(
