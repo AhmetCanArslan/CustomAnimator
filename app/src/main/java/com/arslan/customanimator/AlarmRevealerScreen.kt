@@ -135,7 +135,7 @@ fun AlarmRevealerScreen(
                                     Button(onClick = { openAppInfo(context, alarm.packageName) }, shapes = ButtonDefaults.shapes()) {
                                         Text(stringResource(R.string.app_info), style = MaterialTheme.typography.bodySmall, maxLines = 1)
                                     }
-                                    Button(
+                                    OutlinedButton(
                                         onClick = {
                                             coroutineScope.launch {
                                                 val success = withContext(Dispatchers.IO) {
@@ -154,12 +154,9 @@ fun AlarmRevealerScreen(
                                             }
                                         },
                                         enabled = hasShizukuPermission,
-                                        colors = ButtonDefaults.buttonColors(
-                                            containerColor = MaterialTheme.colorScheme.secondary
-                                        ),
                                         shapes = ButtonDefaults.shapes()
                                     ) {
-                                        Text(stringResource(R.string.force_stop), style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                                        Text(stringResource(R.string.force_stop), maxLines = 1)
                                     }
                                 }
                             }

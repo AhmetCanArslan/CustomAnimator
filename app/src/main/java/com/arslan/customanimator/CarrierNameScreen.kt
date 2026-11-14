@@ -196,18 +196,15 @@ fun CarrierNameScreen(
                             ) {
                                 Text(stringResource(R.string.apply_settings), style = MaterialTheme.typography.bodySmall, maxLines = 1)
                             }
-                            Button(
+                            OutlinedButton(
                                 onClick = {
                                     newName = ""
                                     runAction { CarrierNameManager.resetCarrierName(context, selectedSubId) }
                                 },
                                 enabled = hasShizukuPermission && !isBusy,
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = MaterialTheme.colorScheme.secondary
-                                ),
                                 shapes = ButtonDefaults.shapes()
                             ) {
-                                Text(stringResource(R.string.reset), style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                                Text(stringResource(R.string.reset), maxLines = 1)
                             }
                         }
                     }
