@@ -128,11 +128,19 @@ class NotifyListenerService : NotificationListenerService() {
             IgnoreMatcher.matches(it, posted.packageName, posted.title, posted.body)
         }
         if (ignoredBy.isNotEmpty()) {
-            if (ignoredBy.any { it.blocksNotification }) cancelNotification(sbn.key)
+            if (ignoredBy.any { it.blocksNotification }) dismiss(sbn)
             return
         }
 
         logNotification(posted, runRules(posted))
+    }
+
+    private fun dismiss(sbn: StatusBarNotification) {
+        if (sbn.isOngoing && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            snoozeNotification(sbn.key, ONGOING_SNOOZE_MS)
+        } else {
+            cancelNotification(sbn.key)
+        }
     }
 
     private fun handleOtp(sbn: StatusBarNotification, posted: PostedNotification) {
@@ -369,5 +377,6 @@ class NotifyListenerService : NotificationListenerService() {
         private const val PERSISTENT_CHANNEL_GROUP_ID = "notify_listener_service_group"
         private const val PERSISTENT_NOTIFICATION_ID = 4501
         private const val PURGE_INTERVAL_MS = 24 * 60 * 60 * 1000L
+        private const val ONGOING_SNOOZE_MS = 7 * 24 * 60 * 60 * 1000L
     }
 }
