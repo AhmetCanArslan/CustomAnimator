@@ -1054,7 +1054,6 @@ Durasi Animator: %3$.2f</string>
         <item quantity="other">%1$d pengaturan</item>
     </plurals>
     <string name="per_app_width">Lebar per Aplikasi</string>
-    <string name="per_app_width_button">Atur lebar per aplikasi</string>
     <string name="per_app_width_desc">Pilih lebar terkecil dalam dp untuk tiap aplikasi, nilai yang sama seperti di layar Lebar Terkecil. Otomatis diterapkan saat aplikasi dibuka dan dikembalikan saat Anda keluar.</string>
     <string name="per_app_width_disclaimer">Android tidak punya kepadatan per aplikasi secara bawaan. Ini bekerja dengan mengganti kepadatan layar selama aplikasi terpilih berada di latar depan, jadi bisa muncul kedipan singkat atau aplikasi memulai ulang saat berpindah.</string>
     <string name="per_app_width_status_active">Lebar per aplikasi aktif untuk %1$d aplikasi</string>

@@ -1054,7 +1054,6 @@ Tagal ng Animator: %3$.2f</string>
         <item quantity="other">%1$d setting</item>
     </plurals>
     <string name="per_app_width">Lapad Kada App</string>
-    <string name="per_app_width_button">Itakda ang lapad kada app</string>
     <string name="per_app_width_desc">Pumili ng pinakamaliit na lapad sa dp para sa bawat app, kaparehong halaga ng nasa screen ng Pinakamaliit na Lapad. Awtomatiko itong ilalapat kapag binuksan ang app at ibabalik kapag umalis ka.</string>
     <string name="per_app_width_disclaimer">Walang katutubong per-app density ang Android. Gumagana ito sa pamamagitan ng pagpapalit ng density ng screen habang nasa harapan ang napiling app, kaya posibleng may maikling pagkurap o pag-restart ng app sa paglipat.</string>
     <string name="per_app_width_status_active">Aktibo ang per-app na lapad para sa %1$d app</string>

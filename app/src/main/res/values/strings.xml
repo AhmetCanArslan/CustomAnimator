@@ -1122,7 +1122,6 @@ What you run is entirely your responsibility. The developer of this app cannot b
         <item quantity="other">%1$d settings</item>
     </plurals>
     <string name="per_app_width">Per-App Width</string>
-    <string name="per_app_width_button">Set per-app smallest width</string>
     <string name="per_app_width_desc">Pick a smallest width in dp for individual apps, the same value as on the Smallest Width screen. It is applied automatically when the app opens and reverted when you leave it.</string>
     <string name="per_app_width_disclaimer">Android has no native per-app density. This works by switching the screen density while the selected app is in the foreground, so a short flicker or app restart can happen on switch.</string>
     <string name="per_app_width_status_active">Per-app width active for %1$d app(s)</string>

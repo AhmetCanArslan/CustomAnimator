@@ -1062,7 +1062,6 @@ Animatör Süresi: %3$.2f</string>
         <item quantity="other">%1$d ayar</item>
     </plurals>
     <string name="per_app_width">Uygulama Başına Genişlik</string>
-    <string name="per_app_width_button">Uygulama başına genişlik ayarla</string>
     <string name="per_app_width_desc">Uygulamalar için ayrı ayrı en küçük genişlik (dp) seçin; En Küçük Genişlik ekranındaki değerin aynısı. Uygulama açıldığında otomatik uygulanır, çıkınca eski değere döner.</string>
     <string name="per_app_width_disclaimer">Android\'de uygulama başına yoğunluk desteği yoktur. Bu özellik, seçtiğiniz uygulama ön plandayken ekran yoğunluğunu değiştirerek çalışır; geçişlerde kısa bir titreme veya uygulama yeniden başlatması olabilir.</string>
     <string name="per_app_width_status_active">Uygulama başına genişlik %1$d uygulama için etkin</string>

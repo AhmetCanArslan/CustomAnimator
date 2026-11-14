@@ -1054,7 +1054,6 @@ Duración del Animador: %3$.2f</string>
         <item quantity="other">%1$d ajustes</item>
     </plurals>
     <string name="per_app_width">Ancho por app</string>
-    <string name="per_app_width_button">Configurar ancho por app</string>
     <string name="per_app_width_desc">Elige un ancho mínimo en dp para cada app, el mismo valor que en la pantalla de ancho mínimo. Se aplica automáticamente al abrirla y se revierte al salir.</string>
     <string name="per_app_width_disclaimer">Android no tiene densidad por app de forma nativa. Esto funciona cambiando la densidad de pantalla mientras la app elegida está en primer plano, así que puede haber un parpadeo breve o un reinicio de la app al cambiar.</string>
     <string name="per_app_width_status_active">Ancho por app activo para %1$d app(s)</string>

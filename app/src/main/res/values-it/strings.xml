@@ -1074,7 +1074,6 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
         <item quantity="other">%1$d impostazioni</item>
     </plurals>
     <string name="per_app_width">Larghezza per app</string>
-    <string name="per_app_width_button">Imposta larghezza per app</string>
     <string name="per_app_width_desc">Scegli una larghezza minima in dp per le singole app, lo stesso valore della schermata Larghezza minima. Viene applicata automaticamente all\'apertura e ripristinata quando esci.</string>
     <string name="per_app_width_disclaimer">Android non ha una densità per app nativa. Questa funzione cambia la densità dello schermo mentre l\'app scelta è in primo piano, quindi al passaggio possono verificarsi un breve sfarfallio o il riavvio dell\'app.</string>
     <string name="per_app_width_status_active">Larghezza per app attiva per %1$d app</string>

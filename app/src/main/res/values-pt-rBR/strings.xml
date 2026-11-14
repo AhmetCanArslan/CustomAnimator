@@ -1054,7 +1054,6 @@ Duração do Animador: %3$.2f</string>
         <item quantity="other">%1$d configurações</item>
     </plurals>
     <string name="per_app_width">Largura por app</string>
-    <string name="per_app_width_button">Definir largura por app</string>
     <string name="per_app_width_desc">Escolha uma largura mínima em dp para cada app, o mesmo valor da tela de largura mínima. Ela é aplicada automaticamente ao abrir o app e revertida ao sair.</string>
     <string name="per_app_width_disclaimer">O Android não tem densidade por app de forma nativa. Isso funciona trocando a densidade da tela enquanto o app escolhido está em primeiro plano, então pode ocorrer uma piscada rápida ou o reinício do app na troca.</string>
     <string name="per_app_width_status_active">Largura por app ativa para %1$d app(s)</string>

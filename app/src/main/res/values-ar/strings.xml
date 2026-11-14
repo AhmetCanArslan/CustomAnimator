@@ -1112,7 +1112,6 @@
         <item quantity="other">%1$d إعداد</item>
     </plurals>
     <string name="per_app_width">العرض لكل تطبيق</string>
-    <string name="per_app_width_button">ضبط أصغر عرض لكل تطبيق</string>
     <string name="per_app_width_desc">اختر أصغر عرض بوحدة dp لكل تطبيق على حدة، بنفس القيمة الموجودة في شاشة أصغر عرض. يُطبَّق تلقائيًا عند فتح التطبيق ويُلغى عند مغادرته.</string>
     <string name="per_app_width_disclaimer">لا توجد كثافة أصلية لكل تطبيق في أندرويد. يعمل هذا بتبديل كثافة الشاشة أثناء وجود التطبيق المحدد في الواجهة الأمامية، لذلك قد يحدث وميض قصير أو إعادة تشغيل للتطبيق عند التبديل.</string>
     <string name="per_app_width_status_active">العرض لكل تطبيق نشط لـ %1$d تطبيق</string>

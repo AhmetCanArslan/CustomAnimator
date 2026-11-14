@@ -44,7 +44,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.VideogameAsset
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material3.*
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.*
@@ -116,6 +115,7 @@ import com.arslan.customanimator.ui.components.ScreenTopBar
 import com.arslan.customanimator.ui.components.AppCard
 import com.arslan.customanimator.ui.components.ScaleSlider
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.AppShortcut
 import com.arslan.customanimator.ui.components.clearFocusOnTapOutside
 
 class MainActivity : ComponentActivity() {
@@ -1238,38 +1238,13 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
             }
 
             item {
-                Card(
-                    shape = AppShapes.card,
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-                    onClick = { currentScreen = HomeScreen.PER_APP_WIDTH },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(R.string.per_app_width),
-                                style = MaterialTheme.typography.titleMedium
-                            )
-                            Text(
-                                text = stringResource(R.string.per_app_width_desc),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                        FilledTonalIconButton(onClick = { currentScreen = HomeScreen.PER_APP_WIDTH }, shapes = IconButtonDefaults.shapes()) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                contentDescription = stringResource(R.string.per_app_width_button)
-                            )
-                        }
-                    }
+                AppCard(contentPadding = 0.dp) {
+                    NavigationRow(
+                        icon = Icons.Filled.AppShortcut,
+                        title = stringResource(R.string.per_app_width),
+                        description = stringResource(R.string.per_app_width_desc),
+                        onClick = { currentScreen = HomeScreen.PER_APP_WIDTH }
+                    )
                 }
             }
 
