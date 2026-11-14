@@ -286,19 +286,7 @@ fun BatteryScreenContent(
 
         if (!policySupported) {
             item {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.errorContainer
-                    )
-                ) {
-                    Text(
-                        text = stringResource(R.string.bt_requires_android10, Build.VERSION.RELEASE),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onErrorContainer,
-                        modifier = Modifier.padding(16.dp)
-                    )
-                }
+                UnsupportedCard(stringResource(R.string.bt_requires_android10, Build.VERSION.RELEASE))
             }
         }
 
