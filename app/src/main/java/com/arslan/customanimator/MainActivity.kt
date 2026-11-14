@@ -1226,11 +1226,7 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
                                 modifier = Modifier.heightIn(min = 56.dp),
                                 shapes = ButtonDefaults.shapes()
                             ) {
-                                Text(
-                                    stringResource(R.string.apply_settings),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    maxLines = 1
-                                )
+                                Text(stringResource(R.string.apply_settings), maxLines = 1)
                             }
                         }
                     }
@@ -1333,10 +1329,9 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
                                     }
                                 },
                                 enabled = !isApplyingSettings,
-                                modifier = Modifier.heightIn(min = 42.dp),
                                 shapes = ButtonDefaults.shapes()
                             ) {
-                                Text(stringResource(R.string.load), style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                                Text(stringResource(R.string.load), maxLines = 1)
                             }
                         }
                     }
@@ -1583,7 +1578,6 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
                             ) {
                                 Text(
                                     stringResource(R.string.apply_settings),
-                                    style = MaterialTheme.typography.titleSmall,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
@@ -1756,12 +1750,10 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
                                             }
                                         },
                                         enabled = !isApplyingSettings,
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .heightIn(min = 42.dp),
+                                        modifier = Modifier.fillMaxWidth(),
                                         shapes = ButtonDefaults.shapes()
                                     ) {
-                                        Text(stringResource(R.string.load), style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                                        Text(stringResource(R.string.load), maxLines = 1)
                                     }
                                 }
                             }
