@@ -365,14 +365,12 @@ private fun ActionCard(
             Button(
                 onClick = onClick,
                 enabled = enabled,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 52.dp),
+                modifier = Modifier.fillMaxWidth(),
                 shapes = ButtonDefaults.shapes()
             ) {
                 if (busy) {
                     CircularProgressIndicator(
-                        modifier = Modifier.size(20.dp),
+                        modifier = Modifier.size(ButtonDefaults.IconSize),
                         strokeWidth = 2.dp,
                         color = MaterialTheme.colorScheme.onPrimary
                     )
@@ -380,11 +378,11 @@ private fun ActionCard(
                     Icon(
                         imageVector = if (locked) Icons.Filled.Lock else icon,
                         contentDescription = null,
-                        modifier = Modifier.size(20.dp)
+                        modifier = Modifier.size(ButtonDefaults.IconSize)
                     )
                 }
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(buttonLabel, style = MaterialTheme.typography.titleSmall)
+                Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
+                Text(buttonLabel)
             }
         }
     }
@@ -501,21 +499,16 @@ private fun BoosterTerminalScreen(onClose: () -> Unit) {
                     runJob?.cancel()
                     onClose()
                 },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 56.dp),
+                modifier = Modifier.fillMaxWidth(),
                 shapes = ButtonDefaults.shapes()
             ) {
                 Icon(
                     imageVector = Icons.Filled.Close,
                     contentDescription = null,
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(ButtonDefaults.IconSize)
                 )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    stringResource(if (isRunning) R.string.boost_cancel else R.string.close),
-                    style = MaterialTheme.typography.titleSmall
-                )
+                Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
+                Text(stringResource(if (isRunning) R.string.boost_cancel else R.string.close))
             }
         }
     }
