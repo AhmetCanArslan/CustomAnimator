@@ -1513,25 +1513,21 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
                             )
                         }
 
-                        Spacer(modifier = Modifier.height(20.dp))
+                        Spacer(modifier = Modifier.height(16.dp))
                         Button(
                             onClick = { applySelectedAnimationScales() },
                             enabled = !isApplyingSettings,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(min = ButtonDefaults.MediumContainerHeight),
-                            contentPadding = ButtonDefaults.MediumContentPadding,
+                            modifier = Modifier.fillMaxWidth(),
                             shapes = ButtonDefaults.shapes()
                         ) {
                             Icon(
                                 imageVector = Icons.Filled.Check,
                                 contentDescription = null,
-                                modifier = Modifier.size(ButtonDefaults.MediumIconSize)
+                                modifier = Modifier.size(ButtonDefaults.IconSize)
                             )
-                            Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
+                            Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
                             Text(
                                 stringResource(R.string.apply_settings),
-                                style = MaterialTheme.typography.titleMedium,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )

@@ -299,8 +299,8 @@ fun ScaleSlider(
             ) {
                 Text(
                     text = String.format(Locale.US, "%.2f×", value),
-                    style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp)
+                    style = MaterialTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"),
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 2.dp)
                 )
             }
         }
