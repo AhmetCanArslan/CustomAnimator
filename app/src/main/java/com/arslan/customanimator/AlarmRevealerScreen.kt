@@ -80,7 +80,7 @@ fun AlarmRevealerScreen(
             state = listState,
             modifier = Modifier.fillMaxSize(),
             contentPadding = screenContentPadding(paddingValues),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             if (!hasShizukuPermission) {
                 item {

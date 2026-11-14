@@ -132,7 +132,7 @@ fun SetupGuideScreen(
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
             contentPadding = screenContentPadding(padding)
         ) {
             item { SetupStatusCard(stage = stage) }

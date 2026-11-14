@@ -190,7 +190,7 @@ fun SystemColorsScreen(
             state = listState,
             modifier = Modifier.fillMaxSize(),
             contentPadding = screenContentPadding(paddingValues),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             if (!SystemColorsManager.isSupported()) {
                 item { UnsupportedCard(stringResource(R.string.system_colors_unsupported)) }

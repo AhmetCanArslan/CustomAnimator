@@ -174,7 +174,7 @@ private fun IconChangerEditor(
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item { DevSectionTitle(stringResource(R.string.icon_changer_app_section)) }
 
