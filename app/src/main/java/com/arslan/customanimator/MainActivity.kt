@@ -13,6 +13,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
@@ -1440,7 +1441,7 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
                             ) {
                                 Text(
                                     text = stringResource(R.string.animation_scale_slider),
-                                    style = MaterialTheme.typography.labelLarge,
+                                    style = MaterialTheme.typography.titleMedium,
                                     color = MaterialTheme.colorScheme.primary
                                 )
                                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1562,7 +1563,7 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
                             ) {
                                 Text(
                                     text = stringResource(R.string.animation_header),
-                                    style = MaterialTheme.typography.labelLarge,
+                                    style = MaterialTheme.typography.titleMedium,
                                     color = MaterialTheme.colorScheme.primary
                                 )
                                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -2747,7 +2748,6 @@ private fun ModeDropdownChip(
 ) {
     Box(modifier = modifier) {
         Surface(
-            onClick = { onExpandedChange(true) },
             shape = AppShapes.card,
             color = MaterialTheme.colorScheme.surfaceContainer,
             modifier = Modifier.fillMaxWidth()
@@ -2755,7 +2755,8 @@ private fun ModeDropdownChip(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                    .clickable { onExpandedChange(true) }
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
