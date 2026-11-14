@@ -1088,8 +1088,8 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
             state = widthTabListState,
             modifier = Modifier
                 .fillMaxSize()
-            verticalArrangement = Arrangement.spacedBy(16.dp)
                 .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             if (!hasWriteSecureSettings) {
                 item {
@@ -1393,8 +1393,8 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
             state = animationTabListState,
             modifier = Modifier
                 .fillMaxSize()
-            verticalArrangement = Arrangement.spacedBy(16.dp)
                 .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             if (!hasWriteSecureSettings) {
                 item {
