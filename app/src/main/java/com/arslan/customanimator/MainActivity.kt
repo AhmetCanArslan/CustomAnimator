@@ -445,6 +445,7 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
     val optimizerTabListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     val animationTabListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     val widthTabListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
+    val settingsListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     var terminalCommand by rememberSaveable(stateSaver = TextFieldValue.Saver) {
         mutableStateOf(TextFieldValue(""))
     }
@@ -693,7 +694,8 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
     if (targetScreen == HomeScreen.SETTINGS) {
         SettingsScreen(
             onBack = { currentScreen = HomeScreen.MAIN },
-            onNavigateToPermissions = { openRemembering(HomeScreen.PERMISSIONS) }
+            onNavigateToPermissions = { openRemembering(HomeScreen.PERMISSIONS) },
+            listState = settingsListState
         )
     } else if (targetScreen == HomeScreen.PROFILES) {
         ProfilesScreen(

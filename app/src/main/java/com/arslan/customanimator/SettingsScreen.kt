@@ -9,8 +9,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -87,7 +88,8 @@ fun SettingsScreen(
     isShizukuAvailable: Boolean = LocalShizukuAvailable.current,
     hasShizukuPermission: Boolean = LocalShizukuPermission.current,
     hasWriteSecureSettings: Boolean = LocalWriteSecureSettings.current,
-    onNavigateToPermissions: () -> Unit
+    onNavigateToPermissions: () -> Unit,
+    listState: LazyListState = rememberLazyListState()
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
@@ -159,167 +161,180 @@ fun SettingsScreen(
             )
         }
     ) { paddingValues ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(screenContentPadding(paddingValues, top = 0.dp, bottom = 0.dp)),
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = screenContentPadding(paddingValues, top = 0.dp, bottom = 0.dp),
             verticalArrangement = Arrangement.spacedBy(24.dp)
         ) {
-            Spacer(modifier = Modifier.height(4.dp))
+            item(key = "top_spacer") {
+                Spacer(modifier = Modifier.height(4.dp))
+            }
 
-            SettingsSection(title = stringResource(R.string.section_more_apps)) {
-                MORE_APPS.forEachIndexed { index, app ->
-                    if (index > 0) SettingDivider()
-                    MoreAppRow(app)
+            item(key = "more_apps") {
+                SettingsSection(title = stringResource(R.string.section_more_apps)) {
+                    MORE_APPS.forEachIndexed { index, app ->
+                        if (index > 0) SettingDivider()
+                        MoreAppRow(app)
+                    }
                 }
             }
 
-            SettingsSection(title = stringResource(R.string.settings_appearance)) {
-                ThemeModeSelector()
+            item(key = "appearance") {
+                SettingsSection(title = stringResource(R.string.settings_appearance)) {
+                    ThemeModeSelector()
+                }
             }
 
-            SettingsSection(title = stringResource(R.string.settings_backup)) {
-                ActionSettingRow(
-                    icon = Icons.Filled.Save,
-                    title = stringResource(R.string.backup_app_data),
-                    description = stringResource(R.string.backup_app_data_desc),
-                    onClick = {
-                        backupLauncher.launch(BackupManager.suggestedFileName())
-                    }
-                )
-                SettingDivider()
-                ActionSettingRow(
-                    icon = Icons.Filled.Restore,
-                    title = stringResource(R.string.restore_app_data),
-                    description = stringResource(R.string.restore_app_data_desc),
-                    onClick = { restoreLauncher.launch(arrayOf("application/json", "text/plain", "*/*")) }
-                )
-                SettingDivider()
-                ActionSettingRow(
-                    icon = Icons.Filled.SettingsBackupRestore,
-                    title = stringResource(R.string.revert_everything),
-                    description = if (canRevert) {
-                        stringResource(R.string.revert_everything_desc)
-                    } else {
-                        stringResource(R.string.developer_needs_shizuku)
-                    },
-                    descriptionColor = MaterialTheme.colorScheme.error,
-                    onClick = {
-                        if (canRevert) {
-                            showRevertConfirm = true
-                        } else {
-                            openSetup()
+            item(key = "backup") {
+                SettingsSection(title = stringResource(R.string.settings_backup)) {
+                    ActionSettingRow(
+                        icon = Icons.Filled.Save,
+                        title = stringResource(R.string.backup_app_data),
+                        description = stringResource(R.string.backup_app_data_desc),
+                        onClick = {
+                            backupLauncher.launch(BackupManager.suggestedFileName())
                         }
-                    }
-                )
-            }
-
-            SettingsSection(title = stringResource(R.string.settings_premium)) {
-                if (BuildConfig.DEBUG) DebugPremiumRow(isPremium)
-                if (isPremium) {
-                    ActionSettingRow(
-                        icon = Icons.Filled.CheckCircle,
-                        title = stringResource(R.string.settings_premium),
-                        description = stringResource(R.string.premium_owned),
-                        descriptionColor = LocalExtendedColors.current.success,
-                        onClick = {}
-                    )
-                } else {
-                    ActionSettingRow(
-                        icon = Icons.Filled.WorkspacePremium,
-                        title = stringResource(R.string.settings_premium),
-                        description = premiumPrice?.let {
-                            stringResource(R.string.premium_desc_price, it)
-                        } ?: stringResource(R.string.premium_desc),
-                        onClick = { PremiumPaywall.show(null) }
                     )
                     SettingDivider()
                     ActionSettingRow(
-                        icon = Icons.Filled.ShoppingCart,
-                        title = stringResource(R.string.premium_restore),
-                        description = stringResource(R.string.premium_restore_desc),
+                        icon = Icons.Filled.Restore,
+                        title = stringResource(R.string.restore_app_data),
+                        description = stringResource(R.string.restore_app_data_desc),
+                        onClick = { restoreLauncher.launch(arrayOf("application/json", "text/plain", "*/*")) }
+                    )
+                    SettingDivider()
+                    ActionSettingRow(
+                        icon = Icons.Filled.SettingsBackupRestore,
+                        title = stringResource(R.string.revert_everything),
+                        description = if (canRevert) {
+                            stringResource(R.string.revert_everything_desc)
+                        } else {
+                            stringResource(R.string.developer_needs_shizuku)
+                        },
+                        descriptionColor = MaterialTheme.colorScheme.error,
                         onClick = {
-                            if (isRestoring) return@ActionSettingRow
-                            isRestoring = true
-                            restorePurchases { owned ->
-                                isRestoring = false
-                                toast(
-                                    if (owned) R.string.premium_restored
-                                    else R.string.premium_nothing_to_restore
-                                )
+                            if (canRevert) {
+                                showRevertConfirm = true
+                            } else {
+                                openSetup()
                             }
                         }
                     )
                 }
             }
 
-            SettingsSection(title = stringResource(R.string.settings_about)) {
-                val contactSubject = stringResource(R.string.contact_developer_subject)
-                ActionSettingRow(
-                    icon = Icons.Filled.Email,
-                    title = stringResource(R.string.contact_developer),
-                    description = stringResource(R.string.contact_developer_desc),
-                    onClick = {
-                        val intent = Intent(Intent.ACTION_SENDTO).apply {
-                            data = Uri.parse("mailto:${DEVELOPER_EMAIL}")
-                            putExtra(Intent.EXTRA_SUBJECT, contactSubject)
-                        }
-                        try {
-                            context.startActivity(intent)
-                        } catch (e: android.content.ActivityNotFoundException) {
-                            toast(R.string.contact_developer_no_app)
-                        }
-                    }
-                )
-                SettingDivider()
-                ActionSettingRow(
-                    icon = Icons.Filled.NewReleases,
-                    title = stringResource(R.string.changelog_title),
-                    description = stringResource(R.string.changelog_version, BuildConfig.VERSION_NAME),
-                    trailingIcon = Icons.Filled.ChevronRight,
-                    onClick = { changelog = ChangelogManager.readAll(context) }
-                )
-                SettingDivider()
-                ActionSettingRow(
-                    icon = Icons.Filled.Security,
-                    title = stringResource(R.string.permissions_title),
-                    description = if (hasWriteSecureSettings)
-                        stringResource(R.string.settings_permission_status_granted)
-                    else
-                        stringResource(R.string.settings_permission_status_not_granted),
-                    descriptionColor = if (hasWriteSecureSettings)
-                        LocalExtendedColors.current.success
-                    else
-                        MaterialTheme.colorScheme.error,
-                    trailingIcon = Icons.Filled.ChevronRight,
-                    onClick = onNavigateToPermissions
-                )
-                SettingDivider()
-                ActionSettingRow(
-                    icon = Icons.AutoMirrored.Filled.HelpOutline,
-                    title = stringResource(R.string.setup_open),
-                    description = stringResource(R.string.setup_open_desc),
-                    trailingIcon = Icons.Filled.ChevronRight,
-                    onClick = openSetup
-                )
-                SettingDivider()
-                ActionSettingRow(
-                    icon = Icons.Filled.PrivacyTip,
-                    title = stringResource(R.string.settings_privacy_policy),
-                    description = stringResource(R.string.settings_privacy_policy_desc),
-                    onClick = {
-                        context.startActivity(
-                            Intent(
-                                Intent.ACTION_VIEW,
-                                Uri.parse(PRIVACY_POLICY_URL)
-                            )
+            item(key = "premium") {
+                SettingsSection(title = stringResource(R.string.settings_premium)) {
+                    if (BuildConfig.DEBUG) DebugPremiumRow(isPremium)
+                    if (isPremium) {
+                        ActionSettingRow(
+                            icon = Icons.Filled.CheckCircle,
+                            title = stringResource(R.string.settings_premium),
+                            description = stringResource(R.string.premium_owned),
+                            descriptionColor = LocalExtendedColors.current.success,
+                            onClick = {}
+                        )
+                    } else {
+                        ActionSettingRow(
+                            icon = Icons.Filled.WorkspacePremium,
+                            title = stringResource(R.string.settings_premium),
+                            description = premiumPrice?.let {
+                                stringResource(R.string.premium_desc_price, it)
+                            } ?: stringResource(R.string.premium_desc),
+                            onClick = { PremiumPaywall.show(null) }
+                        )
+                        SettingDivider()
+                        ActionSettingRow(
+                            icon = Icons.Filled.ShoppingCart,
+                            title = stringResource(R.string.premium_restore),
+                            description = stringResource(R.string.premium_restore_desc),
+                            onClick = {
+                                if (isRestoring) return@ActionSettingRow
+                                isRestoring = true
+                                restorePurchases { owned ->
+                                    isRestoring = false
+                                    toast(
+                                        if (owned) R.string.premium_restored
+                                        else R.string.premium_nothing_to_restore
+                                    )
+                                }
+                            }
                         )
                     }
-                )
+                }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            item(key = "about") {
+                SettingsSection(title = stringResource(R.string.settings_about)) {
+                    val contactSubject = stringResource(R.string.contact_developer_subject)
+                    ActionSettingRow(
+                        icon = Icons.Filled.Email,
+                        title = stringResource(R.string.contact_developer),
+                        description = stringResource(R.string.contact_developer_desc),
+                        onClick = {
+                            val intent = Intent(Intent.ACTION_SENDTO).apply {
+                                data = Uri.parse("mailto:${DEVELOPER_EMAIL}")
+                                putExtra(Intent.EXTRA_SUBJECT, contactSubject)
+                            }
+                            try {
+                                context.startActivity(intent)
+                            } catch (e: android.content.ActivityNotFoundException) {
+                                toast(R.string.contact_developer_no_app)
+                            }
+                        }
+                    )
+                    SettingDivider()
+                    ActionSettingRow(
+                        icon = Icons.Filled.NewReleases,
+                        title = stringResource(R.string.changelog_title),
+                        description = stringResource(R.string.changelog_version, BuildConfig.VERSION_NAME),
+                        trailingIcon = Icons.Filled.ChevronRight,
+                        onClick = { changelog = ChangelogManager.readAll(context) }
+                    )
+                    SettingDivider()
+                    ActionSettingRow(
+                        icon = Icons.Filled.Security,
+                        title = stringResource(R.string.permissions_title),
+                        description = if (hasWriteSecureSettings)
+                            stringResource(R.string.settings_permission_status_granted)
+                        else
+                            stringResource(R.string.settings_permission_status_not_granted),
+                        descriptionColor = if (hasWriteSecureSettings)
+                            LocalExtendedColors.current.success
+                        else
+                            MaterialTheme.colorScheme.error,
+                        trailingIcon = Icons.Filled.ChevronRight,
+                        onClick = onNavigateToPermissions
+                    )
+                    SettingDivider()
+                    ActionSettingRow(
+                        icon = Icons.AutoMirrored.Filled.HelpOutline,
+                        title = stringResource(R.string.setup_open),
+                        description = stringResource(R.string.setup_open_desc),
+                        trailingIcon = Icons.Filled.ChevronRight,
+                        onClick = openSetup
+                    )
+                    SettingDivider()
+                    ActionSettingRow(
+                        icon = Icons.Filled.PrivacyTip,
+                        title = stringResource(R.string.settings_privacy_policy),
+                        description = stringResource(R.string.settings_privacy_policy_desc),
+                        onClick = {
+                            context.startActivity(
+                                Intent(
+                                    Intent.ACTION_VIEW,
+                                    Uri.parse(PRIVACY_POLICY_URL)
+                                )
+                            )
+                        }
+                    )
+                }
+            }
+
+            item(key = "bottom_spacer") {
+                Spacer(modifier = Modifier.height(16.dp))
+            }
         }
     }
 
