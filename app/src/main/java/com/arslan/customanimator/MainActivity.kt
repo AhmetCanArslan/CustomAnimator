@@ -1249,13 +1249,7 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
             }
 
             if (allWidthPresets.isNotEmpty()) {
-                item {
-                    Text(
-                        text = stringResource(R.string.width_presets),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                }
+                item { LabelSectionTitle(stringResource(R.string.width_presets)) }
             }
 
             if (allWidthPresets.isNotEmpty()) {
@@ -1635,13 +1629,7 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
             }
             
             if (allPresets.isNotEmpty()) {
-                item {
-                    Text(
-                        text = stringResource(R.string.saved_presets),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                }
+                item { LabelSectionTitle(stringResource(R.string.saved_presets)) }
             }
             
             if (allPresets.isNotEmpty()) {
