@@ -191,9 +191,9 @@ fun TerminalScreenContent(
                     Icon(
                         imageVector = Icons.Default.Add,
                         contentDescription = null,
-                        modifier = Modifier.size(18.dp)
+                        modifier = Modifier.size(ButtonDefaults.IconSize)
                     )
-                    Spacer(Modifier.width(4.dp))
+                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                     Text(stringResource(R.string.terminal_save_current))
                 }
             }
@@ -203,7 +203,7 @@ fun TerminalScreenContent(
             item {
                 Text(
                     text = stringResource(R.string.terminal_no_presets),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
