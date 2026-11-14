@@ -112,6 +112,23 @@ fun DeveloperScreenContent(
         }
     }
 
+    val wirelessDebuggingRow: @Composable () -> Unit = {
+        ToggleRow(
+            icon = Icons.Filled.WifiTethering,
+            title = stringResource(R.string.wireless_debugging),
+            description = stringResource(R.string.wireless_debugging_desc),
+            checked = adbWifiEnabled,
+            enabled = secureToggleEnabled,
+            onCheckedChange = { newValue ->
+                applyToggle(
+                    newValue,
+                    { adbWifiEnabled = it },
+                    { DeveloperOptionsManager.setAdbWifiEnabled(context, contentResolver, newValue) }
+                )
+            }
+        )
+    }
+
     Box(modifier = modifier.fillMaxSize()) {
         LazyColumn(
             state = listState,
@@ -168,24 +185,8 @@ fun DeveloperScreenContent(
                             )
                         }
                     )
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                        HorizontalDivider(modifier = Modifier.padding(start = 16.dp))
-                        ToggleRow(
-                            icon = Icons.Filled.WifiTethering,
-                            title = stringResource(R.string.wireless_debugging),
-                            description = stringResource(R.string.wireless_debugging_desc),
-                            checked = adbWifiEnabled,
-                            enabled = secureToggleEnabled,
-                            onCheckedChange = { newValue ->
-                                applyToggle(
-                                    newValue,
-                                    { adbWifiEnabled = it },
-                                    { DeveloperOptionsManager.setAdbWifiEnabled(context, contentResolver, newValue) }
-                                )
-                            }
-                        )
-                    }
                 },
+                *listOfNotNull(wirelessDebuggingRow.takeIf { Build.VERSION.SDK_INT >= Build.VERSION_CODES.R }).toTypedArray(),
                 {
                     ToggleRow(
                         icon = Icons.Filled.SensorsOff,
@@ -323,7 +324,6 @@ fun DeveloperScreenContent(
                     )
                     InfoNote(text = stringResource(R.string.developer_tiles_restart_note), dismissKey = "developer_tiles_restart")
                 }
-            
             )
 
             item {
