@@ -638,9 +638,9 @@ private fun CommandBox(command: String) {
                 Icon(
                     imageVector = Icons.Filled.ContentCopy,
                     contentDescription = null,
-                    modifier = Modifier.size(16.dp)
+                    modifier = Modifier.size(ButtonDefaults.IconSize)
                 )
-                Spacer(Modifier.width(6.dp))
+                Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                 Text(stringResource(R.string.pn_copy))
             }
         }
@@ -658,9 +658,9 @@ private fun HelpFooter() {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.OpenInNew,
                 contentDescription = null,
-                modifier = Modifier.size(16.dp)
+                modifier = Modifier.size(ButtonDefaults.IconSize)
             )
-            Spacer(Modifier.width(6.dp))
+            Spacer(Modifier.width(ButtonDefaults.IconSpacing))
             Text(stringResource(R.string.setup_open_official_guide))
         }
     }

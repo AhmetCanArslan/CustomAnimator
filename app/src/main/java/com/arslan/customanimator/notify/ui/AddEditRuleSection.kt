@@ -800,9 +800,9 @@ fun AddEditRuleSection(
                                         Icon(
                                             Icons.Default.Add,
                                             contentDescription = null,
-                                            modifier = Modifier.size(18.dp)
+                                            modifier = Modifier.size(ButtonDefaults.IconSize)
                                         )
-                                        Spacer(modifier = Modifier.width(4.dp))
+                                        Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
                                         Text(stringResource(R.string.pn_create_custom_pattern))
                                     }
                                 }

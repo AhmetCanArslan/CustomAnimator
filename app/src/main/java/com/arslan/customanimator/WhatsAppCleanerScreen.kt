@@ -335,8 +335,8 @@ private fun SummaryCard(
                 modifier = Modifier.fillMaxWidth(),
                 shapes = ButtonDefaults.shapes()
             ) {
-                Icon(imageVector = Icons.Filled.FolderOpen, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(modifier = Modifier.width(8.dp))
+                Icon(imageVector = Icons.Filled.FolderOpen, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
                 Text(text = stringResource(R.string.whatsapp_cleaner_open_in_files))
             }
         }
@@ -489,17 +489,16 @@ private fun DeleteButton(usage: WhatsAppMediaUsage, isCleaning: Boolean, onClick
         shapes = ButtonDefaults.shapes()
     ) {
         if (isCleaning) {
-            CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+            CircularProgressIndicator(modifier = Modifier.size(ButtonDefaults.IconSize), strokeWidth = 2.dp)
         } else {
-            Icon(imageVector = Icons.Filled.Delete, contentDescription = null, modifier = Modifier.size(20.dp))
+            Icon(imageVector = Icons.Filled.Delete, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
         }
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
         Text(
             text = stringResource(
                 R.string.whatsapp_cleaner_delete,
                 BoostStats.formatSize(LocalContext.current, usage.bytes)
-            ),
-            style = MaterialTheme.typography.titleSmall
+            )
         )
     }
 }

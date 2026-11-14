@@ -561,9 +561,9 @@ private fun ToggleTileDialog(
                     Icon(
                         painter = painterResource(TerminalTileIcons.resFor(iconKey)),
                         contentDescription = null,
-                        modifier = Modifier.size(18.dp)
+                        modifier = Modifier.size(ButtonDefaults.IconSize)
                     )
-                    Spacer(Modifier.width(8.dp))
+                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                     Text(stringResource(R.string.qs_tiles_pick_icon))
                 }
                 Spacer(Modifier.height(4.dp))

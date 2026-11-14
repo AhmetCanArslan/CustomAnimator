@@ -159,7 +159,7 @@ fun SoundTileScreen(
                             Icon(
                                 imageVector = Icons.Filled.Cast,
                                 contentDescription = stringResource(R.string.sound_tile_action_media_output),
-                                modifier = Modifier.size(18.dp)
+                                modifier = Modifier.size(ButtonDefaults.IconSize)
                             )
                         }
                     }

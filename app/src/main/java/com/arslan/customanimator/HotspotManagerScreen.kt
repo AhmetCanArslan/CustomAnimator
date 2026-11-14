@@ -823,8 +823,8 @@ private fun ClientRow(
         enabled = true,
         trailing = {
             TextButton(onClick = onAction, enabled = enabled, shapes = ButtonDefaults.shapes()) {
-                Icon(actionIcon, contentDescription = null)
-                Spacer(Modifier.width(6.dp))
+                Icon(actionIcon, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                 Text(actionLabel)
             }
         }

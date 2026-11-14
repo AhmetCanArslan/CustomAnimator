@@ -435,9 +435,9 @@ private fun DebloatSummaryCard(changedCount: Int, enabled: Boolean, onRestoreAll
                     Icon(
                         imageVector = Icons.Filled.Restore,
                         contentDescription = null,
-                        modifier = Modifier.size(18.dp)
+                        modifier = Modifier.size(ButtonDefaults.IconSize)
                     )
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
                     Text(stringResource(R.string.debloater_restore_all))
                 }
             }
@@ -769,9 +769,9 @@ private fun DebloatDetailBody(app: DebloatAppInfo, onExport: () -> Unit) {
             Icon(
                 imageVector = Icons.Filled.Save,
                 contentDescription = null,
-                modifier = Modifier.size(18.dp)
+                modifier = Modifier.size(ButtonDefaults.IconSize)
             )
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
             Text(stringResource(R.string.debloater_export_apk))
         }
         if (app.isProtected) {
