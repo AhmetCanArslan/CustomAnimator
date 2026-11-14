@@ -96,12 +96,10 @@ private fun PremiumPaywallSheet(reason: String?, onDismiss: () -> Unit) {
             Spacer(modifier = Modifier.height(12.dp))
             Button(
                 onClick = { startPremiumPurchase(context) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(56.dp),
+                modifier = Modifier.fillMaxWidth(),
                 shapes = ButtonDefaults.shapes()
             ) {
-                Text(text = buyLabel, style = MaterialTheme.typography.titleMedium)
+                Text(text = buyLabel)
             }
         }
     }

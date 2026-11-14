@@ -47,12 +47,10 @@ internal fun RestoreBackupSheet(
             Button(
                 onClick = { onRestore(selected) },
                 enabled = selected.isNotEmpty(),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(56.dp),
+                modifier = Modifier.fillMaxWidth(),
                 shapes = ButtonDefaults.shapes()
             ) {
-                Text(text = stringResource(R.string.restore_selected), style = MaterialTheme.typography.titleMedium)
+                Text(text = stringResource(R.string.restore_selected))
             }
         }
     }

@@ -171,9 +171,7 @@ fun OnboardingScreen(onFinished: () -> Unit) {
                             onClick = {
                                 scope.launch { pagerState.animateScrollToPage(pagerState.currentPage - 1) }
                             },
-                            modifier = Modifier
-                                .weight(1f)
-                                .heightIn(min = 52.dp),
+                            modifier = Modifier.weight(1f),
                             shapes = ButtonDefaults.shapes()
                         ) {
                             Text(stringResource(R.string.onboarding_back))
@@ -189,9 +187,7 @@ fun OnboardingScreen(onFinished: () -> Unit) {
                             }
                         },
                         enabled = !isLastPage || canFinish,
-                        modifier = Modifier
-                            .weight(if (pagerState.currentPage > 0) 1f else 2f)
-                            .heightIn(min = 52.dp),
+                        modifier = Modifier.weight(if (pagerState.currentPage > 0) 1f else 2f),
                         shapes = ButtonDefaults.shapes()
                     ) {
                         Text(

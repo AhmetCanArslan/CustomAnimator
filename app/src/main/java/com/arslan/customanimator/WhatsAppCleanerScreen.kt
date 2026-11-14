@@ -485,8 +485,7 @@ private fun DeleteButton(usage: WhatsAppMediaUsage, isCleaning: Boolean, onClick
         ),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp)
-            .heightIn(min = 52.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp),
         shapes = ButtonDefaults.shapes()
     ) {
         if (isCleaning) {

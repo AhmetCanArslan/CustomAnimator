@@ -390,13 +390,12 @@ private fun CompileActionButton(
         colors = ButtonDefaults.buttonColors(containerColor = containerColor, contentColor = contentColor),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp)
-            .heightIn(min = 52.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp),
         shapes = ButtonDefaults.shapes()
     ) {
-        Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(20.dp))
-        Spacer(modifier = Modifier.width(8.dp))
-        Text(text = label, style = MaterialTheme.typography.titleSmall)
+        Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+        Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
+        Text(text = label)
     }
 }
 
