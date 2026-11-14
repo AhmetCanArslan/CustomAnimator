@@ -387,16 +387,12 @@ private fun LockedReportCard() {
 
 @Composable
 private fun BatteryMetricsCard(title: String, rows: List<Pair<String, String>>) {
-    AppCard(contentPadding = 0.dp) {
-        Column(modifier = Modifier.padding(vertical = 8.dp)) {
-            Text(
-                text = title.uppercase(),
-                style = MaterialTheme.typography.labelMedium,
-                letterSpacing = 0.5.sp,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-            )
-            rows.forEach { (label, value) -> BatteryMetricRow(label, value) }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        LabelSectionTitle(title)
+        AppCard(contentPadding = 0.dp) {
+            Column(modifier = Modifier.padding(vertical = 8.dp)) {
+                rows.forEach { (label, value) -> BatteryMetricRow(label, value) }
+            }
         }
     }
 }

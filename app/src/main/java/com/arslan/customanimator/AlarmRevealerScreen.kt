@@ -18,7 +18,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.arslan.customanimator.utils.AlarmRevealer
 import com.arslan.customanimator.utils.AlarmSource
 import com.arslan.customanimator.utils.DeveloperOptionsManager
@@ -179,13 +178,7 @@ fun AlarmRevealerScreen(
 
             if (others.isNotEmpty()) {
                 item {
-                    Text(
-                        text = stringResource(R.string.alarm_other_scheduled).uppercase(),
-                        style = MaterialTheme.typography.labelMedium,
-                        letterSpacing = 0.5.sp,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.padding(start = 4.dp)
-                    )
+                    LabelSectionTitle(stringResource(R.string.alarm_other_scheduled))
                 }
                 items(others, key = { it.packageName }) { alarm ->
                     AppCard(contentPadding = 0.dp) {
