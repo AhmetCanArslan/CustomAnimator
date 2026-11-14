@@ -280,7 +280,6 @@ internal fun QuickActionRow(
         Button(onClick = onClick, enabled = enabled, shapes = ButtonDefaults.shapes()) {
             Text(
                 text = if (isRunning) stringResource(R.string.working) else stringResource(R.string.apply_settings),
-                style = MaterialTheme.typography.bodySmall,
                 maxLines = 1
             )
         }
@@ -422,7 +421,7 @@ internal fun ActionRow(
                 }
                 if (!stacked) {
                     Button(onClick = onClick, enabled = enabled, shapes = ButtonDefaults.shapes()) {
-                        Text(text = buttonLabel, style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                        Text(text = buttonLabel, maxLines = 1)
                     }
                 }
             }
@@ -433,7 +432,7 @@ internal fun ActionRow(
                     modifier = Modifier.align(Alignment.End),
                     shapes = ButtonDefaults.shapes()
                 ) {
-                    Text(text = buttonLabel, style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                    Text(text = buttonLabel, maxLines = 1)
                 }
             }
         }
