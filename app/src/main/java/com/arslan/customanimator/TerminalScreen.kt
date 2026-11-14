@@ -183,10 +183,7 @@ fun TerminalScreenContent(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = stringResource(R.string.terminal_presets),
-                    style = MaterialTheme.typography.titleMedium,
-                )
+                LabelSectionTitle(stringResource(R.string.terminal_presets))
                 TextButton(
                     onClick = { editingPreset = TerminalPreset(id = "", name = "", command = command.text.trim()) },
                     shapes = ButtonDefaults.shapes()
@@ -233,10 +230,7 @@ fun TerminalScreenContent(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = stringResource(R.string.terminal_output),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
+                    LabelSectionTitle(stringResource(R.string.terminal_output))
                     if (isRunning) {
                         Spacer(Modifier.width(8.dp))
                         CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
