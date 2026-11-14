@@ -76,6 +76,13 @@ object ButtonRemapperManager {
         return true
     }
 
+    fun reapplyCustomLongPress(context: Context): Boolean {
+        val resolver = context.contentResolver
+        val stillClaimed = getAction(context, ButtonTrigger.POWER_LONG_PRESS) != null && isAssistant(context, resolver)
+        if (!stillClaimed || getPowerLongPress(resolver) == PowerLongPress.ASSISTANT) return false
+        return writePowerLongPress(context, resolver, PowerLongPress.ASSISTANT)
+    }
+
     suspend fun performCustomLongPress(context: Context): Boolean =
         getAction(context, ButtonTrigger.POWER_LONG_PRESS)?.let { ShortcutMaker.launch(context, it) } ?: false
 

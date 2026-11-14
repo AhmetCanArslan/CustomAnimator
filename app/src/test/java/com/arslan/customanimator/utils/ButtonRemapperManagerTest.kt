@@ -118,6 +118,32 @@ class ButtonRemapperManagerTest {
     }
 
     @Test
+    fun customLongPressIsReappliedAfterTheSystemResetsItOnBoot() {
+        val resolver = context.contentResolver
+        storeAssistAction()
+        Settings.Secure.putString(resolver, "assistant", ownAssistant())
+        Settings.Global.putInt(resolver, "power_button_long_press", PowerLongPress.POWER_MENU.value)
+
+        assertTrue(ButtonRemapperManager.reapplyCustomLongPress(context))
+
+        assertEquals(PowerLongPress.ASSISTANT, ButtonRemapperManager.getPowerLongPress(resolver))
+        assertEquals(flashlight, ButtonRemapperManager.getCustomLongPress(context, resolver))
+        assertFalse(ButtonRemapperManager.reapplyCustomLongPress(context))
+    }
+
+    @Test
+    fun customLongPressIsNotReappliedOnceAnotherAssistantWasChosen() {
+        val resolver = context.contentResolver
+        storeAssistAction()
+        Settings.Secure.putString(resolver, "assistant", "com.example.assistant/.Main")
+        Settings.Global.putInt(resolver, "power_button_long_press", PowerLongPress.POWER_MENU.value)
+
+        assertFalse(ButtonRemapperManager.reapplyCustomLongPress(context))
+
+        assertEquals(PowerLongPress.POWER_MENU, ButtonRemapperManager.getPowerLongPress(resolver))
+    }
+
+    @Test
     fun unknownStoredActionTypeReadsAsNoAction() {
         remapperPrefs().edit()
             .putString("assist_action_type", "TELEPORT")

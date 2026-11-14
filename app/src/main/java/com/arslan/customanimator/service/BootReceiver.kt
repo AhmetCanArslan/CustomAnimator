@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.util.Log
+import com.arslan.customanimator.utils.ButtonRemapperManager
 import com.arslan.customanimator.utils.DeveloperOptionsManager
 import com.arslan.customanimator.utils.SettingsDatabaseManager
 import kotlin.concurrent.thread
@@ -39,6 +40,11 @@ class BootReceiver : BroadcastReceiver() {
                     DeveloperOptionsManager.reapplyHighVolumeWarning(context.applicationContext)
                 } catch (e: Exception) {
                     Log.e(TAG, "Failed to reapply high volume warning", e)
+                }
+                try {
+                    ButtonRemapperManager.reapplyCustomLongPress(context.applicationContext)
+                } catch (e: Exception) {
+                    Log.e(TAG, "Failed to reapply custom power long press", e)
                 }
                 try {
                     SettingsDatabaseManager.reapplyBootSettings(context.applicationContext)
