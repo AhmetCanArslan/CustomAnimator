@@ -443,6 +443,8 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
     val terminalTabListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     val batteryTabListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     val optimizerTabListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
+    val animationTabListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
+    val widthTabListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     var terminalCommand by rememberSaveable(stateSaver = TextFieldValue.Saver) {
         mutableStateOf(TextFieldValue(""))
     }
@@ -1085,6 +1087,7 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
         )
         } else if (targetTab == HomeTab.WIDTH) {
         LazyColumn(
+            state = widthTabListState,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(16.dp)
@@ -1396,6 +1399,7 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
         }
         } else {
         LazyColumn(
+            state = animationTabListState,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(16.dp)
