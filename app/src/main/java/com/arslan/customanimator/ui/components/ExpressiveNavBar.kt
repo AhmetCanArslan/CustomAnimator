@@ -87,7 +87,7 @@ fun ExpressiveTopNavBar(
         state = listState,
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = OUTER_PADDING, vertical = 4.dp),
+            .padding(horizontal = OUTER_PADDING, vertical = 2.dp),
         horizontalArrangement = Arrangement.spacedBy(CELL_SPACING),
         contentPadding = PaddingValues(horizontal = INNER_PADDING)
     ) {
@@ -132,7 +132,7 @@ private fun TopNavBarCell(
         label = "topNavCorner"
     )
     val horizontalPadding by animateDpAsState(
-        targetValue = if (selected) 20.dp else 14.dp,
+        targetValue = if (selected) 14.dp else 10.dp,
         animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
         label = "topNavPadding"
     )
@@ -147,9 +147,9 @@ private fun TopNavBarCell(
                 indication = LocalIndication.current,
                 onClick = onClick
             )
-            .padding(horizontal = horizontalPadding, vertical = 10.dp),
+            .padding(horizontal = horizontalPadding, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
+        horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         Icon(
             imageVector = item.icon,
@@ -159,7 +159,7 @@ private fun TopNavBarCell(
         )
         Text(
             text = item.label,
-            style = MaterialTheme.typography.labelLarge,
+            style = MaterialTheme.typography.labelMedium,
             color = content,
             maxLines = 1,
             softWrap = false,
@@ -176,8 +176,8 @@ private fun revealScrollDelta(start: Int, end: Int, item: LazyListItemInfo): Flo
     }
 }
 
-private val OUTER_PADDING = 12.dp
-private val INNER_PADDING = 6.dp
-private val CELL_SPACING = 8.dp
-private val ICON_SIZE = 22.dp
+private val OUTER_PADDING = 8.dp
+private val INNER_PADDING = 4.dp
+private val CELL_SPACING = 6.dp
+private val ICON_SIZE = 18.dp
 private const val SELECTED_CORNER_PERCENT = 32
