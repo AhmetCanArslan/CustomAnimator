@@ -532,9 +532,8 @@ private fun DeleteConfirmDialog(usage: WhatsAppMediaUsage, onConfirm: () -> Unit
             }
         },
         dismissButton = {
-            Button(
+            TextButton(
                 onClick = onDismiss,
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
                 shapes = ButtonDefaults.shapes()
             ) {
                 Text(stringResource(R.string.cancel))

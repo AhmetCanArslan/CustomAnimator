@@ -374,10 +374,9 @@ fun SettingsScreen(
                 }
             },
             dismissButton = {
-                Button(
+                TextButton(
                     enabled = !isReverting,
                     onClick = { showRevertConfirm = false },
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
                     shapes = ButtonDefaults.shapes()
                 ) {
                     Text(stringResource(R.string.cancel))

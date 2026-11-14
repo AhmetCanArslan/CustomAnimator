@@ -1987,11 +1987,8 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
                 }
             },
             dismissButton = {
-                Button(
+                TextButton(
                     onClick = { showPermissionDialog = false },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.secondary
-                    ),
                     shapes = ButtonDefaults.shapes()
                 ) {
                     Text(stringResource(R.string.close))
@@ -2017,14 +2014,11 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
                 }
             },
             dismissButton = {
-                Button(
+                TextButton(
                     onClick = {
                         showWriteSecureWidthConfirmDialog = false
                         showWriteSecureWidthUnsupportedDialog = true
                     },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.secondary
-                    ),
                     shapes = ButtonDefaults.shapes()
                 ) {
                     Text(stringResource(R.string.no))
@@ -2065,14 +2059,11 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
                 }
             },
             dismissButton = {
-                Button(
+                TextButton(
                     onClick = {
                         SettingsManager.markRateDialogLater(context)
                         showRateDialog = false
                     },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.secondary
-                    ),
                     shapes = ButtonDefaults.shapes()
                 ) {
                     Text(stringResource(R.string.rate_dialog_later))
@@ -2148,14 +2139,11 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
                 }
             },
             dismissButton = {
-                Button(
+                TextButton(
                     onClick = {
                         showPresetDialog = false
                         presetName = ""
                     },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.secondary
-                    ),
                     shapes = ButtonDefaults.shapes()
                 ) {
                     Text(stringResource(R.string.cancel))
@@ -2324,14 +2312,11 @@ fun AnimatorSelectorScreen(activity: MainActivity) {
                 }
             },
             dismissButton = {
-                Button(
+                TextButton(
                     onClick = {
                         showWidthPresetDialog = false
                         widthPresetName = ""
                     },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.secondary
-                    ),
                     shapes = ButtonDefaults.shapes()
                 ) {
                     Text(stringResource(R.string.cancel))
