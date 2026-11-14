@@ -5,7 +5,6 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -21,7 +20,6 @@ import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.Thermostat
 import androidx.compose.material.icons.filled.VideogameAsset
 import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -38,7 +36,6 @@ import androidx.compose.ui.unit.dp
 import com.arslan.customanimator.service.FpsOverlayService
 import com.arslan.customanimator.utils.FpsOverlayManager
 import com.arslan.customanimator.utils.SystemMeterMetric
-import com.arslan.customanimator.ui.components.AppCard
 
 internal fun metricIcon(metric: SystemMeterMetric): ImageVector = when (metric) {
     SystemMeterMetric.FPS -> Icons.Filled.Speed
@@ -126,15 +123,11 @@ fun SystemMeterScreenContent(
             state = listState,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(24.dp)
+                .padding(16.dp)
         ) {
-            item {
-                DevSectionTitle(stringResource(R.string.system_meter_overlay))
-            }
-
-            item {
-                AppCard(contentPadding = 0.dp) {
+            cardSection(
+                R.string.system_meter_overlay,
+                {
                     ToggleRow(
                         icon = Icons.Filled.Visibility,
                         title = stringResource(R.string.system_meter_enable),
@@ -171,42 +164,34 @@ fun SystemMeterScreenContent(
                         InfoNote(text = stringResource(R.string.fps_meter_hint), dismissKey = "fps_meter_hint")
                     }
                 }
-            }
+            )
 
-            item {
-                DevSectionTitle(stringResource(R.string.system_meter_metrics))
-            }
-
-            item {
-                AppCard(contentPadding = 0.dp) {
-                    androidx.compose.foundation.layout.Column {
-                        SystemMeterMetric.entries.forEachIndexed { index, metric ->
-                            if (index > 0) {
-                                HorizontalDivider(modifier = Modifier.padding(start = 16.dp))
-                            }
-                            ToggleRow(
-                                icon = metricIcon(metric),
-                                title = stringResource(metricTitle(metric)),
-                                description = stringResource(metricDesc(metric)),
-                                checked = metricStates[index],
-                                onCheckedChange = { newValue ->
-                                    if (!newValue && metricStates.count { it } <= 1) {
-                                        Toast.makeText(
-                                            context,
-                                            resources.getString(R.string.system_meter_need_metric),
-                                            Toast.LENGTH_SHORT
-                                        ).show()
-                                    } else {
-                                        metricStates[index] = newValue
-                                        FpsOverlayManager.setMetricEnabled(context, metric, newValue)
-                                        if (meterEnabled) FpsOverlayService.start(context)
-                                    }
+            cardSection(
+                R.string.system_meter_metrics,
+                *SystemMeterMetric.entries.mapIndexed { index, metric ->
+                    @Composable {
+                        ToggleRow(
+                            icon = metricIcon(metric),
+                            title = stringResource(metricTitle(metric)),
+                            description = stringResource(metricDesc(metric)),
+                            checked = metricStates[index],
+                            onCheckedChange = { newValue ->
+                                if (!newValue && metricStates.count { it } <= 1) {
+                                    Toast.makeText(
+                                        context,
+                                        resources.getString(R.string.system_meter_need_metric),
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                } else {
+                                    metricStates[index] = newValue
+                                    FpsOverlayManager.setMetricEnabled(context, metric, newValue)
+                                    if (meterEnabled) FpsOverlayService.start(context)
                                 }
-                            )
-                        }
+                            }
+                        )
                     }
-                }
-            }
+                }.toTypedArray()
+            )
         }
     }
 }
