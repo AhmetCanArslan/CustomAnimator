@@ -1,8 +1,6 @@
 package com.arslan.customanimator.notify.service
 
 import android.app.Notification
-import android.app.NotificationChannel
-import android.app.NotificationChannelGroup
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
@@ -33,6 +31,7 @@ import com.arslan.customanimator.notify.data.WidgetNotification
 import com.arslan.customanimator.notify.data.WidgetNotificationStore
 import com.arslan.customanimator.notify.widget.NotificationWidgetProvider
 import com.arslan.customanimator.utils.LiveUpdatesManager
+import com.arslan.customanimator.utils.NotificationChannels
 import com.arslan.customanimator.utils.OtpCopierManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -120,7 +119,7 @@ class NotifyListenerService : NotificationListenerService() {
 
         val shouldProcess = NotificationGate.shouldProcess(
             isServiceEnabled = isPrimeNotifyServiceEnabled(this),
-            isOwnServiceNotification = isOwnPackage && isPersistentChannel(sbn),
+            isOwnServiceNotification = isOwnPackage && isCanBeDisabledChannel(sbn),
         )
         if (!shouldProcess) return
 
@@ -153,8 +152,8 @@ class NotifyListenerService : NotificationListenerService() {
         cancelNotification(sbn.key)
     }
 
-    private fun isPersistentChannel(sbn: StatusBarNotification): Boolean =
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && sbn.notification.channelId == PERSISTENT_CHANNEL_ID
+    private fun isCanBeDisabledChannel(sbn: StatusBarNotification): Boolean =
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && sbn.notification.channelId == NotificationChannels.CAN_BE_DISABLED
 
     private fun runRules(posted: PostedNotification): List<MatchedRuleInfo> {
         val candidates = rulesManager.enabledRulesFor(posted.packageName)
@@ -303,34 +302,12 @@ class NotifyListenerService : NotificationListenerService() {
     }
 
     private fun startPersistentNotification() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            nm.createNotificationChannelGroup(
-                NotificationChannelGroup(
-                    PERSISTENT_CHANNEL_GROUP_ID,
-                    getString(R.string.pn_service_channel_group)
-                )
-            )
-            val channel = NotificationChannel(
-                PERSISTENT_CHANNEL_ID,
-                getString(R.string.pn_service_title),
-                NotificationManager.IMPORTANCE_MIN
-            ).apply {
-                description = getString(R.string.pn_notification_persistent_text)
-                group = PERSISTENT_CHANNEL_GROUP_ID
-                setShowBadge(false)
-                enableVibration(false)
-                enableLights(false)
-                setSound(null, null)
-                lockscreenVisibility = Notification.VISIBILITY_SECRET
-            }
-            nm.createNotificationChannel(channel)
-        }
+        NotificationChannels.ensure(this)
 
         val settingsIntent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS).apply {
                 putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
-                putExtra(Settings.EXTRA_CHANNEL_ID, PERSISTENT_CHANNEL_ID)
+                putExtra(Settings.EXTRA_CHANNEL_ID, NotificationChannels.CAN_BE_DISABLED)
             }
         } else {
             Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
@@ -344,7 +321,7 @@ class NotifyListenerService : NotificationListenerService() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        val notification = NotificationCompat.Builder(this, PERSISTENT_CHANNEL_ID)
+        val notification = NotificationCompat.Builder(this, NotificationChannels.CAN_BE_DISABLED)
             .setContentTitle(getString(R.string.pn_service_title))
             .setContentText(getString(R.string.pn_notification_persistent_text))
             .setStyle(
@@ -373,8 +350,6 @@ class NotifyListenerService : NotificationListenerService() {
     }
 
     companion object {
-        private const val PERSISTENT_CHANNEL_ID = "notify_listener_channel"
-        private const val PERSISTENT_CHANNEL_GROUP_ID = "notify_listener_service_group"
         private const val PERSISTENT_NOTIFICATION_ID = 4501
         private const val PURGE_INTERVAL_MS = 24 * 60 * 60 * 1000L
         private const val ONGOING_SNOOZE_MS = 7 * 24 * 60 * 60 * 1000L
