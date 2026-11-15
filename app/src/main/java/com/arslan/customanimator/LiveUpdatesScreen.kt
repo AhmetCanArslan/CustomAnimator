@@ -24,6 +24,7 @@ import com.arslan.customanimator.ui.components.ScreenTopBar
 import com.arslan.customanimator.ui.components.screenContentPadding
 import com.arslan.customanimator.ui.components.SectionHeader
 import com.arslan.customanimator.ui.components.ToggleRow
+import com.arslan.customanimator.utils.DeveloperOptionsManager
 import com.arslan.customanimator.utils.LiveUpdatesManager
 
 private enum class LiveUpdatesAppList { EXCLUDED, NAVIGATION }
@@ -81,6 +82,15 @@ fun LiveUpdatesScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+            }
+
+            if (DeveloperOptionsManager.isOneUi()) {
+                item {
+                    InfoNote(
+                        text = stringResource(R.string.live_updates_samsung_note),
+                        dismissKey = "live_updates_samsung"
+                    )
+                }
             }
 
             item {
