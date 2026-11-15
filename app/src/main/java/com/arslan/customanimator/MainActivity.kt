@@ -102,6 +102,7 @@ import com.arslan.customanimator.utils.LocalShizukuPermission
 import com.arslan.customanimator.utils.LocalWriteSecureSettings
 import com.arslan.customanimator.utils.ProvideShizukuState
 import com.arslan.customanimator.utils.ShizukuState
+import com.arslan.customanimator.utils.NotificationChannels
 import com.arslan.customanimator.utils.AppScreenShortcuts
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.compose.ui.res.stringResource
@@ -126,6 +127,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         if (savedInstanceState == null) readShortcutTarget(intent)
         initBilling(this)
+        NotificationChannels.ensure(this)
 
         syncBackgroundState()
 
