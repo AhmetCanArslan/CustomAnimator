@@ -512,6 +512,7 @@ Tagal ng Animator: %3$.2f</string>
     <string name="live_updates">Mga Live Update</string>
     <string name="live_updates_desc">Ipakita ang mga download, navigation at kinopyang code bilang live update sa status bar</string>
     <string name="live_updates_unsupported">Kailangan ng Live Updates ang Android 16 o mas bago.</string>
+    <string name="live_updates_samsung_note">Tandaan: sa mga Samsung (One UI) na device, lalabas lang ang mga live update sa status bar at Now Bar kapag in-on mo ang “Live notifications for all apps” sa Developer options.</string>
     <string name="live_updates_enable">I-convert ang mga notification</string>
     <string name="live_updates_enable_desc">Ginagaya ang mga tugmang notification bilang live update</string>
     <string name="live_updates_progress">Progreso</string>

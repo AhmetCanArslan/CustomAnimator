@@ -512,6 +512,7 @@ Duração do Animador: %3$.2f</string>
     <string name="live_updates">Atualizações ao vivo</string>
     <string name="live_updates_desc">Mostra downloads, navegação e códigos copiados como atualizações ao vivo na barra de status</string>
     <string name="live_updates_unsupported">As atualizações ao vivo exigem Android 16 ou mais recente.</string>
+    <string name="live_updates_samsung_note">Observação: em aparelhos Samsung (One UI), as atualizações ao vivo só aparecem na barra de status e na Now Bar depois que você ativa “Notificações ao vivo para todos os apps” nas Opções do desenvolvedor.</string>
     <string name="live_updates_enable">Converter notificações</string>
     <string name="live_updates_enable_desc">Espelha as notificações correspondentes como atualizações ao vivo</string>
     <string name="live_updates_progress">Progresso</string>

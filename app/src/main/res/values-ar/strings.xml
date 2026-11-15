@@ -107,6 +107,7 @@
     <string name="live_updates">التحديثات المباشرة</string>
     <string name="live_updates_desc">عرض التنزيلات والملاحة والرموز المنسوخة كتحديثات مباشرة في شريط الحالة</string>
     <string name="live_updates_unsupported">تتطلب التحديثات المباشرة Android 16 أو أحدث.</string>
+    <string name="live_updates_samsung_note">ملاحظة: على أجهزة Samsung (One UI)، لا تظهر التحديثات المباشرة في شريط الحالة وNow Bar إلا بعد تفعيل «الإشعارات المباشرة لجميع التطبيقات» في خيارات المطور.</string>
     <string name="live_updates_enable">تحويل الإشعارات</string>
     <string name="live_updates_enable_desc">يعكس الإشعارات المطابقة كتحديثات مباشرة</string>
     <string name="live_updates_progress">التقدم</string>

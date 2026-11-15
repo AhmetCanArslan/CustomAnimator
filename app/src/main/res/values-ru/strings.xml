@@ -512,6 +512,7 @@
     <string name="live_updates">Live-обновления</string>
     <string name="live_updates_desc">Показывать загрузки, навигацию и скопированные коды как live-обновления в строке состояния</string>
     <string name="live_updates_unsupported">Для live-обновлений нужен Android 16 или новее.</string>
+    <string name="live_updates_samsung_note">Примечание: на устройствах Samsung (One UI) live-обновления появляются в строке состояния и Now Bar только после включения «Live-уведомления для всех приложений» в параметрах разработчика.</string>
     <string name="live_updates_enable">Преобразовывать уведомления</string>
     <string name="live_updates_enable_desc">Дублирует подходящие уведомления как live-обновления</string>
     <string name="live_updates_progress">Прогресс</string>

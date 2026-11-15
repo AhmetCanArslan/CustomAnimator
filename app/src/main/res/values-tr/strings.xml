@@ -512,6 +512,7 @@ Animatör Süresi: %3$.2f</string>
     <string name="live_updates">Canlı Güncellemeler</string>
     <string name="live_updates_desc">İndirmeleri, navigasyonu ve kopyalanan kodları durum çubuğunda canlı güncelleme olarak göster</string>
     <string name="live_updates_unsupported">Canlı Güncellemeler Android 16 veya üstünü gerektirir.</string>
+    <string name="live_updates_samsung_note">Not: Samsung (One UI) cihazlarda canlı güncellemeler, Geliştirici seçeneklerinde “Tüm uygulamalar için canlı bildirimler” açılmadan durum çubuğunda ve Now Bar’da görünmez.</string>
     <string name="live_updates_enable">Bildirimleri dönüştür</string>
     <string name="live_updates_enable_desc">Eşleşen bildirimleri canlı güncelleme olarak yansıtır</string>
     <string name="live_updates_progress">İlerleme</string>

@@ -512,6 +512,7 @@ Durasi Animator: %3$.2f</string>
     <string name="live_updates">Pembaruan Langsung</string>
     <string name="live_updates_desc">Tampilkan unduhan, navigasi, dan kode yang disalin sebagai pembaruan langsung di bilah status</string>
     <string name="live_updates_unsupported">Pembaruan Langsung memerlukan Android 16 atau yang lebih baru.</string>
+    <string name="live_updates_samsung_note">Catatan: di perangkat Samsung (One UI), update langsung baru muncul di status bar dan Now Bar setelah Anda mengaktifkan “Notifikasi langsung untuk semua aplikasi” di Opsi pengembang.</string>
     <string name="live_updates_enable">Konversi notifikasi</string>
     <string name="live_updates_enable_desc">Mencerminkan notifikasi yang cocok sebagai pembaruan langsung</string>
     <string name="live_updates_progress">Progres</string>

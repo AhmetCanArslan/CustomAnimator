@@ -532,6 +532,7 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="live_updates">Aggiornamenti in tempo reale</string>
     <string name="live_updates_desc">Mostra download, navigazione e codici copiati come aggiornamenti in tempo reale nella barra di stato</string>
     <string name="live_updates_unsupported">Gli aggiornamenti in tempo reale richiedono Android 16 o versioni successive.</string>
+    <string name="live_updates_samsung_note">Nota: sui dispositivi Samsung (One UI) gli aggiornamenti live compaiono nella barra di stato e nella Now Bar solo dopo aver attivato “Notifiche live per tutte le app” nelle Opzioni sviluppatore.</string>
     <string name="live_updates_enable">Converti notifiche</string>
     <string name="live_updates_enable_desc">Replica le notifiche corrispondenti come aggiornamenti in tempo reale</string>
     <string name="live_updates_progress">Avanzamento</string>

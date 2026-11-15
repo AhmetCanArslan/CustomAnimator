@@ -115,6 +115,7 @@
     <string name="live_updates">Live Updates</string>
     <string name="live_updates_desc">Show downloads, navigation and copied codes as live updates in the status bar</string>
     <string name="live_updates_unsupported">Live Updates need Android 16 or newer.</string>
+    <string name="live_updates_samsung_note">Note: on Samsung (One UI) devices, live updates only appear in the status bar and Now Bar after you turn on “Live notifications for all apps” in Developer options.</string>
     <string name="live_updates_enable">Convert notifications</string>
     <string name="live_updates_enable_desc">Mirrors matching notifications as live updates</string>
     <string name="live_updates_progress">Progress</string>
