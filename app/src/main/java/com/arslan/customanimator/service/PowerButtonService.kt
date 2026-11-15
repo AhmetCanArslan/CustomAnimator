@@ -1,8 +1,6 @@
 package com.arslan.customanimator.service
 
 import android.app.Notification
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
 import android.content.BroadcastReceiver
@@ -25,6 +23,7 @@ import com.arslan.customanimator.MainActivity
 import com.arslan.customanimator.R
 import com.arslan.customanimator.utils.ButtonRemapperManager
 import com.arslan.customanimator.utils.ButtonTrigger
+import com.arslan.customanimator.utils.NotificationChannels
 import com.arslan.customanimator.utils.ShizukuHelper
 import com.arslan.customanimator.utils.ShizukuUserService
 import kotlinx.coroutines.CoroutineScope
@@ -41,7 +40,6 @@ class PowerButtonService : Service() {
 
     companion object {
         private const val TAG = "PowerButtonService"
-        private const val CHANNEL_ID = "power_button_channel"
         private const val NOTIF_ID = 4203
         private const val SERVICE_VERSION = 12
         private const val RECONNECT_BASE_DELAY_MS = 2000L
@@ -133,7 +131,7 @@ class PowerButtonService : Service() {
 
     override fun onCreate() {
         super.onCreate()
-        createNotificationChannel()
+        NotificationChannels.ensure(this)
         startInForeground()
         registerReceiver(
             screenReceiver,
@@ -239,18 +237,6 @@ class PowerButtonService : Service() {
         ServiceCompat.startForeground(this, NOTIF_ID, buildNotification(), type)
     }
 
-    private fun createNotificationChannel() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
-        val manager = getSystemService(NotificationManager::class.java)
-        if (manager.getNotificationChannel(CHANNEL_ID) != null) return
-        val channel = NotificationChannel(
-            CHANNEL_ID,
-            getString(R.string.button_remapper_power_double_press),
-            NotificationManager.IMPORTANCE_LOW
-        ).apply { setSound(null, null) }
-        manager.createNotificationChannel(channel)
-    }
-
     private fun buildNotification(): Notification {
         val pendingIntent = PendingIntent.getActivity(
             this,
@@ -258,7 +244,7 @@ class PowerButtonService : Service() {
             Intent(this, MainActivity::class.java),
             PendingIntent.FLAG_IMMUTABLE
         )
-        return NotificationCompat.Builder(this, CHANNEL_ID)
+        return NotificationCompat.Builder(this, NotificationChannels.CAN_BE_DISABLED)
             .setContentTitle(getString(R.string.button_remapper))
             .setContentText(getString(status.textRes))
             .setSmallIcon(R.drawable.ic_tile_power_settings_new)

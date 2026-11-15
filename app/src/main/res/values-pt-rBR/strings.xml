@@ -603,7 +603,6 @@ Duração do Animador: %3$.2f</string>
     <string name="button_remapper_custom">Ação personalizada</string>
     <string name="button_remapper_custom_desc">Executa uma ação que você escolher. Enquanto estiver selecionada, este app vira seu app de assistente digital.</string>
     <string name="button_remapper_custom_pick">Escolha uma ação</string>
-    <string name="button_remapper_power_double_press">Toque duplo no botão liga/desliga</string>
     <string name="button_remapper_double_press_window">Janela do toque duplo</string>
     <string name="button_remapper_double_press_window_desc">Mais curta deixa os toques simples mais rápidos, mas o segundo toque precisa vir mais cedo.</string>
     <string name="button_remapper_double_press_window_value">%1$d ms</string>

@@ -603,7 +603,6 @@ Tagal ng Animator: %3$.2f</string>
     <string name="button_remapper_custom">Custom na aksyon</string>
     <string name="button_remapper_custom_desc">Patakbuhin ang aksyong pipiliin mo. Ang app na ito ang magiging digital assistant app mo habang napili ito.</string>
     <string name="button_remapper_custom_pick">Pumili ng aksyon</string>
-    <string name="button_remapper_power_double_press">Dobleng pindot ng power button</string>
     <string name="button_remapper_double_press_window">Window ng dobleng pindot</string>
     <string name="button_remapper_double_press_window_desc">Kapag mas maikli, mas mabilis tumugon ang isang pindot, pero kailangang mas maaga ang ikalawang pindot.</string>
     <string name="button_remapper_double_press_window_value">%1$d ms</string>

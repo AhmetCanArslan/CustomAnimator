@@ -53,7 +53,6 @@
     <string name="button_remapper_custom">Custom action</string>
     <string name="button_remapper_custom_desc">Run an action you choose. This app takes over as your digital assistant app while this is selected.</string>
     <string name="button_remapper_custom_pick">Choose an action</string>
-    <string name="button_remapper_power_double_press">Power button double press</string>
     <string name="button_remapper_double_press_window">Double press window</string>
     <string name="button_remapper_double_press_window_desc">Shorter makes single presses respond faster, but the second press has to come sooner.</string>
     <string name="button_remapper_double_press_window_value">%1$d ms</string>
