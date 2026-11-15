@@ -309,8 +309,6 @@ Tagal ng Animator: %3$.2f</string>
     <string name="bt_alert_high_level_desc">Porsyento ng baterya na nagpapagana sa alerto sa pag-charge</string>
     <string name="bt_alert_repeat">Ulitin ang mga alerto</string>
     <string name="bt_alert_repeat_desc">Ipaalam sa bawat pagbabago ng porsyento matapos ang lebel sa halip na minsan lang</string>
-    <string name="bt_alert_channel_watcher_name">Serbisyo ng alerto ng baterya</string>
-    <string name="bt_alert_channel_watcher_desc">Patuloy na notipikasyon para sa tagabantay ng lebel ng baterya</string>
     <string name="bt_alert_channel_alert_name">Mga alerto ng baterya</string>
     <string name="bt_alert_channel_alert_desc">Mga notipikasyon para sa mga lebel ng baterya na pinili mo</string>
     <string name="bt_alert_watcher_title">Binabantayan ang lebel ng baterya</string>

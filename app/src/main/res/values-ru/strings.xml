@@ -309,8 +309,6 @@
     <string name="bt_alert_high_level_desc">Процент заряда, который вызывает оповещение о зарядке</string>
     <string name="bt_alert_repeat">Повторять оповещения</string>
     <string name="bt_alert_repeat_desc">Уведомлять при каждом изменении процента за пределом уровня, а не один раз</string>
-    <string name="bt_alert_channel_watcher_name">Служба оповещений о батарее</string>
-    <string name="bt_alert_channel_watcher_desc">Постоянное уведомление службы наблюдения за зарядом</string>
     <string name="bt_alert_channel_alert_name">Оповещения о батарее</string>
     <string name="bt_alert_channel_alert_desc">Уведомления для выбранных вами уровней заряда</string>
     <string name="bt_alert_watcher_title">Отслеживание уровня заряда</string>

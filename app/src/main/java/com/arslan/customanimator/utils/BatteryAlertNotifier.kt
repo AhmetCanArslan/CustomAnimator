@@ -1,12 +1,9 @@
 package com.arslan.customanimator.utils
 
 import android.app.Notification
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -17,35 +14,12 @@ object BatteryAlertNotifier {
 
     private const val TAG = "BatteryAlertNotifier"
 
-    const val CHANNEL_WATCHER = "battery_alert_watcher"
-    const val CHANNEL_ALERT = "battery_alert"
-
     const val WATCHER_NOTIFICATION_ID = 5120
     const val LOW_NOTIFICATION_ID = 5121
     const val HIGH_NOTIFICATION_ID = 5122
 
-    fun ensureChannels(context: Context) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
-        val nm = context.getSystemService(NotificationManager::class.java)
-
-        val watcher = NotificationChannel(
-            CHANNEL_WATCHER,
-            context.getString(R.string.bt_alert_channel_watcher_name),
-            NotificationManager.IMPORTANCE_MIN
-        ).apply { description = context.getString(R.string.bt_alert_channel_watcher_desc) }
-
-        val alert = NotificationChannel(
-            CHANNEL_ALERT,
-            context.getString(R.string.bt_alert_channel_alert_name),
-            NotificationManager.IMPORTANCE_HIGH
-        ).apply { description = context.getString(R.string.bt_alert_channel_alert_desc) }
-
-        nm.createNotificationChannel(watcher)
-        nm.createNotificationChannel(alert)
-    }
-
     fun buildWatcherNotification(context: Context, level: Int): Notification =
-        NotificationCompat.Builder(context, CHANNEL_WATCHER)
+        NotificationCompat.Builder(context, NotificationChannels.CAN_BE_DISABLED)
             .setSmallIcon(R.drawable.ic_notification_battery)
             .setContentTitle(context.getString(R.string.bt_alert_watcher_title))
             .setContentText(context.getString(R.string.bt_alert_watcher_text, level))
@@ -75,7 +49,7 @@ object BatteryAlertNotifier {
     }
 
     private fun notify(context: Context, id: Int, title: String, text: String) {
-        val notification = NotificationCompat.Builder(context, CHANNEL_ALERT)
+        val notification = NotificationCompat.Builder(context, NotificationChannels.BATTERY_ALERTS)
             .setSmallIcon(R.drawable.ic_notification_battery)
             .setContentTitle(title)
             .setContentText(text)

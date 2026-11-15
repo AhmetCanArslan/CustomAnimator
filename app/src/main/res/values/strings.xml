@@ -514,8 +514,6 @@ Animator Duration: %3$.2f</string>
     <string name="bt_alert_high_level_desc">Battery percentage that triggers the charge alert</string>
     <string name="bt_alert_repeat">Repeat alerts</string>
     <string name="bt_alert_repeat_desc">Notify on every percentage change while past the level instead of once</string>
-    <string name="bt_alert_channel_watcher_name">Battery alert service</string>
-    <string name="bt_alert_channel_watcher_desc">Ongoing notification for the battery level watcher</string>
     <string name="bt_alert_channel_alert_name">Battery alerts</string>
     <string name="bt_alert_channel_alert_desc">Notifications for the battery levels you picked</string>
     <string name="bt_alert_watcher_title">Watching battery level</string>

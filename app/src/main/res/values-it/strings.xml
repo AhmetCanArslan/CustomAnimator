@@ -316,8 +316,6 @@ Durata animatore: %3$.2f</string>
     <string name="bt_alert_high_level_desc">Percentuale di batteria che attiva l’avviso di ricarica</string>
     <string name="bt_alert_repeat">Ripeti avvisi</string>
     <string name="bt_alert_repeat_desc">Avvisa a ogni cambio di percentuale oltre il livello invece che una sola volta</string>
-    <string name="bt_alert_channel_watcher_name">Servizio avvisi batteria</string>
-    <string name="bt_alert_channel_watcher_desc">Notifica permanente del monitoraggio della batteria</string>
     <string name="bt_alert_channel_alert_name">Avvisi batteria</string>
     <string name="bt_alert_channel_alert_desc">Notifiche per i livelli di batteria scelti</string>
     <string name="bt_alert_watcher_title">Monitoraggio livello batteria</string>

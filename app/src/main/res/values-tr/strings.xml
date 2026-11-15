@@ -309,8 +309,6 @@ Animatör Süresi: %3$.2f</string>
     <string name="bt_alert_high_level_desc">Şarj uyarısını tetikleyen pil yüzdesi</string>
     <string name="bt_alert_repeat">Uyarıları tekrarla</string>
     <string name="bt_alert_repeat_desc">Seviyeyi geçtikten sonra bir kez yerine her yüzde değişiminde bildir</string>
-    <string name="bt_alert_channel_watcher_name">Pil uyarı hizmeti</string>
-    <string name="bt_alert_channel_watcher_desc">Pil seviyesi izleyicisi için kalıcı bildirim</string>
     <string name="bt_alert_channel_alert_name">Pil uyarıları</string>
     <string name="bt_alert_channel_alert_desc">Seçtiğiniz pil seviyeleri için bildirimler</string>
     <string name="bt_alert_watcher_title">Pil seviyesi izleniyor</string>

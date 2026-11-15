@@ -14,6 +14,7 @@ import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import com.arslan.customanimator.utils.BatteryAlertNotifier
 import com.arslan.customanimator.utils.BatteryAlertPrefs
+import com.arslan.customanimator.utils.NotificationChannels
 
 class BatteryAlertService : Service() {
 
@@ -24,7 +25,7 @@ class BatteryAlertService : Service() {
     override fun onCreate() {
         super.onCreate()
         prefs = BatteryAlertPrefs(this)
-        BatteryAlertNotifier.ensureChannels(this)
+        NotificationChannels.ensure(this)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {

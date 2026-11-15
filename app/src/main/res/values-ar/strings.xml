@@ -502,8 +502,6 @@
     <string name="bt_alert_high_level_desc">نسبة البطارية التي تُطلق تنبيه الشحن</string>
     <string name="bt_alert_repeat">تكرار التنبيهات</string>
     <string name="bt_alert_repeat_desc">التنبيه عند كل تغيّر في النسبة بعد تجاوز المستوى بدلاً من مرة واحدة</string>
-    <string name="bt_alert_channel_watcher_name">خدمة تنبيهات البطارية</string>
-    <string name="bt_alert_channel_watcher_desc">إشعار دائم لمراقب مستوى البطارية</string>
     <string name="bt_alert_channel_alert_name">تنبيهات البطارية</string>
     <string name="bt_alert_channel_alert_desc">إشعارات لمستويات البطارية التي اخترتها</string>
     <string name="bt_alert_watcher_title">مراقبة مستوى البطارية</string>

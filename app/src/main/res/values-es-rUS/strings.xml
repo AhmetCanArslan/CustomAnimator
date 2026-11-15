@@ -309,8 +309,6 @@ Duración del Animador: %3$.2f</string>
     <string name="bt_alert_high_level_desc">Porcentaje de batería que dispara la alerta de carga</string>
     <string name="bt_alert_repeat">Repetir alertas</string>
     <string name="bt_alert_repeat_desc">Avisar en cada cambio de porcentaje pasado el nivel en lugar de una sola vez</string>
-    <string name="bt_alert_channel_watcher_name">Servicio de alertas de batería</string>
-    <string name="bt_alert_channel_watcher_desc">Notificación permanente del monitor de nivel de batería</string>
     <string name="bt_alert_channel_alert_name">Alertas de batería</string>
     <string name="bt_alert_channel_alert_desc">Notificaciones para los niveles de batería que elegiste</string>
     <string name="bt_alert_watcher_title">Vigilando el nivel de batería</string>

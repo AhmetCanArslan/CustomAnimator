@@ -309,8 +309,6 @@ Durasi Animator: %3$.2f</string>
     <string name="bt_alert_high_level_desc">Persentase baterai yang memicu peringatan pengisian</string>
     <string name="bt_alert_repeat">Ulangi peringatan</string>
     <string name="bt_alert_repeat_desc">Beri tahu pada setiap perubahan persentase setelah melewati level, bukan sekali saja</string>
-    <string name="bt_alert_channel_watcher_name">Layanan peringatan baterai</string>
-    <string name="bt_alert_channel_watcher_desc">Notifikasi permanen untuk pemantau level baterai</string>
     <string name="bt_alert_channel_alert_name">Peringatan baterai</string>
     <string name="bt_alert_channel_alert_desc">Notifikasi untuk level baterai yang Anda pilih</string>
     <string name="bt_alert_watcher_title">Memantau level baterai</string>
