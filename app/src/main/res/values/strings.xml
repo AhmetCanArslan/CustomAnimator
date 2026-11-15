@@ -1911,7 +1911,6 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="search_app_empty">No results for “%1$s”</string>
     <string name="search_app_empty_hint">Try a different or shorter word.</string>
     <string name="live_activity">Live</string>
-    <string name="live_activity_channel_desc">Shows while the live activity overlay is running</string>
     <string name="notification_channel_can_be_disabled">Can be disabled</string>
     <string name="notification_channel_can_be_disabled_desc">Ongoing notifications Android requires while a feature runs in the background. Turning this channel off does not stop any feature.</string>
     <string name="live_activity_notif_title">Live activity running</string>

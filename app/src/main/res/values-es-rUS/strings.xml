@@ -1869,7 +1869,6 @@ Duración del Animador: %3$.2f</string>
     <string name="search_app_empty">No hay resultados para “%1$s”</string>
     <string name="search_app_empty_hint">Prueba con otra palabra o una más corta.</string>
     <string name="live_activity">En vivo</string>
-    <string name="live_activity_channel_desc">Se muestra mientras el indicador de actividad en vivo está activo</string>
     <string name="notification_channel_can_be_disabled">Se pueden desactivar</string>
     <string name="notification_channel_can_be_disabled_desc">Notificaciones permanentes que Android exige mientras una función se ejecuta en segundo plano. Desactivar este canal no detiene ninguna función.</string>
     <string name="live_activity_notif_title">Actividad en vivo activa</string>

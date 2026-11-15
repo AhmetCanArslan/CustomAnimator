@@ -1,7 +1,5 @@
 package com.arslan.customanimator.service
 
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.app.Service
 import android.content.BroadcastReceiver
 import android.content.ComponentName
@@ -26,6 +24,7 @@ import androidx.core.content.ContextCompat
 import com.arslan.customanimator.MainActivity
 import com.arslan.customanimator.R
 import com.arslan.customanimator.utils.LiveActivityManager
+import com.arslan.customanimator.utils.NotificationChannels
 import com.arslan.customanimator.utils.ShizukuHelper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -40,7 +39,6 @@ import kotlin.math.roundToInt
 class LiveActivityService : Service() {
 
     companion object {
-        private const val CHANNEL_ID = "live_activity_channel"
         private const val NOTIF_ID = 4204
         private const val MAX_WIDTH_FRACTION = 0.6f
 
@@ -89,7 +87,7 @@ class LiveActivityService : Service() {
         super.onCreate()
         windowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
         screenOn = (getSystemService(Context.POWER_SERVICE) as PowerManager).isInteractive
-        createNotificationChannel()
+        NotificationChannels.ensure(this)
         startForeground(NOTIF_ID, buildNotification())
         registerReceiver(
             screenReceiver,
@@ -183,23 +181,6 @@ class LiveActivityService : Service() {
         overlayView?.takeIf { it.text.toString() != text }?.text = text
     }
 
-    private fun createNotificationChannel() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val manager = getSystemService(NotificationManager::class.java)
-            if (manager.getNotificationChannel(CHANNEL_ID) == null) {
-                val channel = NotificationChannel(
-                    CHANNEL_ID,
-                    getString(R.string.activity_manager),
-                    NotificationManager.IMPORTANCE_LOW
-                ).apply {
-                    setSound(null, null)
-                    description = getString(R.string.live_activity_channel_desc)
-                }
-                manager.createNotificationChannel(channel)
-            }
-        }
-    }
-
     private fun buildNotification(): android.app.Notification {
         val pendingIntent = android.app.PendingIntent.getActivity(
             this,
@@ -207,7 +188,7 @@ class LiveActivityService : Service() {
             Intent(this, MainActivity::class.java),
             android.app.PendingIntent.FLAG_IMMUTABLE
         )
-        return NotificationCompat.Builder(this, CHANNEL_ID)
+        return NotificationCompat.Builder(this, NotificationChannels.CAN_BE_DISABLED)
             .setContentTitle(getString(R.string.live_activity_notif_title))
             .setContentText(getString(R.string.fps_overlay_notif_text))
             .setSmallIcon(R.drawable.ic_notification_fps)

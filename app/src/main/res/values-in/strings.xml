@@ -1869,7 +1869,6 @@ Durasi Animator: %3$.2f</string>
     <string name="search_app_empty">Tidak ada hasil untuk “%1$s”</string>
     <string name="search_app_empty_hint">Coba kata lain atau yang lebih pendek.</string>
     <string name="live_activity">Langsung</string>
-    <string name="live_activity_channel_desc">Muncul saat overlay aktivitas langsung sedang berjalan</string>
     <string name="notification_channel_can_be_disabled">Dapat dinonaktifkan</string>
     <string name="notification_channel_can_be_disabled_desc">Notifikasi berkelanjutan yang diwajibkan Android saat fitur berjalan di latar belakang. Menonaktifkan saluran ini tidak menghentikan fitur apa pun.</string>
     <string name="live_activity_notif_title">Aktivitas langsung berjalan</string>

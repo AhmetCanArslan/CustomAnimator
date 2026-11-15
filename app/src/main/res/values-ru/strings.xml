@@ -1871,7 +1871,6 @@
     <string name="search_app_empty">Ничего не найдено по запросу «%1$s»</string>
     <string name="search_app_empty_hint">Попробуйте другое или более короткое слово.</string>
     <string name="live_activity">Live</string>
-    <string name="live_activity_channel_desc">Отображается, пока работает наложение текущей активности</string>
     <string name="notification_channel_can_be_disabled">Можно отключить</string>
     <string name="notification_channel_can_be_disabled_desc">Постоянные уведомления, которые Android требует, пока функция работает в фоне. Отключение этого канала не останавливает ни одну функцию.</string>
     <string name="live_activity_notif_title">Текущая активность отображается</string>
