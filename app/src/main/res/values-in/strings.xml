@@ -50,8 +50,6 @@
     <string name="compile_all_apps">Kompilasi Semua Aplikasi</string>
     <string name="compile_all_apps_desc">Kompilasi semua aplikasi yang terpasang saat profil ini diterapkan</string>
     <string name="compile_all_apps_confirm_message">Ini akan memaksa setiap aplikasi terpasang untuk dikompilasi penuh, satu per satu. Mungkin butuh waktu dan sementara menggunakan tambahan baterai/penyimpanan, tetapi tetap berjalan di latar belakang meskipun Anda meninggalkan aplikasi ini.</string>
-    <string name="compile_booster_channel_name">Penguat Kompilasi</string>
-    <string name="compile_booster_channel_desc">Menampilkan progres saat aplikasi sedang dipaksa dikompilasi</string>
     <string name="compile_booster_notif_title">Penguat Kompilasi berjalan</string>
     <string name="compile_booster_notif_text">Mempersiapkan kompilasi aplikasi…</string>
     <string name="compile_booster_notif_text_app">Mengompilasi %1$s… %2$d%%</string>

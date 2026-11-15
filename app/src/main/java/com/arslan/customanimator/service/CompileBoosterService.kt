@@ -1,11 +1,8 @@
 package com.arslan.customanimator.service
 
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.app.Service
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import android.os.IBinder
 import android.util.Log
 import androidx.core.app.NotificationCompat
@@ -17,6 +14,7 @@ import com.arslan.customanimator.utils.CompileBoosterProgressTracker
 import com.arslan.customanimator.utils.CompileFilterManager
 import com.arslan.customanimator.utils.DeveloperOptionsManager
 import com.arslan.customanimator.utils.InstalledAppsProvider
+import com.arslan.customanimator.utils.NotificationChannels
 import com.arslan.customanimator.utils.ShizukuHelper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -29,7 +27,6 @@ class CompileBoosterService : Service() {
 
     companion object {
         private const val TAG = "CompileBoosterService"
-        private const val CHANNEL_ID = "compile_booster_channel"
         private const val NOTIF_ID = 4401
 
         fun start(context: Context) {
@@ -49,7 +46,7 @@ class CompileBoosterService : Service() {
 
     override fun onCreate() {
         super.onCreate()
-        createNotificationChannel()
+        NotificationChannels.ensure(this)
         startForeground(NOTIF_ID, buildNotification(0, 1, ""))
     }
 
@@ -105,23 +102,6 @@ class CompileBoosterService : Service() {
         stopSelf()
     }
 
-    private fun createNotificationChannel() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val manager = getSystemService(NotificationManager::class.java)
-            if (manager.getNotificationChannel(CHANNEL_ID) == null) {
-                val channel = NotificationChannel(
-                    CHANNEL_ID,
-                    getString(R.string.compile_booster_channel_name),
-                    NotificationManager.IMPORTANCE_LOW
-                ).apply {
-                    setSound(null, null)
-                    description = getString(R.string.compile_booster_channel_desc)
-                }
-                manager.createNotificationChannel(channel)
-            }
-        }
-    }
-
     private fun updateNotification(current: Int, total: Int, currentLabel: String) {
         try {
             NotificationManagerCompat.from(this).notify(NOTIF_ID, buildNotification(current, total, currentLabel))
@@ -144,7 +124,7 @@ class CompileBoosterService : Service() {
         } else {
             getString(R.string.compile_booster_notif_text_app, currentLabel, percent)
         }
-        return NotificationCompat.Builder(this, CHANNEL_ID)
+        return NotificationCompat.Builder(this, NotificationChannels.CAN_BE_DISABLED)
             .setContentTitle(getString(R.string.compile_booster_notif_title))
             .setContentText(text)
             .setSmallIcon(R.drawable.ic_notification_auto_force_stop)
