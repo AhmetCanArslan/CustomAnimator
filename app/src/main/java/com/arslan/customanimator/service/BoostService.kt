@@ -1,11 +1,8 @@
 package com.arslan.customanimator.service
 
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.app.Service
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
@@ -16,6 +13,7 @@ import com.arslan.customanimator.R
 import com.arslan.customanimator.utils.BoostStats
 import com.arslan.customanimator.utils.DeveloperOptionsManager
 import com.arslan.customanimator.utils.MemoryBooster
+import com.arslan.customanimator.utils.NotificationChannels
 import com.arslan.customanimator.utils.ShizukuHelper
 import com.arslan.customanimator.widget.BoostWidgetProvider
 import com.arslan.customanimator.widget.BoostWidgetState
@@ -28,7 +26,6 @@ import kotlinx.coroutines.launch
 class BoostService : Service() {
 
     companion object {
-        private const val CHANNEL_ID = "boost_widget_channel"
         private const val NOTIF_ID = 4301
         private const val SETTLE_DELAY_MS = 2000L
 
@@ -48,7 +45,7 @@ class BoostService : Service() {
 
     override fun onCreate() {
         super.onCreate()
-        createNotificationChannel()
+        NotificationChannels.ensure(this)
         startForeground(NOTIF_ID, buildNotification())
     }
 
@@ -108,20 +105,8 @@ class BoostService : Service() {
         super.onDestroy()
     }
 
-    private fun createNotificationChannel() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                CHANNEL_ID,
-                getString(R.string.boost_widget_title),
-                NotificationManager.IMPORTANCE_LOW
-            )
-            val manager = getSystemService(NotificationManager::class.java)
-            manager?.createNotificationChannel(channel)
-        }
-    }
-
     private fun buildNotification(): android.app.Notification {
-        return NotificationCompat.Builder(this, CHANNEL_ID)
+        return NotificationCompat.Builder(this, NotificationChannels.CAN_BE_DISABLED)
             .setContentTitle(getString(R.string.boost_widget_title))
             .setContentText(getString(R.string.boost_widget_running))
             .setSmallIcon(R.drawable.ic_notification_auto_force_stop)
