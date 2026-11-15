@@ -1,11 +1,8 @@
 package com.arslan.customanimator.service
 
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.app.Service
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
@@ -15,6 +12,7 @@ import androidx.core.content.ContextCompat
 import com.arslan.customanimator.R
 import com.arslan.customanimator.utils.GameModeController
 import com.arslan.customanimator.utils.GameModeManager
+import com.arslan.customanimator.utils.NotificationChannels
 import com.arslan.customanimator.widget.GameModeWidgetProvider
 import com.arslan.customanimator.widget.GameModeWidgetState
 import kotlinx.coroutines.CoroutineScope
@@ -25,7 +23,6 @@ import kotlinx.coroutines.launch
 class GameModeToggleService : Service() {
 
     companion object {
-        private const val CHANNEL_ID = "game_mode_widget_channel"
         private const val NOTIF_ID = 4302
 
         fun start(context: Context) {
@@ -44,7 +41,7 @@ class GameModeToggleService : Service() {
 
     override fun onCreate() {
         super.onCreate()
-        createNotificationChannel()
+        NotificationChannels.ensure(this)
         startForeground(NOTIF_ID, buildNotification())
     }
 
@@ -100,20 +97,8 @@ class GameModeToggleService : Service() {
         super.onDestroy()
     }
 
-    private fun createNotificationChannel() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                CHANNEL_ID,
-                getString(R.string.game_mode),
-                NotificationManager.IMPORTANCE_LOW
-            )
-            val manager = getSystemService(NotificationManager::class.java)
-            manager?.createNotificationChannel(channel)
-        }
-    }
-
     private fun buildNotification(): android.app.Notification {
-        return NotificationCompat.Builder(this, CHANNEL_ID)
+        return NotificationCompat.Builder(this, NotificationChannels.CAN_BE_DISABLED)
             .setContentTitle(getString(R.string.game_mode))
             .setContentText(getString(R.string.working))
             .setSmallIcon(R.drawable.ic_notification_auto_force_stop)
