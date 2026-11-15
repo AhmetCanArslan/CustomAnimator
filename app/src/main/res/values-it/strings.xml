@@ -1499,6 +1499,11 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="qs_tiles_action_settings">Impostazioni del riquadro</string>
     <string name="restart_system_ui_tile_label">Riavvia l\'interfaccia di sistema</string>
     <string name="qs_tiles_builtin_restart_system_ui_desc">Riavvia l\'interfaccia di sistema con Shizuku</string>
+    <string name="media_scan_tile_label">Scansiona media</string>
+    <string name="media_scan_tile_subtitle_scanning">Scansione…</string>
+    <string name="media_scan_tile_subtitle_unsupported">Richiede Android 10</string>
+    <string name="media_scan_done">Libreria multimediale aggiornata</string>
+    <string name="qs_tiles_builtin_media_scan_desc">Aggiungi alla galleria i nuovi file della memoria interna con Shizuku</string>
     <string name="status_bar_icons">Gestore icone barra di stato</string>
     <string name="status_bar_icons_desc">Mostra o nascondi tutte le icone della barra di stato</string>
     <string name="status_bar_icons_info">Disattiva un interruttore per nascondere quell\'icona dalla barra di stato. Alcune icone esistono solo su determinate versioni di Android o interfacce, quindi lì nasconderle non ha effetto.</string>

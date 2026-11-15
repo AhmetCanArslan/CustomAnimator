@@ -1479,6 +1479,11 @@ Durasi Animator: %3$.2f</string>
     <string name="qs_tiles_action_settings">Setelan ubin</string>
     <string name="restart_system_ui_tile_label">Mulai Ulang Antarmuka Sistem</string>
     <string name="qs_tiles_builtin_restart_system_ui_desc">Mulai ulang antarmuka sistem dengan Shizuku</string>
+    <string name="media_scan_tile_label">Pindai Media</string>
+    <string name="media_scan_tile_subtitle_scanning">Memindai…</string>
+    <string name="media_scan_tile_subtitle_unsupported">Perlu Android 10</string>
+    <string name="media_scan_done">Pustaka media diperbarui</string>
+    <string name="qs_tiles_builtin_media_scan_desc">Tambahkan file baru di penyimpanan internal ke galeri dengan Shizuku</string>
     <string name="status_bar_icons">Pengelola Ikon Bilah Status</string>
     <string name="status_bar_icons_desc">Tampilkan atau sembunyikan semua ikon bilah status</string>
     <string name="status_bar_icons_info">Matikan sakelar untuk menyembunyikan ikon itu dari bilah status. Beberapa ikon hanya ada di versi Android atau antarmuka tertentu, jadi menyembunyikannya tidak berpengaruh di sana.</string>
