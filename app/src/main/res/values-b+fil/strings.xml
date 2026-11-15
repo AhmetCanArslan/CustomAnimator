@@ -1347,8 +1347,6 @@ Tagal ng Animator: %3$.2f</string>
     <string name="app_threading_priority_high">Mataas</string>
     <string name="app_threading_priority_normal">Normal</string>
     <string name="app_threading_priority_low">Mababa</string>
-    <string name="app_watcher_channel_name">Foreground app watcher</string>
-    <string name="app_watcher_channel_desc">Ipinapakita habang binabantayan ng mga per-app na feature kung aling app ang nasa foreground</string>
     <string name="app_watcher_notif_title">Aktibo ang mga per-app na feature</string>
     <string name="app_watcher_notif_text">Binabantayan ang foreground app para sa %1$d na feature</string>
     <string name="app_watcher_notif_text_waiting">Naghihintay ng Shizuku</string>

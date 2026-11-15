@@ -1347,8 +1347,6 @@ Duração do Animador: %3$.2f</string>
     <string name="app_threading_priority_high">Alta</string>
     <string name="app_threading_priority_normal">Normal</string>
     <string name="app_threading_priority_low">Baixa</string>
-    <string name="app_watcher_channel_name">Monitor de app em primeiro plano</string>
-    <string name="app_watcher_channel_desc">Exibido enquanto os recursos por app monitoram qual app está em primeiro plano</string>
     <string name="app_watcher_notif_title">Recursos por app ativos</string>
     <string name="app_watcher_notif_text">Monitorando o app em primeiro plano para %1$d recurso(s)</string>
     <string name="app_watcher_notif_text_waiting">Aguardando Shizuku</string>

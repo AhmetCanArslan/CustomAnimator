@@ -1,13 +1,10 @@
 package com.arslan.customanimator.service
 
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.app.Service
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
 import android.util.Log
@@ -24,6 +21,7 @@ import com.arslan.customanimator.service.watcher.PerAppRefreshRateWatcher
 import com.arslan.customanimator.service.watcher.PerAppWidthWatcher
 import com.arslan.customanimator.service.watcher.PermissionDisablerWatcher
 import com.arslan.customanimator.service.watcher.StandbyBucketWatcher
+import com.arslan.customanimator.utils.NotificationChannels
 import com.arslan.customanimator.utils.ShizukuHelper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -37,17 +35,9 @@ class ForegroundAppWatcherService : Service() {
 
     companion object {
         private const val TAG = "ForegroundAppWatcher"
-        private const val CHANNEL_ID = "foreground_app_watcher_channel"
         private const val NOTIF_ID = 4201
         private const val RECONNECT_BASE_DELAY_MS = 2000L
         private const val MAX_RECONNECT_ATTEMPTS = 5
-
-        private val LEGACY_CHANNEL_IDS = listOf(
-            "auto_force_stop_channel",
-            "per_app_width_channel",
-            "per_app_refresh_rate_channel",
-            "app_threading_channel"
-        )
 
         private val eventDispatcher = Dispatchers.Default.limitedParallelism(1)
         private val shutdownScope = CoroutineScope(SupervisorJob() + eventDispatcher)
@@ -130,8 +120,7 @@ class ForegroundAppWatcherService : Service() {
 
     override fun onCreate() {
         super.onCreate()
-        deleteLegacyChannels()
-        createNotificationChannel()
+        NotificationChannels.ensure(this)
         refreshWatchers()
         tracker = AppVisibilityTracker(packageName)
         monitor = AppMonitorConnection(this, foregroundListener, ::onListeningChanged, ::onConnectionLost)
@@ -270,30 +259,6 @@ class ForegroundAppWatcherService : Service() {
         }
     }
 
-    private fun deleteLegacyChannels() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val manager = getSystemService(NotificationManager::class.java)
-            LEGACY_CHANNEL_IDS.forEach { manager.deleteNotificationChannel(it) }
-        }
-    }
-
-    private fun createNotificationChannel() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val manager = getSystemService(NotificationManager::class.java)
-            if (manager.getNotificationChannel(CHANNEL_ID) == null) {
-                val channel = NotificationChannel(
-                    CHANNEL_ID,
-                    getString(R.string.app_watcher_channel_name),
-                    NotificationManager.IMPORTANCE_LOW
-                ).apply {
-                    setSound(null, null)
-                    description = getString(R.string.app_watcher_channel_desc)
-                }
-                manager.createNotificationChannel(channel)
-            }
-        }
-    }
-
     private fun buildNotification(): android.app.Notification {
         val openAppIntent = Intent(this, MainActivity::class.java)
         val pendingIntent = android.app.PendingIntent.getActivity(
@@ -307,7 +272,7 @@ class ForegroundAppWatcherService : Service() {
         } else {
             getString(R.string.app_watcher_notif_text, activeWatchers.size)
         }
-        return NotificationCompat.Builder(this, CHANNEL_ID)
+        return NotificationCompat.Builder(this, NotificationChannels.CAN_BE_DISABLED)
             .setContentTitle(getString(R.string.app_watcher_notif_title))
             .setContentText(text)
             .setSmallIcon(R.drawable.ic_notification_auto_force_stop)

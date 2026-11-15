@@ -1355,8 +1355,6 @@ Animatör Süresi: %3$.2f</string>
     <string name="app_threading_priority_high">Yüksek</string>
     <string name="app_threading_priority_normal">Normal</string>
     <string name="app_threading_priority_low">Düşük</string>
-    <string name="app_watcher_channel_name">Ön plan uygulama izleyici</string>
-    <string name="app_watcher_channel_desc">Uygulama bazlı özellikler hangi uygulamanın ön planda olduğunu izlerken gösterilir</string>
     <string name="app_watcher_notif_title">Uygulama bazlı özellikler etkin</string>
     <string name="app_watcher_notif_text">%1$d özellik için ön plandaki uygulama izleniyor</string>
     <string name="app_watcher_notif_text_waiting">Shizuku bekleniyor</string>

@@ -1469,8 +1469,6 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="hwui_reset">Reset HWUI tweaks</string>
     <string name="hwui_reset_desc">Put every option back to the system default.</string>
     <string name="hwui_restart_systemui_desc">Restart the system UI so renderer changes take effect there.</string>
-    <string name="app_watcher_channel_name">Foreground app watcher</string>
-    <string name="app_watcher_channel_desc">Shows while per-app features are watching which app is in the foreground</string>
     <string name="app_watcher_notif_title">Per-app features active</string>
     <string name="app_watcher_notif_text">Watching the foreground app for %1$d feature(s)</string>
     <string name="app_watcher_notif_text_waiting">Waiting for Shizuku</string>

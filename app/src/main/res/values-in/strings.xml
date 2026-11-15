@@ -1347,8 +1347,6 @@ Durasi Animator: %3$.2f</string>
     <string name="app_threading_priority_high">Tinggi</string>
     <string name="app_threading_priority_normal">Normal</string>
     <string name="app_threading_priority_low">Rendah</string>
-    <string name="app_watcher_channel_name">Pemantau aplikasi latar depan</string>
-    <string name="app_watcher_channel_desc">Muncul saat fitur per aplikasi memantau aplikasi yang sedang di latar depan</string>
     <string name="app_watcher_notif_title">Fitur per aplikasi aktif</string>
     <string name="app_watcher_notif_text">Memantau aplikasi latar depan untuk %1$d fitur</string>
     <string name="app_watcher_notif_text_waiting">Menunggu Shizuku</string>
