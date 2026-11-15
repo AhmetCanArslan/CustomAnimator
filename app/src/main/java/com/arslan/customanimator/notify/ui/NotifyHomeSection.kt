@@ -1,7 +1,6 @@
 package com.arslan.customanimator.notify.ui
 
 import android.content.Context
-import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -48,6 +47,7 @@ import com.arslan.customanimator.ui.components.DividerSoft
 import com.arslan.customanimator.ui.components.SettingRow
 import com.arslan.customanimator.ui.components.ToggleRow
 import com.arslan.customanimator.ui.theme.CustomAnimatorTheme
+import com.arslan.customanimator.utils.NotificationChannels
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -188,20 +188,8 @@ private fun NotifyHomeSectionPreview() {
 
 
 private fun sendTestNotification(context: Context) {
-    val channelId = "notify_test_channel"
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-        val name = context.getString(R.string.pn_test_notification_channel)
-        val descriptionText = context.getString(R.string.pn_test_notification_channel_desc)
-        val importance = android.app.NotificationManager.IMPORTANCE_HIGH
-        val channel = android.app.NotificationChannel(channelId, name, importance).apply {
-            description = descriptionText
-            enableVibration(true)
-        }
-        val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as android.app.NotificationManager
-        notificationManager.createNotificationChannel(channel)
-    }
-
-    val builder = NotificationCompat.Builder(context, channelId)
+    NotificationChannels.ensure(context)
+    val builder = NotificationCompat.Builder(context, NotificationChannels.TEST_NOTIFICATIONS)
         .setSmallIcon(android.R.drawable.ic_dialog_info)
         .setContentTitle(context.getString(R.string.pn_test_notification_title))
         .setContentText(context.getString(R.string.pn_test_notification_text))
