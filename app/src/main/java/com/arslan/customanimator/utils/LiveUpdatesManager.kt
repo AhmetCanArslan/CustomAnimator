@@ -1,7 +1,6 @@
 package com.arslan.customanimator.utils
 
 import android.app.Notification
-import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import android.content.SharedPreferences
@@ -25,7 +24,6 @@ object LiveUpdatesManager {
     private const val KEY_HIDE_ORIGINAL = "hide_original"
     private const val KEY_CODES = "codes"
     private const val KEY_NAVIGATION_APPS = "navigation_apps"
-    private const val CHANNEL_ID = "live_updates"
     private const val MIRROR_ID = 4601
     private const val CODE_ID = 4602
     private const val CODE_TIMEOUT_MS = 60_000L
@@ -126,7 +124,7 @@ object LiveUpdatesManager {
 
     fun onCodeCopied(context: Context, code: String, source: CodeSource) {
         if (!isSupported() || !isEnabled(context) || !isCodesEnabled(context)) return
-        ensureChannel(context)
+        NotificationChannels.ensure(context)
         notificationManager(context).notify(CODE_ID, buildCodeNotification(context, code, source))
     }
 
@@ -190,9 +188,9 @@ object LiveUpdatesManager {
         val text = extras.getCharSequence(Notification.EXTRA_TEXT)?.toString().orEmpty()
         val title = extras.getCharSequence(Notification.EXTRA_TITLE)?.toString().orEmpty().ifBlank { text }
         if (title.isBlank()) return false
-        ensureChannel(context)
+        NotificationChannels.ensure(context)
 
-        val builder = NotificationCompat.Builder(context, CHANNEL_ID)
+        val builder = NotificationCompat.Builder(context, NotificationChannels.LIVE_UPDATES)
             .setContentTitle(title)
             .setContentText(text.takeIf { it != title })
             .setSubText(extras.getCharSequence(Notification.EXTRA_SUB_TEXT))
@@ -243,7 +241,7 @@ object LiveUpdatesManager {
     }
 
     private fun codeBuilder(context: Context, code: String): NotificationCompat.Builder =
-        NotificationCompat.Builder(context, CHANNEL_ID)
+        NotificationCompat.Builder(context, NotificationChannels.LIVE_UPDATES)
             .setSmallIcon(R.drawable.ic_tile_pin)
             .setContentTitle(code)
             .setContentText(context.getString(R.string.otp_copier_copied, code))
@@ -283,21 +281,5 @@ object LiveUpdatesManager {
         builder.setSmallIcon(R.drawable.ic_tile_navigation)
         builder.setCategory(NotificationCompat.CATEGORY_NAVIGATION)
         builder.setShortCriticalText(title)
-    }
-
-    @RequiresApi(Build.VERSION_CODES.BAKLAVA)
-    private fun ensureChannel(context: Context) {
-        val manager = notificationManager(context)
-        if (manager.getNotificationChannel(CHANNEL_ID) != null) return
-        val channel = NotificationChannel(
-            CHANNEL_ID,
-            context.getString(R.string.live_updates),
-            NotificationManager.IMPORTANCE_LOW
-        ).apply {
-            setShowBadge(false)
-            setSound(null, null)
-            enableVibration(false)
-        }
-        manager.createNotificationChannel(channel)
     }
 }
