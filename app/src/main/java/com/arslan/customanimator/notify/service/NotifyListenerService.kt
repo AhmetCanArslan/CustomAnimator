@@ -145,7 +145,7 @@ class NotifyListenerService : NotificationListenerService() {
     private fun handleOtp(sbn: StatusBarNotification, posted: PostedNotification) {
         val code = OtpCopierManager.onNotification(this, sbn.key, "${posted.title}\n${posted.body}") ?: return
         val dismiss = OtpCopierManager.isAutoDismissEnabled(this)
-        val source = LiveUpdatesManager.CodeSource(sbn.notification, appLabel(sbn.packageName), dismiss)
+        val source = LiveUpdatesManager.CodeSource(sbn.packageName, sbn.notification, appLabel(sbn.packageName), dismiss)
         LiveUpdatesManager.onCodeCopied(this, code, source)
         if (!dismiss) return
         OtpCopierManager.markAsRead(sbn.notification)

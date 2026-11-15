@@ -544,6 +544,8 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="live_updates_hide_original_desc">Rimuove la notifica di origine mentre è visibile l\'aggiornamento. Funziona solo con le notifiche che si possono scorrere via</string>
     <string name="live_updates_navigation_apps">App di navigazione</string>
     <string name="live_updates_navigation_apps_desc">Le app che contrassegnano la notifica come navigazione vengono rilevate da sole. Seleziona qui le altre.</string>
+    <string name="live_updates_excluded_apps">App escluse</string>
+    <string name="live_updates_excluded_apps_desc">Le notifiche di queste app non diventano mai aggiornamenti live</string>
     <string name="permission_live_updates">Mostra aggiornamenti in tempo reale</string>
     <string name="permission_live_updates_desc">Consente alle notifiche replicate di apparire come aggiornamenti in tempo reale nella barra di stato</string>
     <string name="permission_usage_access">Accesso all\'utilizzo</string>

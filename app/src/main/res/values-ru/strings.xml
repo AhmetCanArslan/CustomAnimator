@@ -524,6 +524,8 @@
     <string name="live_updates_hide_original_desc">Убирает исходное уведомление, пока показано live-обновление. Работает только для уведомлений, которые можно смахнуть</string>
     <string name="live_updates_navigation_apps">Навигационные приложения</string>
     <string name="live_updates_navigation_apps_desc">Приложения, помечающие уведомление как навигацию, определяются сами. Остальные выберите здесь.</string>
+    <string name="live_updates_excluded_apps">Исключённые приложения</string>
+    <string name="live_updates_excluded_apps_desc">Уведомления этих приложений никогда не становятся live-обновлениями</string>
     <string name="permission_live_updates">Показ live-обновлений</string>
     <string name="permission_live_updates_desc">Позволяет дублированным уведомлениям появляться как live-обновления в строке состояния</string>
     <string name="permission_usage_access">Доступ к истории использования</string>

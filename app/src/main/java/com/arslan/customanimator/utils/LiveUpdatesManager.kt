@@ -24,6 +24,7 @@ object LiveUpdatesManager {
     private const val KEY_HIDE_ORIGINAL = "hide_original"
     private const val KEY_CODES = "codes"
     private const val KEY_NAVIGATION_APPS = "navigation_apps"
+    private const val KEY_EXCLUDED_APPS = "excluded_apps"
     private const val MIRROR_ID = 4601
     private const val CODE_ID = 4602
     private const val CODE_TIMEOUT_MS = 60_000L
@@ -40,7 +41,8 @@ object LiveUpdatesManager {
         val progress: Int,
         val progressMax: Int,
         val indeterminate: Boolean,
-        val inNavigationApps: Boolean
+        val inNavigationApps: Boolean,
+        val inExcludedApps: Boolean
     ) {
         val hasProgress: Boolean get() = indeterminate || progressMax > 0
         val isNavigation: Boolean
@@ -80,18 +82,18 @@ object LiveUpdatesManager {
 
     fun setCodesEnabled(context: Context, enabled: Boolean) = update(context) { putBoolean(KEY_CODES, enabled) }
 
-    fun getNavigationApps(context: Context): Set<String> =
-        prefs(context).getStringSet(KEY_NAVIGATION_APPS, null)?.toSet() ?: emptySet()
+    fun getNavigationApps(context: Context): Set<String> = getApps(context, KEY_NAVIGATION_APPS)
 
-    fun toggleNavigationApp(context: Context, packageName: String): Set<String> {
-        val current = getNavigationApps(context)
-        val updated = if (packageName in current) current - packageName else current + packageName
-        update(context) { putStringSet(KEY_NAVIGATION_APPS, updated) }
-        return updated
-    }
+    fun toggleNavigationApp(context: Context, packageName: String): Set<String> =
+        toggleApp(context, KEY_NAVIGATION_APPS, packageName)
+
+    fun getExcludedApps(context: Context): Set<String> = getApps(context, KEY_EXCLUDED_APPS)
+
+    fun toggleExcludedApp(context: Context, packageName: String): Set<String> =
+        toggleApp(context, KEY_EXCLUDED_APPS, packageName)
 
     fun kindOf(source: Source, options: Options): Kind? = when {
-        source.flags and EXCLUDED_FLAGS != 0 -> null
+        source.inExcludedApps || source.flags and EXCLUDED_FLAGS != 0 -> null
         options.progress && source.hasProgress -> Kind.PROGRESS
         options.navigation && source.isNavigation -> Kind.NAVIGATION
         else -> null
@@ -120,10 +122,16 @@ object LiveUpdatesManager {
         cancelMirror(context, sbn.key)
     }
 
-    data class CodeSource(val notification: Notification, val appLabel: String, val wasDismissed: Boolean)
+    data class CodeSource(
+        val packageName: String,
+        val notification: Notification,
+        val appLabel: String,
+        val wasDismissed: Boolean
+    )
 
     fun onCodeCopied(context: Context, code: String, source: CodeSource) {
         if (!isSupported() || !isEnabled(context) || !isCodesEnabled(context)) return
+        if (source.packageName in getExcludedApps(context)) return
         NotificationChannels.ensure(context)
         notificationManager(context).notify(CODE_ID, buildCodeNotification(context, code, source))
     }
@@ -139,6 +147,16 @@ object LiveUpdatesManager {
     private fun clear(context: Context) {
         mirrorTags(context).forEach { cancelMirror(context, it) }
         notificationManager(context).cancel(CODE_ID)
+    }
+
+    private fun getApps(context: Context, key: String): Set<String> =
+        prefs(context).getStringSet(key, null)?.toSet() ?: emptySet()
+
+    private fun toggleApp(context: Context, key: String, packageName: String): Set<String> {
+        val current = getApps(context, key)
+        val updated = if (packageName in current) current - packageName else current + packageName
+        update(context) { putStringSet(key, updated) }
+        return updated
     }
 
     private fun update(context: Context, edit: SharedPreferences.Editor.() -> Unit) {
@@ -158,7 +176,8 @@ object LiveUpdatesManager {
             progress = extras.getInt(Notification.EXTRA_PROGRESS, 0),
             progressMax = extras.getInt(Notification.EXTRA_PROGRESS_MAX, 0),
             indeterminate = extras.getBoolean(Notification.EXTRA_PROGRESS_INDETERMINATE, false),
-            inNavigationApps = sbn.packageName in getNavigationApps(context)
+            inNavigationApps = sbn.packageName in getNavigationApps(context),
+            inExcludedApps = sbn.packageName in getExcludedApps(context)
         )
     }
 

@@ -22,8 +22,9 @@ class LiveUpdatesManagerTest {
         progress: Int = 0,
         progressMax: Int = 0,
         indeterminate: Boolean = false,
-        inNavigationApps: Boolean = false
-    ) = LiveUpdatesManager.Source(category, flags, progress, progressMax, indeterminate, inNavigationApps)
+        inNavigationApps: Boolean = false,
+        inExcludedApps: Boolean = false
+    ) = LiveUpdatesManager.Source(category, flags, progress, progressMax, indeterminate, inNavigationApps, inExcludedApps)
 
     @Test
     fun progressNotificationsBecomeProgressUpdates() {
@@ -63,6 +64,18 @@ class LiveUpdatesManagerTest {
     }
 
     @Test
+    fun excludedAppsAreSkipped() {
+        val ongoing = Notification.FLAG_ONGOING_EVENT
+        assertNull(LiveUpdatesManager.kindOf(source(progressMax = 10, inExcludedApps = true), all))
+        assertNull(
+            LiveUpdatesManager.kindOf(
+                source(category = Notification.CATEGORY_NAVIGATION, flags = ongoing, inExcludedApps = true),
+                all
+            )
+        )
+    }
+
+    @Test
     fun percentIsClampedToTheRange() {
         assertEquals(30, LiveUpdatesManager.percentOf(source(progress = 3, progressMax = 10)))
         assertEquals(100, LiveUpdatesManager.percentOf(source(progress = 20, progressMax = 10)))
@@ -89,5 +102,10 @@ class LiveUpdatesManagerTest {
         assertEquals(setOf("com.maps"), LiveUpdatesManager.toggleNavigationApp(context, "com.maps"))
         assertEquals(setOf("com.maps"), LiveUpdatesManager.getNavigationApps(context))
         assertTrue(LiveUpdatesManager.toggleNavigationApp(context, "com.maps").isEmpty())
+
+        assertEquals(setOf("com.shop"), LiveUpdatesManager.toggleExcludedApp(context, "com.shop"))
+        assertEquals(setOf("com.shop"), LiveUpdatesManager.getExcludedApps(context))
+        assertTrue(LiveUpdatesManager.getNavigationApps(context).isEmpty())
+        assertTrue(LiveUpdatesManager.toggleExcludedApp(context, "com.shop").isEmpty())
     }
 }

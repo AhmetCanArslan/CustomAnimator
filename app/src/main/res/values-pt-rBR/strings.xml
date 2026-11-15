@@ -524,6 +524,8 @@ Duração do Animador: %3$.2f</string>
     <string name="live_updates_hide_original_desc">Remove a notificação de origem enquanto a atualização ao vivo aparece. Só funciona com notificações que podem ser dispensadas deslizando</string>
     <string name="live_updates_navigation_apps">Apps de navegação</string>
     <string name="live_updates_navigation_apps_desc">Apps que marcam a notificação como navegação são detectados sozinhos. Selecione outros aqui.</string>
+    <string name="live_updates_excluded_apps">Apps excluídos</string>
+    <string name="live_updates_excluded_apps_desc">As notificações desses apps nunca viram atualizações ao vivo</string>
     <string name="permission_live_updates">Mostrar atualizações ao vivo</string>
     <string name="permission_live_updates_desc">Permite que as notificações espelhadas apareçam como atualizações ao vivo na barra de status</string>
     <string name="permission_usage_access">Acesso ao uso</string>

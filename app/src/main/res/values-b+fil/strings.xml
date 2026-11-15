@@ -524,6 +524,8 @@ Tagal ng Animator: %3$.2f</string>
     <string name="live_updates_hide_original_desc">Inaalis ang pinagmulang notification habang nakikita ang live update. Gumagana lang sa mga notification na puwedeng i-swipe palayo</string>
     <string name="live_updates_navigation_apps">Mga navigation app</string>
     <string name="live_updates_navigation_apps_desc">Kusang nakikilala ang mga app na nagmamarka ng notification nila bilang navigation. Piliin dito ang iba pa.</string>
+    <string name="live_updates_excluded_apps">Mga hindi kasamang app</string>
+    <string name="live_updates_excluded_apps_desc">Hindi kailanman nagiging live update ang mga notification ng mga app na ito</string>
     <string name="permission_live_updates">Ipakita ang mga live update</string>
     <string name="permission_live_updates_desc">Pinapayagang lumabas ang mga ginayang notification bilang live update sa status bar</string>
     <string name="permission_usage_access">Access sa paggamit</string>

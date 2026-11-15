@@ -18,12 +18,15 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.arslan.customanimator.ui.components.AppCard
+import com.arslan.customanimator.ui.components.ConnectedChoiceGroup
 import com.arslan.customanimator.ui.components.DividerSoft
 import com.arslan.customanimator.ui.components.ScreenTopBar
 import com.arslan.customanimator.ui.components.screenContentPadding
 import com.arslan.customanimator.ui.components.SectionHeader
 import com.arslan.customanimator.ui.components.ToggleRow
 import com.arslan.customanimator.utils.LiveUpdatesManager
+
+private enum class LiveUpdatesAppList { EXCLUDED, NAVIGATION }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -43,8 +46,12 @@ fun LiveUpdatesScreen(
     var isHideOriginalEnabled by remember { mutableStateOf(LiveUpdatesManager.isHideOriginalEnabled(context)) }
     var isCodesEnabled by remember { mutableStateOf(LiveUpdatesManager.isCodesEnabled(context)) }
     var navigationApps by remember { mutableStateOf(LiveUpdatesManager.getNavigationApps(context)) }
+    var excludedApps by remember { mutableStateOf(LiveUpdatesManager.getExcludedApps(context)) }
+    var selectedList by remember { mutableStateOf(LiveUpdatesAppList.EXCLUDED) }
+    val shownList = if (isNavigationEnabled) selectedList else LiveUpdatesAppList.EXCLUDED
+    val shownApps = if (shownList == LiveUpdatesAppList.NAVIGATION) navigationApps else excludedApps
 
-    val appList = rememberAppListState(selectedPackages = navigationApps)
+    val appList = rememberAppListState(selectedPackages = shownApps)
 
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
@@ -146,21 +153,45 @@ fun LiveUpdatesScreen(
 
             if (isNavigationEnabled) {
                 item {
-                    SectionHeader(
-                        title = stringResource(R.string.live_updates_navigation_apps),
-                        subtitle = stringResource(R.string.live_updates_navigation_apps_desc)
+                    ConnectedChoiceGroup(
+                        options = listOf(
+                            LiveUpdatesAppList.EXCLUDED to stringResource(R.string.live_updates_excluded_apps),
+                            LiveUpdatesAppList.NAVIGATION to stringResource(R.string.live_updates_navigation_apps)
+                        ),
+                        selected = selectedList,
+                        onSelect = { selectedList = it }
                     )
                 }
+            }
 
-                appList(appList) { app ->
-                    AppRow(
-                        app = app,
-                        checked = app.packageName in navigationApps,
-                        onCheckedChange = {
-                            navigationApps = LiveUpdatesManager.toggleNavigationApp(context, app.packageName)
+            item {
+                val isNavigationList = shownList == LiveUpdatesAppList.NAVIGATION
+                SectionHeader(
+                    title = stringResource(
+                        if (isNavigationList) R.string.live_updates_navigation_apps else R.string.live_updates_excluded_apps
+                    ),
+                    subtitle = stringResource(
+                        if (isNavigationList) {
+                            R.string.live_updates_navigation_apps_desc
+                        } else {
+                            R.string.live_updates_excluded_apps_desc
                         }
                     )
-                }
+                )
+            }
+
+            appList(appList) { app ->
+                AppRow(
+                    app = app,
+                    checked = app.packageName in shownApps,
+                    onCheckedChange = {
+                        if (shownList == LiveUpdatesAppList.NAVIGATION) {
+                            navigationApps = LiveUpdatesManager.toggleNavigationApp(context, app.packageName)
+                        } else {
+                            excludedApps = LiveUpdatesManager.toggleExcludedApp(context, app.packageName)
+                        }
+                    }
+                )
             }
         }
     }

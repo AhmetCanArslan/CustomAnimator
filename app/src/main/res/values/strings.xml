@@ -127,6 +127,8 @@
     <string name="live_updates_hide_original_desc">Removes the source notification while the live update shows. Only works for notifications that can be swiped away</string>
     <string name="live_updates_navigation_apps">Navigation apps</string>
     <string name="live_updates_navigation_apps_desc">Apps that mark their notification as navigation are picked up on their own. Select any others here.</string>
+    <string name="live_updates_excluded_apps">Excluded apps</string>
+    <string name="live_updates_excluded_apps_desc">Notifications from these apps never become live updates</string>
     <string name="permission_live_updates">Show live updates</string>
     <string name="permission_live_updates_desc">Lets mirrored notifications appear as live updates in the status bar</string>
     <string name="permission_usage_access">Usage access</string>

@@ -524,6 +524,8 @@ Animatör Süresi: %3$.2f</string>
     <string name="live_updates_hide_original_desc">Canlı güncelleme görünürken kaynak bildirimi kaldırır. Yalnızca kaydırılarak kapatılabilen bildirimlerde çalışır</string>
     <string name="live_updates_navigation_apps">Navigasyon uygulamaları</string>
     <string name="live_updates_navigation_apps_desc">Bildirimini navigasyon olarak işaretleyen uygulamalar kendiliğinden algılanır. Diğerlerini buradan seç.</string>
+    <string name="live_updates_excluded_apps">Hariç tutulan uygulamalar</string>
+    <string name="live_updates_excluded_apps_desc">Bu uygulamaların bildirimleri hiçbir zaman canlı güncellemeye dönüşmez</string>
     <string name="permission_live_updates">Canlı güncellemeleri göster</string>
     <string name="permission_live_updates_desc">Yansıtılan bildirimlerin durum çubuğunda canlı güncelleme olarak görünmesini sağlar</string>
     <string name="permission_usage_access">Kullanım erişimi</string>
