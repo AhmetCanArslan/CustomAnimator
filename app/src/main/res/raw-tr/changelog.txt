@@ -1,3 +1,24 @@
+## 201 - 4.1
+- Gizlilik araçları (Araçlar): son erişimlerle App Ops denetimi, izin raporu, izleyici tarayıcı, uygulama hedefleri ve etkinlik geçmişi.
+- Veri Limitleri (Araçlar): uygulama başına mobil ve Wi-Fi veri limiti koy; kontrol sürekli sorgulama yerine kullanım anında yapılır.
+- Wi-Fi Analizörü (Araçlar): yakındaki ağları, kanalları ve sinyal gücünü gör.
+- Cihaz Sağlığı (Araçlar): cihaz bilgisi ile ekran, dokunma, çoklu dokunma, hoparlör, titreşim, fener, tuş ve sensör testleri.
+- NFC Araçları (Araçlar): NFC etiketlerini oku, yaz, incele ve NFC'yi aç ya da kapat.
+- Ayarlar Veritabanı (Araçlar): system, secure ve global ayarlarını gez ve düzenle; istersen yeniden başlatmadan sonra tekrar uygula.
+- Uygulama Bekleme Grupları (Araçlar): uygulamaları ya da tüm uygulamaları bir bekleme grubuna sabitle.
+- Oyun Modu: her oyun için çözünürlük ve FPS ayarla, Oyun Modu açılınca uygulanır.
+- Pil Sağlığı: son şarjdan bu yana pil raporu.
+- Yedekleme: yalnızca uygulamada oluşturduğun veriler yedeklenir, geri yüklerken hangi bölümlerin geleceğini seçebilirsin.
+- Bildirim filtreleri: yeni filtre düzenleyici, filtrelenen kayıtlar geçmişte gizlenir ve filtre bir geçmiş kaydından başlatılabilir.
+- OTP Kopyalayıcı: kopyalanan kod bildirimi göndereni, mesajı ve Kopyala eylemini gösterir, asıl bildirimi kapatabilir.
+- Yeni Ekranı Kilitle ve Medyayı Tara hızlı ayar kutucukları.
+- Canlı Güncellemeler: uygulama hariç tutma ve Samsung cihazlar için bir not.
+- Araç kategorileri daraltılabilir ve alfabetik sıralanır.
+- Sürekli bildirimler artık daha az kanal kullanıyor, kapatmak daha kolay.
+- Premium: ücretsiz denemeler artık sıfırlanmaz, limitler Premium'un açtığı her şeyi listeleyen bir ekran açar.
+- Daha düzenli ekranlar, hatırlanan kaydırma konumları ve metin alanı dışına dokununca her yerde klavye kapanır.
+- Düzeltmeler: bellek sıkıştırma, uzun kabuk komutu çıktısı ve bildirim widget'ındaki saatler.
+
 ## 200 - 4.0
 - Tüm reklamlar kaldırıldı ve tek seferlik satın alınan Premium eklendi. Reklamları Kaldır'ı aldıysan zaten Premium'sun.
 - Yeni Material 3 Expressive tasarım: tüm ekranlarda yeni uygulama çubukları, şekiller, anahtarlar, kaydırıcılar, seçim grupları ve hareketler.

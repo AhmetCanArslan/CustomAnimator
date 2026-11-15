@@ -1,3 +1,24 @@
+## 201 - 4.1
+- Ferramentas de privacidade (Ferramentas): auditoria de App Ops com acessos recentes, relatório de permissões, scanner de rastreadores, destinos de apps e histórico de atividades.
+- Limites de dados (Ferramentas): defina limites de dados móveis e Wi-Fi por app, verificados durante o uso em vez de consultas periódicas.
+- Analisador de Wi-Fi (Ferramentas): veja redes próximas, canais e intensidade do sinal.
+- Saúde do dispositivo (Ferramentas): informações do dispositivo e testes de tela, toque, multitoque, alto-falante, vibração, lanterna, botões e sensores.
+- Ferramentas NFC (Ferramentas): leia, grave e inspecione tags NFC e ative ou desative o NFC.
+- Banco de dados de configurações (Ferramentas): navegue e edite as configurações system, secure e global, com a opção de reaplicá-las após reiniciar.
+- Grupos de espera de apps (Ferramentas): fixe apps em um grupo de espera, ou todos de uma vez.
+- Modo jogo: defina resolução e FPS por jogo, aplicados quando o Modo jogo é ativado.
+- Saúde da bateria: um relatório da bateria desde a última carga.
+- Backup: só o que você criou no app é salvo, e ao restaurar você escolhe quais seções trazer de volta.
+- Filtros de notificação: novo editor de filtros, entradas filtradas ficam ocultas no histórico e um filtro pode começar de uma entrada do histórico.
+- Copiador de OTP: a notificação do código copiado mostra o remetente, a mensagem e a ação Copiar, e pode dispensar a notificação original.
+- Novos blocos de configurações rápidas Bloquear tela e Verificar mídia.
+- Atualizações ao vivo: exclua apps, além de uma observação para aparelhos Samsung.
+- As categorias de ferramentas podem ser recolhidas e estão em ordem alfabética.
+- As notificações contínuas agora usam menos canais, então é mais fácil desativá-las.
+- Premium: as tentativas grátis não são mais redefinidas, e os limites abrem uma tela com tudo o que o Premium desbloqueia.
+- Layouts mais limpos, posição de rolagem lembrada e tocar fora de um campo de texto oculta o teclado em todo lugar.
+- Correções: compactação de memória, saída longa de comandos shell e horários do widget de notificações.
+
 ## 200 - 4.0
 - Todos os anúncios foram removidos e o Premium foi adicionado, uma compra única. Se você comprou Remover anúncios, já tem o Premium.
 - Novo design Material 3 Expressive: novas barras, formas, interruptores, controles deslizantes, grupos de escolha e animações em todas as telas.

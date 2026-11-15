@@ -1,3 +1,24 @@
+## 201 - 4.1
+- Privacy tools (Tools): App Ops audit with recent accesses, permission report, tracker scanner, app targets and activity history.
+- Data Limits (Tools): set mobile and Wi-Fi data limits per app, checked as usage happens instead of polling.
+- Wi-Fi Analyzer (Tools): see nearby networks, channels and signal strength.
+- Device Health (Tools): device info plus screen, touch, multi-touch, speaker, vibration, flashlight, button and sensor tests.
+- NFC Tools (Tools): read, write and inspect NFC tags and turn NFC on or off.
+- Settings Database (Tools): browse and edit system, secure and global settings, with an option to reapply them after a reboot.
+- App Standby Buckets (Tools): pin apps to a standby bucket, or all apps at once.
+- Game Mode: set resolution and FPS per game, applied when Game Mode turns on.
+- Battery Health: a since-last-charge battery report.
+- Backup: only what you created in the app is backed up, and restoring lets you pick which sections to bring back.
+- Notification filters: a new filter editor, filtered entries are hidden from history, and filters can start from a history entry.
+- OTP Copier: the copied code notification shows the sender, message and a Copy action, and can dismiss the original notification.
+- New Lock Screen and Scan Media quick settings tiles.
+- Live Updates: exclude apps, plus a note for Samsung devices.
+- Tool categories can be collapsed and are sorted alphabetically.
+- Ongoing notifications now share fewer channels, so they are easier to turn off.
+- Premium: free tries no longer reset, and limits open a paywall that lists everything Premium unlocks.
+- Cleaner layouts, remembered scroll positions and tapping outside a text field now hides the keyboard everywhere.
+- Fixes: memory compaction, long shell command output and the notification widget's times.
+
 ## 200 - 4.0
 - Removed every ad and added Premium, a one-time purchase. If you bought Remove Ads, you already have Premium.
 - New Material 3 Expressive design: new app bars, shapes, switches, sliders, choice groups and motion on every screen.

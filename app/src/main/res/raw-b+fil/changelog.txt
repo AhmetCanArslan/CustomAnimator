@@ -1,3 +1,24 @@
+## 201 - 4.1
+- Privacy tools (Tools): App Ops audit na may mga kamakailang access, ulat ng pahintulot, tracker scanner, app targets at activity history.
+- Data Limits (Tools): magtakda ng mobile at Wi-Fi data limit bawat app, sinusuri habang ginagamit sa halip na paulit-ulit na pag-check.
+- Wi-Fi Analyzer (Tools): tingnan ang mga kalapit na network, channel at lakas ng signal.
+- Device Health (Tools): impormasyon ng device at mga test para sa screen, touch, multi-touch, speaker, vibration, flashlight, button at sensor.
+- NFC Tools (Tools): basahin, sulatan at suriin ang mga NFC tag at i-on o i-off ang NFC.
+- Settings Database (Tools): tingnan at i-edit ang system, secure at global settings, na may opsyong muling ilapat pagkatapos ng reboot.
+- App Standby Buckets (Tools): i-pin ang mga app sa isang standby bucket, o lahat ng app nang sabay.
+- Game Mode: itakda ang resolution at FPS bawat laro, inilalapat kapag naka-on ang Game Mode.
+- Battery Health: ulat ng baterya mula sa huling pag-charge.
+- Backup: ang ginawa mo lang sa app ang bina-back up, at sa pag-restore ay pipiliin mo kung aling mga seksyon ang ibabalik.
+- Notification filters: bagong filter editor, nakatago sa history ang mga na-filter, at puwedeng magsimula ng filter mula sa isang history entry.
+- OTP Copier: ipinapakita ng notification ng kinopyang code ang nagpadala, mensahe at Copy action, at puwedeng i-dismiss ang orihinal na notification.
+- Bagong Lock Screen at Scan Media quick settings tile.
+- Live Updates: mag-exclude ng mga app, at may paalala para sa mga Samsung device.
+- Puwedeng i-collapse ang mga kategorya ng tool at naka-ayos ang mga ito ayon sa alpabeto.
+- Mas kaunting channel na ang gamit ng mga ongoing notification, kaya mas madaling i-off.
+- Premium: hindi na nare-reset ang mga libreng subok, at nagbubukas ang mga limit ng paywall na naglilista ng lahat ng binubuksan ng Premium.
+- Mas malinis na layout, naaalala ang scroll position at nawawala ang keyboard kapag nag-tap sa labas ng text field kahit saan.
+- Mga ayos: memory compaction, mahabang output ng shell command at oras sa notification widget.
+
 ## 200 - 4.0
 - Inalis ang lahat ng ad at idinagdag ang Premium, isang beses na bayad. Kung bumili ka ng Remove Ads, may Premium ka na.
 - Bagong Material 3 Expressive na disenyo: bagong app bar, hugis, switch, slider, choice group, at galaw sa bawat screen.

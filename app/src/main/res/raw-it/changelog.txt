@@ -1,3 +1,24 @@
+## 201 - 4.1
+- Strumenti per la privacy (Strumenti): verifica App Ops con accessi recenti, report dei permessi, scanner di tracker, destinazioni delle app e cronologia attività.
+- Limiti dati (Strumenti): imposta limiti di dati mobili e Wi-Fi per app, controllati durante l'uso invece che con controlli periodici.
+- Analizzatore Wi-Fi (Strumenti): visualizza reti vicine, canali e potenza del segnale.
+- Stato del dispositivo (Strumenti): info sul dispositivo e test di schermo, tocco, multitouch, altoparlante, vibrazione, torcia, tasti e sensori.
+- Strumenti NFC (Strumenti): leggi, scrivi e ispeziona tag NFC e attiva o disattiva l'NFC.
+- Database impostazioni (Strumenti): sfoglia e modifica le impostazioni system, secure e global, con l'opzione di riapplicarle dopo il riavvio.
+- Gruppi di standby app (Strumenti): fissa le app in un gruppo di standby, o tutte insieme.
+- Modalità gioco: imposta risoluzione e FPS per ogni gioco, applicati quando la Modalità gioco si attiva.
+- Stato della batteria: un report della batteria dall'ultima ricarica.
+- Backup: viene salvato solo ciò che hai creato nell'app e al ripristino scegli quali sezioni recuperare.
+- Filtri notifiche: nuovo editor dei filtri, le voci filtrate sono nascoste dalla cronologia e un filtro può partire da una voce della cronologia.
+- Copia OTP: la notifica del codice copiato mostra mittente, messaggio e l'azione Copia, e può chiudere la notifica originale.
+- Nuovi riquadri delle impostazioni rapide Blocca schermo e Scansiona media.
+- Aggiornamenti live: escludi app, più una nota per i dispositivi Samsung.
+- Le categorie degli strumenti si possono comprimere e sono in ordine alfabetico.
+- Le notifiche persistenti ora usano meno canali, quindi è più facile disattivarle.
+- Premium: le prove gratuite non si azzerano più e i limiti aprono una schermata con tutto ciò che Premium sblocca.
+- Layout più puliti, posizioni di scorrimento ricordate e toccare fuori da un campo di testo nasconde la tastiera ovunque.
+- Correzioni: compattazione della memoria, output lungo dei comandi shell e orari del widget delle notifiche.
+
 ## 200 - 4.0
 - Rimossa ogni pubblicità e aggiunto Premium, un acquisto una tantum. Se hai acquistato Rimuovi pubblicità, hai già Premium.
 - Nuovo design Material 3 Expressive: nuove barre, forme, interruttori, cursori, gruppi di scelta e animazioni in ogni schermata.

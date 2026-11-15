@@ -1,3 +1,24 @@
+## 201 - 4.1
+- Alat privasi (Alat): audit App Ops dengan akses terbaru, laporan izin, pemindai pelacak, target aplikasi, dan riwayat aktivitas.
+- Batas Data (Alat): atur batas data seluler dan Wi-Fi per aplikasi, diperiksa saat digunakan, bukan dengan polling.
+- Penganalisis Wi-Fi (Alat): lihat jaringan di sekitar, saluran, dan kekuatan sinyal.
+- Kesehatan Perangkat (Alat): info perangkat serta tes layar, sentuhan, multi-sentuh, speaker, getaran, senter, tombol, dan sensor.
+- Alat NFC (Alat): baca, tulis, dan periksa tag NFC serta nyalakan atau matikan NFC.
+- Database Setelan (Alat): jelajahi dan edit setelan system, secure, dan global, dengan opsi menerapkannya lagi setelah reboot.
+- Bucket Standby Aplikasi (Alat): sematkan aplikasi ke bucket standby, atau semua aplikasi sekaligus.
+- Mode Game: atur resolusi dan FPS per game, diterapkan saat Mode Game aktif.
+- Kesehatan Baterai: laporan baterai sejak pengisian terakhir.
+- Cadangan: hanya yang Anda buat di aplikasi yang dicadangkan, dan saat memulihkan Anda memilih bagian yang dikembalikan.
+- Filter notifikasi: editor filter baru, entri yang difilter disembunyikan dari riwayat, dan filter bisa dimulai dari entri riwayat.
+- Penyalin OTP: notifikasi kode yang disalin menampilkan pengirim, pesan, dan tindakan Salin, serta dapat menutup notifikasi aslinya.
+- Ubin setelan cepat baru Kunci Layar dan Pindai Media.
+- Live Update: kecualikan aplikasi, plus catatan untuk perangkat Samsung.
+- Kategori alat bisa diciutkan dan diurutkan menurut abjad.
+- Notifikasi berkelanjutan kini memakai lebih sedikit saluran, jadi lebih mudah dimatikan.
+- Premium: percobaan gratis tidak lagi direset, dan batas membuka layar yang mencantumkan semua yang dibuka Premium.
+- Tata letak lebih rapi, posisi gulir diingat, dan mengetuk di luar kolom teks menyembunyikan keyboard di mana saja.
+- Perbaikan: pemadatan memori, output perintah shell yang panjang, dan waktu di widget notifikasi.
+
 ## 200 - 4.0
 - Semua iklan dihapus dan Premium ditambahkan, pembelian sekali bayar. Jika Anda membeli Hapus Iklan, Anda sudah memiliki Premium.
 - Desain Material 3 Expressive baru: bilah aplikasi, bentuk, sakelar, penggeser, grup pilihan, dan animasi baru di semua layar.
