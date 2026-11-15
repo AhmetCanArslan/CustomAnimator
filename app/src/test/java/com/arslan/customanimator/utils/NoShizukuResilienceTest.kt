@@ -70,6 +70,11 @@ class NoShizukuResilienceTest {
     }
 
     @Test
+    fun mediaScanFailsWithoutShizuku() {
+        assertFalse(MediaScanManager.scanInternalStorage())
+    }
+
+    @Test
     fun nfcRadioToggleFailsWithoutShizuku() {
         assertFalse(NfcToolsManager.setEnabled(true))
         assertFalse(NfcToolsManager.setEnabled(false))
