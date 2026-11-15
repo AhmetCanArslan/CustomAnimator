@@ -14,6 +14,7 @@ import com.arslan.customanimator.service.AlwaysOnDisplayTileService
 import com.arslan.customanimator.service.CaffeineTileService
 import com.arslan.customanimator.service.GameModeTileService
 import com.arslan.customanimator.service.LockScreenTileService
+import com.arslan.customanimator.service.MediaScanTileService
 import com.arslan.customanimator.service.RestartSystemUiTileService
 import com.arslan.customanimator.service.ScreenshotTileService
 import com.arslan.customanimator.service.SoundTileService
@@ -57,6 +58,13 @@ object BuiltInTiles {
             R.string.qs_tiles_builtin_restart_system_ui_desc,
             R.drawable.ic_tile_restart_alt,
             RestartSystemUiTileService::class.java
+        ),
+        Entry(
+            "media_scan",
+            R.string.media_scan_tile_label,
+            R.string.qs_tiles_builtin_media_scan_desc,
+            R.drawable.ic_tile_perm_media,
+            MediaScanTileService::class.java
         ),
         Entry(
             "lock_screen",
