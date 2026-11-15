@@ -445,8 +445,6 @@
     <string name="fps_meter_hint">اسحب العداد لتحريكه. أوقف تشغيله لإزالة التراكب.</string>
     <string name="fps_overlay_value">%1$d إطار/ثانية</string>
     <string name="fps_overlay_permission_needed">اسمح بالعرض فوق التطبيقات الأخرى لإظهار عداد FPS.</string>
-    <string name="fps_overlay_channel_name">عداد FPS</string>
-    <string name="fps_overlay_channel_desc">يظهر أثناء تشغيل تراكب FPS</string>
     <string name="fps_overlay_notif_title">عداد FPS يعمل</string>
     <string name="fps_overlay_notif_text">اضغط لفتح Custom Animator وإيقاف العداد</string>
     <string name="lock_screen_rotation">قفل دوران الشاشة</string>

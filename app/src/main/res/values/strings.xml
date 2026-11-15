@@ -454,8 +454,6 @@ Animator Duration: %3$.2f</string>
     <string name="fps_meter_hint">Drag the counter to move it. Turn this off to remove the overlay.</string>
     <string name="fps_overlay_value">%1$d FPS</string>
     <string name="fps_overlay_permission_needed">Allow display over other apps to show the FPS meter.</string>
-    <string name="fps_overlay_channel_name">FPS Meter</string>
-    <string name="fps_overlay_channel_desc">Shows while the FPS overlay is running</string>
     <string name="fps_overlay_notif_title">FPS Meter running</string>
     <string name="fps_overlay_notif_text">Tap to open Custom Animator and turn it off</string>
     <string name="lock_screen_rotation">Lock Screen Rotation</string>

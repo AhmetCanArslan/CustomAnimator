@@ -1,8 +1,6 @@
 package com.arslan.customanimator.service
 
 import android.annotation.SuppressLint
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.app.Service
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -24,6 +22,7 @@ import androidx.core.content.ContextCompat
 import com.arslan.customanimator.MainActivity
 import com.arslan.customanimator.R
 import com.arslan.customanimator.utils.FpsOverlayManager
+import com.arslan.customanimator.utils.NotificationChannels
 import com.arslan.customanimator.utils.SystemMeterMetric
 import com.arslan.customanimator.utils.SystemMetricsReader
 import kotlinx.coroutines.CoroutineScope
@@ -40,7 +39,6 @@ import kotlin.math.roundToInt
 class FpsOverlayService : Service() {
 
     companion object {
-        private const val CHANNEL_ID = "fps_overlay_channel"
         private const val NOTIF_ID = 4202
         private const val UPDATE_INTERVAL_NS = 500_000_000L
         private const val METRICS_INTERVAL_MS = 1000L
@@ -82,7 +80,7 @@ class FpsOverlayService : Service() {
     override fun onCreate() {
         super.onCreate()
         windowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
-        createNotificationChannel()
+        NotificationChannels.ensure(this)
         startForeground(NOTIF_ID, buildNotification())
         registerReceiver(
             screenReceiver,
@@ -292,23 +290,6 @@ class FpsOverlayService : Service() {
             SystemMetricsReader.batteryCurrentMa(this)?.let { getString(R.string.meter_value_battery_current, it) }
     }
 
-    private fun createNotificationChannel() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val manager = getSystemService(NotificationManager::class.java)
-            if (manager.getNotificationChannel(CHANNEL_ID) == null) {
-                val channel = NotificationChannel(
-                    CHANNEL_ID,
-                    getString(R.string.fps_overlay_channel_name),
-                    NotificationManager.IMPORTANCE_LOW
-                ).apply {
-                    setSound(null, null)
-                    description = getString(R.string.fps_overlay_channel_desc)
-                }
-                manager.createNotificationChannel(channel)
-            }
-        }
-    }
-
     private fun buildNotification(): android.app.Notification {
         val pendingIntent = android.app.PendingIntent.getActivity(
             this,
@@ -316,7 +297,7 @@ class FpsOverlayService : Service() {
             Intent(this, MainActivity::class.java),
             android.app.PendingIntent.FLAG_IMMUTABLE
         )
-        return NotificationCompat.Builder(this, CHANNEL_ID)
+        return NotificationCompat.Builder(this, NotificationChannels.CAN_BE_DISABLED)
             .setContentTitle(getString(R.string.fps_overlay_notif_title))
             .setContentText(getString(R.string.fps_overlay_notif_text))
             .setSmallIcon(R.drawable.ic_notification_fps)

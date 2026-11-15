@@ -473,8 +473,6 @@
     <string name="fps_meter_hint">Перетащите счётчик, чтобы переместить его. Выключите, чтобы убрать наложение.</string>
     <string name="fps_overlay_value">%1$d FPS</string>
     <string name="fps_overlay_permission_needed">Разрешите наложение поверх других приложений, чтобы показать счётчик FPS.</string>
-    <string name="fps_overlay_channel_name">Счётчик FPS</string>
-    <string name="fps_overlay_channel_desc">Отображается, пока работает наложение FPS</string>
     <string name="fps_overlay_notif_title">Счётчик FPS работает</string>
     <string name="fps_overlay_notif_text">Нажмите, чтобы открыть Custom Animator и выключить счётчик</string>
     <string name="wifi_password_manager">Менеджер паролей Wi-Fi</string>

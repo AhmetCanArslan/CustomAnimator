@@ -493,8 +493,6 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="fps_meter_hint">Trascina il contatore per spostarlo. Disattiva per rimuovere l\'overlay.</string>
     <string name="fps_overlay_value">%1$d FPS</string>
     <string name="fps_overlay_permission_needed">Consenti la visualizzazione sopra le altre app per mostrare il contatore FPS.</string>
-    <string name="fps_overlay_channel_name">Contatore FPS</string>
-    <string name="fps_overlay_channel_desc">Visibile mentre l\'overlay FPS è attivo</string>
     <string name="fps_overlay_notif_title">Contatore FPS attivo</string>
     <string name="fps_overlay_notif_text">Tocca per aprire Custom Animator e disattivare il contatore</string>
     <string name="wifi_password_manager">Gestore password Wi-Fi</string>

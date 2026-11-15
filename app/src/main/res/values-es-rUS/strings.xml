@@ -473,8 +473,6 @@ Duración del Animador: %3$.2f</string>
     <string name="fps_meter_hint">Arrastra el contador para moverlo. Desactiva esto para quitar el indicador.</string>
     <string name="fps_overlay_value">%1$d FPS</string>
     <string name="fps_overlay_permission_needed">Permite mostrar sobre otras apps para ver el indicador de FPS.</string>
-    <string name="fps_overlay_channel_name">Indicador de FPS</string>
-    <string name="fps_overlay_channel_desc">Se muestra mientras el indicador de FPS está activo</string>
     <string name="fps_overlay_notif_title">Indicador de FPS activo</string>
     <string name="fps_overlay_notif_text">Toca para abrir Custom Animator y desactivar el indicador</string>
     <string name="wifi_password_manager">Gestor de contraseñas Wi-Fi</string>

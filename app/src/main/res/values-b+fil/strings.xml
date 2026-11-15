@@ -473,8 +473,6 @@ Tagal ng Animator: %3$.2f</string>
     <string name="fps_meter_hint">I-drag ang counter para ilipat ito. I-off ito para alisin ang overlay.</string>
     <string name="fps_overlay_value">%1$d FPS</string>
     <string name="fps_overlay_permission_needed">Payagan ang pagpapakita sa ibabaw ng ibang app para makita ang FPS meter.</string>
-    <string name="fps_overlay_channel_name">FPS Meter</string>
-    <string name="fps_overlay_channel_desc">Lumalabas habang tumatakbo ang FPS overlay</string>
     <string name="fps_overlay_notif_title">Tumatakbo ang FPS Meter</string>
     <string name="fps_overlay_notif_text">I-tap para buksan ang Custom Animator at i-off ang FPS meter</string>
     <string name="wifi_password_manager">Wi-Fi Password Manager</string>
