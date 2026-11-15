@@ -1139,8 +1139,6 @@
     <string name="screenshot_overlay_test">Проверить положение</string>
     <string name="screenshot_overlay_copy_desc">Копировать скриншот и удалить</string>
     <string name="screenshot_overlay_delete_desc">Удалить скриншот</string>
-    <string name="screenshot_channel_watcher_name">Наблюдение за скриншотами</string>
-    <string name="screenshot_channel_watcher_desc">Постоянное уведомление во время отслеживания новых скриншотов</string>
     <string name="screenshot_channel_alert_name">Оповещения о скриншотах</string>
     <string name="screenshot_channel_alert_desc">Предпросмотр и действия для новых скриншотов</string>
     <string name="screenshot_watcher_title">Отслеживание скриншотов</string>

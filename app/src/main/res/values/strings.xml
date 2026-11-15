@@ -1205,8 +1205,6 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="screenshot_overlay_test">Test position</string>
     <string name="screenshot_overlay_copy_desc">Copy screenshot and delete</string>
     <string name="screenshot_overlay_delete_desc">Delete screenshot</string>
-    <string name="screenshot_channel_watcher_name">Screenshot watcher</string>
-    <string name="screenshot_channel_watcher_desc">Ongoing notification while listening for new screenshots</string>
     <string name="screenshot_channel_alert_name">Screenshot alerts</string>
     <string name="screenshot_channel_alert_desc">Preview and actions for new screenshots</string>
     <string name="screenshot_watcher_title">Watching for screenshots</string>

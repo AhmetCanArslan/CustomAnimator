@@ -1157,8 +1157,6 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="screenshot_overlay_test">Prova la posizione</string>
     <string name="screenshot_overlay_copy_desc">Copia screenshot ed elimina</string>
     <string name="screenshot_overlay_delete_desc">Elimina screenshot</string>
-    <string name="screenshot_channel_watcher_name">Monitor screenshot</string>
-    <string name="screenshot_channel_watcher_desc">Notifica permanente mentre vengono monitorati i nuovi screenshot</string>
     <string name="screenshot_channel_alert_name">Avvisi screenshot</string>
     <string name="screenshot_channel_alert_desc">Anteprima e azioni per i nuovi screenshot</string>
     <string name="screenshot_watcher_title">Monitoraggio degli screenshot</string>

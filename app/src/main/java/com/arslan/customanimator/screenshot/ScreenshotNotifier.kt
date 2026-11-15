@@ -1,52 +1,27 @@
 package com.arslan.customanimator.screenshot
 
 import android.app.Notification
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
-import android.os.Build
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.arslan.customanimator.R
+import com.arslan.customanimator.utils.NotificationChannels
 
 object ScreenshotNotifier {
 
     private const val TAG = "ScreenshotNotifier"
 
-    const val CHANNEL_WATCHER = "screenshot_actions_watcher"
-    const val CHANNEL_ALERT = "screenshot_actions_alert"
-
     const val WATCHER_NOTIFICATION_ID = 4711
 
-    fun ensureChannels(context: Context) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
-        val nm = context.getSystemService(NotificationManager::class.java)
-
-        val watcher = NotificationChannel(
-            CHANNEL_WATCHER,
-            context.getString(R.string.screenshot_channel_watcher_name),
-            NotificationManager.IMPORTANCE_LOW
-        ).apply { description = context.getString(R.string.screenshot_channel_watcher_desc) }
-
-        val alert = NotificationChannel(
-            CHANNEL_ALERT,
-            context.getString(R.string.screenshot_channel_alert_name),
-            NotificationManager.IMPORTANCE_HIGH
-        ).apply { description = context.getString(R.string.screenshot_channel_alert_desc) }
-
-        nm.createNotificationChannel(watcher)
-        nm.createNotificationChannel(alert)
-    }
-
     fun buildWatcherNotification(context: Context): Notification =
-        NotificationCompat.Builder(context, CHANNEL_WATCHER)
+        NotificationCompat.Builder(context, NotificationChannels.CAN_BE_DISABLED)
             .setSmallIcon(R.drawable.ic_notification_screenshot)
             .setContentTitle(context.getString(R.string.screenshot_watcher_title))
             .setContentText(context.getString(R.string.screenshot_watcher_text))
             .setOngoing(true)
-            .setPriority(NotificationCompat.PRIORITY_LOW)
+            .setPriority(NotificationCompat.PRIORITY_MIN)
             .setCategory(NotificationCompat.CATEGORY_SERVICE)
             .build()
 
@@ -59,7 +34,7 @@ object ScreenshotNotifier {
             null
         }
 
-        val builder = NotificationCompat.Builder(context, CHANNEL_ALERT)
+        val builder = NotificationCompat.Builder(context, NotificationChannels.SCREENSHOT_ALERTS)
             .setSmallIcon(R.drawable.ic_notification_screenshot)
             .setContentTitle(context.getString(R.string.screenshot_alert_title))
             .setContentText(item.name)

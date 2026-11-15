@@ -1137,8 +1137,6 @@ Durasi Animator: %3$.2f</string>
     <string name="screenshot_overlay_test">Uji posisi</string>
     <string name="screenshot_overlay_copy_desc">Salin tangkapan layar lalu hapus</string>
     <string name="screenshot_overlay_delete_desc">Hapus tangkapan layar</string>
-    <string name="screenshot_channel_watcher_name">Pemantau tangkapan layar</string>
-    <string name="screenshot_channel_watcher_desc">Notifikasi berjalan selama memantau tangkapan layar baru</string>
     <string name="screenshot_channel_alert_name">Peringatan tangkapan layar</string>
     <string name="screenshot_channel_alert_desc">Pratinjau dan tindakan untuk tangkapan layar baru</string>
     <string name="screenshot_watcher_title">Memantau tangkapan layar</string>

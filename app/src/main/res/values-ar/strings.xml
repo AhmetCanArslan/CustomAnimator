@@ -1195,8 +1195,6 @@
     <string name="screenshot_overlay_test">اختبار الموضع</string>
     <string name="screenshot_overlay_copy_desc">نسخ لقطة الشاشة وحذفها</string>
     <string name="screenshot_overlay_delete_desc">حذف لقطة الشاشة</string>
-    <string name="screenshot_channel_watcher_name">مراقب لقطات الشاشة</string>
-    <string name="screenshot_channel_watcher_desc">إشعار مستمر أثناء الاستماع للقطات شاشة جديدة</string>
     <string name="screenshot_channel_alert_name">تنبيهات لقطات الشاشة</string>
     <string name="screenshot_channel_alert_desc">معاينة وإجراءات للقطات الشاشة الجديدة</string>
     <string name="screenshot_watcher_title">جارٍ مراقبة لقطات الشاشة</string>

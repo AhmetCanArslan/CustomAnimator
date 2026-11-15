@@ -1145,8 +1145,6 @@ Animatör Süresi: %3$.2f</string>
     <string name="screenshot_overlay_test">Konumu dene</string>
     <string name="screenshot_overlay_copy_desc">Ekran görüntüsünü kopyala ve sil</string>
     <string name="screenshot_overlay_delete_desc">Ekran görüntüsünü sil</string>
-    <string name="screenshot_channel_watcher_name">Ekran görüntüsü izleyici</string>
-    <string name="screenshot_channel_watcher_desc">Yeni ekran görüntüleri izlenirken görünen kalıcı bildirim</string>
     <string name="screenshot_channel_alert_name">Ekran görüntüsü uyarıları</string>
     <string name="screenshot_channel_alert_desc">Yeni ekran görüntüleri için önizleme ve eylemler</string>
     <string name="screenshot_watcher_title">Ekran görüntüleri izleniyor</string>

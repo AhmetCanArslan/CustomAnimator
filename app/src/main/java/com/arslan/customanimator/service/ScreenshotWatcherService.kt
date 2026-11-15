@@ -22,6 +22,7 @@ import com.arslan.customanimator.screenshot.ScreenshotItem
 import com.arslan.customanimator.screenshot.ScreenshotNotifier
 import com.arslan.customanimator.screenshot.ScreenshotOverlay
 import com.arslan.customanimator.screenshot.ScreenshotPrefs
+import com.arslan.customanimator.utils.NotificationChannels
 
 class ScreenshotWatcherService : Service() {
 
@@ -40,7 +41,7 @@ class ScreenshotWatcherService : Service() {
     override fun onCreate() {
         super.onCreate()
         prefs = ScreenshotPrefs(this)
-        ScreenshotNotifier.ensureChannels(this)
+        NotificationChannels.ensure(this)
         workerThread = HandlerThread("screenshot-observer").apply { start() }
         handler = Handler(workerThread.looper)
         overlay = ScreenshotOverlay(this)

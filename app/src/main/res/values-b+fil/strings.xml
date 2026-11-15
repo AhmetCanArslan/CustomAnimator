@@ -1137,8 +1137,6 @@ Tagal ng Animator: %3$.2f</string>
     <string name="screenshot_overlay_test">Subukan ang posisyon</string>
     <string name="screenshot_overlay_copy_desc">Kopyahin ang screenshot at burahin</string>
     <string name="screenshot_overlay_delete_desc">Burahin ang screenshot</string>
-    <string name="screenshot_channel_watcher_name">Tagabantay ng screenshot</string>
-    <string name="screenshot_channel_watcher_desc">Tuloy-tuloy na notification habang binabantayan ang mga bagong screenshot</string>
     <string name="screenshot_channel_alert_name">Mga alerto sa screenshot</string>
     <string name="screenshot_channel_alert_desc">Preview at mga aksyon para sa bagong screenshot</string>
     <string name="screenshot_watcher_title">Binabantayan ang mga screenshot</string>

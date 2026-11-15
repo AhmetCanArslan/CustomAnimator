@@ -1137,8 +1137,6 @@ Duração do Animador: %3$.2f</string>
     <string name="screenshot_overlay_test">Testar posição</string>
     <string name="screenshot_overlay_copy_desc">Copiar captura e excluir</string>
     <string name="screenshot_overlay_delete_desc">Excluir captura</string>
-    <string name="screenshot_channel_watcher_name">Monitor de capturas</string>
-    <string name="screenshot_channel_watcher_desc">Notificação contínua enquanto novas capturas são monitoradas</string>
     <string name="screenshot_channel_alert_name">Alertas de captura</string>
     <string name="screenshot_channel_alert_desc">Prévia e ações para novas capturas</string>
     <string name="screenshot_watcher_title">Monitorando capturas</string>
