@@ -1,4 +1,4 @@
-## 201 - 4.1
+## 202 - 4.1
 - Privacy tools (Tools): App Ops audit with recent accesses, permission report, tracker scanner, app targets and activity history.
 - Data Limits (Tools): set mobile and Wi-Fi data limits per app, checked as usage happens instead of polling.
 - Wi-Fi Analyzer (Tools): see nearby networks, channels and signal strength.
@@ -31,7 +31,7 @@
 - APK Installer (Tools): install APK, APKS and XAPK files through Shizuku.
 - App Search: find any app or setting from the home bar.
 - Shortcuts: add a shortcut as a home-screen widget to hide the app badge, and use the app's original icons.
-- Compile Booster is now a full screen with per-app results.
+- App Compiler is now a full screen with per-app results.
 - APK Extractor: choose the folder where APKs are saved.
 - System Meter tile, WhatsApp folders open in Files, a notification log detail view and a clearer reason when a Shizuku action fails.
 - Screenshot overlay slides in from the edge and dismisses with a swipe to the edge.
@@ -41,7 +41,7 @@
 - Shortcuts (Tools): pin apps, hidden activities, app long-press shortcuts, files, folders, photos, links and commands to your home screen.
 - Button Remapper (Tools): choose what holding the power button does, including custom actions like the flashlight or a screenshot.
 - APK Icon Changer and APK Extractor (Tools): change an installed app's icon, or save any app's APK to Download/CustomAnimator.
-- WhatsApp Cleaner (Optimizer): delete old WhatsApp media and backups by category and age.
+- WhatsApp Cleaner (Maintenance): delete old WhatsApp media and backups by category and age.
 - OTP Copier (Tools): verification codes in notifications are copied automatically.
 - Save on device (Tools): share anything to this app to save it to a folder or copy it.
 - Notification Filters (Notifications): filters can now remove matching notifications; rules, filters and history are on one screen.
@@ -51,7 +51,7 @@
 
 ## 190 - 3.7
 - Per-app features (Auto Force-Stop, Permission Disabler, per-app width, refresh rate and threading) no longer need Usage Access — the foreground app is now detected through Shizuku, instantly and without polling.
-- Optimizer: new Exclusion List for apps that Close Background Apps and Performance Booster should never force-stop, confirmation before closing apps or clearing caches, and a count of closed apps.
+- Maintenance: new Exclusion List for apps that Close Background Apps and Full Maintenance should never force-stop, confirmation before closing apps or clearing caches, and a count of closed apps.
 - Screenshot notifications can now dismiss themselves automatically after a delay you choose.
 - Carrier name changes are more reliable.
 - Fewer ads: full-screen ads are limited to 2 per day, at least 20 minutes apart; if no rewarded ad is available, the feature unlocks for free.
@@ -67,7 +67,7 @@
 
 ## 186 - 3.5
 - Status Bar Icon Manager (Tools): toggle 40+ icons — clock, battery, Wi-Fi, hotspot, NFC and more — grouped by Status, Connectivity, Sound and System, with Show all / Hide all.
-- New Optimizer tab (replaces Boost & Cleaner): Cleaner frees space and memory in one tap, Performance Booster does a deeper step-by-step tune-up — now in one screen.
+- New Maintenance tab: Quick Clean clears app caches and closes background apps, Full Maintenance also recompiles apps step by step, now in one screen.
 - Rebuilt Quick Settings tiles: Placed vs. Add a tile lists, expandable categories with counts, advanced options and a simpler custom toggle builder; new Restart System UI tile, Sound tile now managed here.
 - Smoother navigation: HomeTopBar extracted, ExpressiveNavBar refreshed and animation preview re-timed for less jank.
 - More reliable tiles & permissions: all tiles share BaseTileService and Shizuku now uses awaitShizukuPermission for stable binder handling.
@@ -96,12 +96,12 @@
 - Per-app width: set a different smallest width for each app and apply it automatically while the app is in the foreground.
 - Game Mode improvements: more reliable background-app tracking and improved notifications.
 - Expanded terminal command suggestions and Arabic language support.
-- Boost: a new System performance boost page to maximize your mobile performance.
+- New system tools page for closing apps and clearing caches.
 
 ## 174 - 3.1
 - Profiles: bundle animation scales, screen width, battery presets and developer toggles into one profile and apply it with a tap.
 - Notification widget: a home screen widget listing the notifications matched by the new "Show on widget" rule action.
-- Boost widget: one tap clears app caches and closes background apps, showing the freed storage and RAM; tiny, normal and wide layouts.
+- Quick Clean widget: one tap clears app caches and closes background apps; tiny, normal and wide layouts.
 - Per-app DPI: set a DPI for each app, applied automatically when the app comes to the foreground and reverted when it leaves.
 - Always On Display: new AOD Quick Settings tile.
 - Developer: added "Disable rotation suggestions" and "Remove high volume warning", applied again after a reboot.

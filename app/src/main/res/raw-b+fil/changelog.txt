@@ -1,4 +1,4 @@
-## 201 - 4.1
+## 202 - 4.1
 - Privacy tools (Tools): App Ops audit na may mga kamakailang access, ulat ng pahintulot, tracker scanner, app targets at activity history.
 - Data Limits (Tools): magtakda ng mobile at Wi-Fi data limit bawat app, sinusuri habang ginagamit sa halip na paulit-ulit na pag-check.
 - Wi-Fi Analyzer (Tools): tingnan ang mga kalapit na network, channel at lakas ng signal.
@@ -31,7 +31,7 @@
 - APK Installer (Tools): mag-install ng APK, APKS, at XAPK files gamit ang Shizuku.
 - App Search: hanapin ang anumang app o setting mula sa home bar.
 - Shortcuts: idagdag ang shortcut bilang widget para itago ang app badge, at gamitin ang orihinal na icon ng mga app.
-- Full screen na ang Compile Booster na may resulta kada app.
+- Full screen na ngayon ang App Compiler na may resulta kada app.
 - APK Extractor: piliin ang folder kung saan sine-save ang mga APK.
 - System Meter tile, bumubukas sa Files ang mga WhatsApp folder, detalye ng notification log, at mas malinaw na dahilan kapag pumalya ang Shizuku action.
 - Dumudulas mula sa gilid ang screenshot overlay at isinasara sa pag-swipe sa gilid.
@@ -41,7 +41,7 @@
 - Mga Shortcut (Mga tool): i-pin sa home screen ang mga app, nakatagong activity, long-press shortcut ng app, file, folder, larawan, link at command.
 - Button Remapper (Mga tool): piliin ang gagawin ng matagal na pagpindot sa power button, kasama ang custom na aksyon gaya ng flashlight o screenshot.
 - Pampalit ng Icon ng APK at Pang-extract ng APK (Mga tool): palitan ang icon ng naka-install na app, o i-save ang APK ng kahit anong app sa Download/CustomAnimator.
-- WhatsApp Cleaner (Optimizer): burahin ang lumang media at backup ng WhatsApp ayon sa kategorya at tagal.
+- WhatsApp Cleaner (Maintenance): burahin ang lumang media at backup ng WhatsApp ayon sa kategorya at tagal.
 - OTP Copier (Mga tool): awtomatikong kinokopya ang mga verification code sa mga notification.
 - I-save sa device (Mga tool): i-share ang kahit ano sa app na ito para i-save sa folder o kopyahin.
 - Mga filter ng notification (Mga notification): kaya nang alisin ng mga filter ang tumutugmang notification; nasa iisang screen ang mga rule, filter at history.
@@ -51,7 +51,7 @@
 
 ## 190 - 3.7
 - Hindi na kailangan ng Usage Access ang mga per-app feature (Auto Force-Stop, Permission Disabler, per-app width, refresh rate at threading) — natutukoy na ang app sa foreground sa pamamagitan ng Shizuku, agad-agad at walang polling.
-- Optimizer: bagong Exclusion List para sa mga app na hindi kailanman ifo-force-stop ng Close Background Apps at Performance Booster, kumpirmasyon bago magsara ng app o maglinis ng cache, at bilang ng mga naisarang app.
+- Maintenance: bagong Exclusion List para sa mga app na hindi dapat i-force stop ng Close Background Apps at Full Maintenance, kumpirmasyon bago magsara ng app o mag-clear ng cache, at bilang ng mga isinarang app.
 - Puwede nang kusang mawala ang screenshot notification pagkatapos ng delay na pinili mo.
 - Mas maaasahan na ang pagpalit ng carrier name.
 - Mas kaunting ad: hanggang 2 full-screen ad lang bawat araw, may pagitang hindi bababa sa 20 minuto; kapag walang rewarded ad, libre nang mabubuksan ang feature.
@@ -67,7 +67,7 @@
 
 ## 186 - 3.5
 - Status Bar Icon Manager (Tools): i-toggle ang 40+ icon — orasan, baterya, Wi-Fi, hotspot, NFC atbp. — naka-grupo sa Status, Connectivity, Sound at System, may Show all / Hide all.
-- Bagong Optimizer tab (pamalit sa Boost at Cleaner): Cleaner naglilinis ng space at memory sa isang tap, Performance Booster mas malalim na step-by-step tune-up — iisang screen na ngayon.
+- Bagong Maintenance tab: kinaklaro ng Quick Clean ang cache at isinasara ang mga background app, nire-recompile rin ng Full Maintenance ang mga app, nasa iisang screen na.
 - Muling binuong Quick Settings tiles: Placed vs. Add a tile lists, expandable categories na may bilang, advanced options at mas simpleng custom toggle builder; bagong Restart System UI tile, Sound tile dito na pinamamahalaan.
 - Mas maayos na navigation: hiniwalay ang HomeTopBar, ni-refresh ang ExpressiveNavBar at muling tiniming ang animation preview para bawas jank.
 - Mas maaasahang tiles at permiso: lahat ng tile naka-BaseTileService at gumagamit na ang Shizuku ng awaitShizukuPermission para sa stable binder.
@@ -96,12 +96,12 @@
 - Lapad bawat app: magtakda ng magkakaibang minimum na lapad para sa bawat app at awtomatikong ilapat ito kapag nasa foreground ang app.
 - Mga pagpapahusay sa Game Mode: mas maaasahang pagsubaybay sa mga background app at pinahusay na notification.
 - Mas maraming mungkahi ng terminal command at suporta sa wikang Arabic.
-- Boost: bagong pahina ng pagpapalakas ng performance ng system para ma-maximize ang performance ng iyong telepono.
+- Bagong page ng system tools para sa pagsasara ng app at pag-clear ng cache.
 
 ## 174 - 3.1
 - Mga Profile: pagsamahin ang animation scale, lapad ng screen, battery preset at developer toggle sa isang profile at ilapat ito sa isang tap.
 - Notification widget: widget sa home screen na naglilista ng mga notification na tumugma sa bagong rule action na "Ipakita sa widget".
-- Boost widget: isang tap para linisin ang cache ng mga app at isara ang mga app sa background, at ipakita ang nabakanteng storage at RAM; maliit, normal at malapad na layout.
+- Quick Clean widget: isang tap para i-clear ang cache ng app at isara ang mga background app; tiny, normal at wide na layout.
 - DPI kada app: magtakda ng DPI para sa bawat app, awtomatikong inilalapat kapag nasa harap ang app at ibinabalik kapag umalis ito.
 - Always On Display: bagong AOD tile sa Quick Settings.
 - Developer: idinagdag ang "I-off ang mungkahi sa pag-rotate" at "Alisin ang babala sa malakas na volume", muling inilalapat pagkatapos mag-reboot.

@@ -23,7 +23,7 @@
     <string name="tools_section_performance">Display &amp; performance</string>
     <string name="tools_section_system_ui">System UI</string>
     <string name="tools_section_connectivity">Connectivity</string>
-    <string name="more_compile_booster_desc">Recompile apps for faster launches</string>
+    <string name="more_compile_booster_desc">Runs Android\'s app compilation (dexopt) for installed apps</string>
     <string name="developer_section_debugging">Debugging</string>
     <string name="developer_section_drawing">Input &amp; drawing</string>
     <string name="developer_needs_shizuku">These actions require Shizuku to be connected.</string>
@@ -67,7 +67,7 @@
     <string name="button_action_notifications">Open notifications</string>
     <string name="button_action_quick_settings">Open quick settings</string>
     <string name="button_action_recent_apps">Recent apps</string>
-    <string name="button_action_free_memory">Free up memory</string>
+    <string name="button_action_free_memory">Close background apps</string>
     <string name="button_action_group_navigation">System and navigation</string>
     <string name="button_action_group_media">Media and sound</string>
     <string name="button_action_group_device">Device</string>
@@ -210,15 +210,15 @@
     <string name="auto_permission_disabler_status_active">Auto permission disabler active for %1$d app(s)</string>
     <string name="auto_permission_disabler_status_paused">Selection saved, but service is paused until permissions are granted</string>
     <string name="no_apps_found">No apps found</string>
-    <string name="compile_booster">Compile Booster</string>
+    <string name="compile_booster">App Compiler</string>
     <string name="compile_booster_progress">Compiling… %1$d%%</string>
     <string name="compile_all_apps">Compile All Apps</string>
     <string name="compile_all_apps_desc">Compile every installed app when this profile is applied</string>
     <string name="compile_all_apps_confirm_message">This forces every installed app to fully compile, one by one. It may take a while and use extra battery/storage temporarily, but keeps running in the background even if you leave this app.</string>
-    <string name="compile_booster_notif_title">Compile Booster running</string>
+    <string name="compile_booster_notif_title">App Compiler running</string>
     <string name="compile_booster_notif_text">Preparing to compile apps…</string>
     <string name="compile_booster_notif_text_app">Compiling %1$s… %2$d%%</string>
-    <string name="compile_booster_ready_title">Make apps launch faster</string>
+    <string name="compile_booster_ready_title">Recompile apps</string>
     <string name="compile_booster_running_title">Compiling apps</string>
     <string name="compile_booster_done_title">Compilation finished</string>
     <string name="compile_booster_stopped_title">Compilation stopped</string>
@@ -467,7 +467,7 @@ Animator Duration: %3$.2f</string>
     <string name="rotation_landscape_270">Landscape (90° right)</string>
     <!-- Close apps exclusions -->
     <string name="close_apps_exclusions">Exclusion List</string>
-    <string name="close_apps_exclusions_desc">Pick apps that \"Close Background Apps\" and Performance Booster should never force-stop</string>
+    <string name="close_apps_exclusions_desc">Pick apps that \"Close Background Apps\" and Full Maintenance should never force-stop</string>
     <string name="close_apps_exclusions_count">%1$d app(s) excluded from being closed</string>
     <!-- Rotation recovery -->
     <string name="reset_rotation">Reset Rotation</string>
@@ -646,7 +646,7 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="onboarding_next">Next</string>
     <string name="onboarding_back">Back</string>
     <string name="onboarding_welcome_title">Welcome to Custom Animator</string>
-    <string name="onboarding_welcome_body">Speed up your device by tuning animation scales, screen density, battery behaviour and hidden developer settings, all from one place and without root.</string>
+    <string name="onboarding_welcome_body">Tune animation scales, screen density, battery behaviour and hidden developer settings, all from one place and without root.</string>
     <string name="onboarding_permission_title">One-Time Setup</string>
     <string name="onboarding_permission_body">Animation speed, screen density and battery behaviour are protected by Android, so the app needs one special permission before it can change them. You grant it once, in about two minutes, using a free helper app called Shizuku or a single command from a computer. We will walk you through every step.</string>
     <string name="onboarding_permission_highlight">Until then the app can show your current settings but not change them. You can start the guided setup any time from the home screen or from Settings.</string>
@@ -679,7 +679,7 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="premium_paywall_subtitle">One-time purchase. No subscription, yours forever.</string>
     <string name="premium_paywall_buy">Unlock Premium</string>
     <string name="premium_paywall_buy_price">Unlock for %1$s</string>
-    <string name="premium_feature_runs">Game Mode, Booster and Cleaner without limits</string>
+    <string name="premium_feature_runs">Game Mode and Maintenance without limits</string>
     <string name="premium_feature_system_tools">Debloater and Activity Manager</string>
     <string name="premium_feature_apk_tools">APK Extractor, APK Installer, Icon Changer and WhatsApp Cleaner</string>
     <string name="premium_feature_per_app">Unlimited apps in every per-app feature</string>
@@ -1151,14 +1151,14 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="per_app_refresh_rate_none">System rate</string>
     <string name="per_app_refresh_rate_reset">Reset</string>
     <string name="per_app_refresh_rate_clear_all">Clear all</string>
-    <string name="boost_widget_label">Boost</string>
-    <string name="boost_widget_title">Boost</string>
+    <string name="boost_widget_label">Quick Clean</string>
+    <string name="boost_widget_title">Quick Clean</string>
     <string name="boost_widget_description">Clears app caches and closes background apps in one tap.</string>
-    <string name="boost_widget_button">Boost now</string>
+    <string name="boost_widget_button">Clean now</string>
     <string name="boost_widget_idle">Tap to clear caches and close apps</string>
-    <string name="boost_widget_running">Boosting…</string>
-    <string name="boost_widget_result">%1$s storage · %2$s RAM freed</string>
-    <string name="boost_widget_toast">Boost done · %1$s</string>
+    <string name="boost_widget_running">Cleaning…</string>
+    <string name="boost_widget_result">%1$s cache · %2$s RAM from closed apps</string>
+    <string name="boost_widget_toast">Clean done · %1$s</string>
     <string name="boost_widget_needs_shizuku">Shizuku permission required</string>
     <string name="disable_rotation_suggestions">Disable rotation suggestions</string>
     <string name="disable_rotation_suggestions_desc">Hide the rotate button that appears when the device turns (show_rotation_suggestions)</string>
@@ -1307,15 +1307,15 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="game_mode_failed_toast">Game Mode could not be applied. Check Shizuku and try again.</string>
     <string name="game_mode_widget_label">Game Mode</string>
     <string name="game_mode_widget_description">Turns Game Mode on or off in one tap.</string>
-    <string name="boost_start">Start optimization</string>
-    <string name="optimizer_title">Optimizer</string>
-    <string name="optimizer_info">Cleaner makes room on your phone and frees up memory in one tap. Performance Booster does a deeper job: it also tidies up your apps so they open faster. Use Cleaner any time; use Performance Booster when your phone feels slow.</string>
-    <string name="optimizer_terminal_empty">Pick clean or boost below to start.</string>
+    <string name="boost_start">Start</string>
+    <string name="optimizer_title">Maintenance</string>
+    <string name="optimizer_info">Quick Clean clears app caches and closes apps running in the background. Full Maintenance does the same and also runs Android\'s app compilation step, which can take several minutes.</string>
+    <string name="optimizer_terminal_empty">Pick a task below to start.</string>
     <string name="optimizer_clean_start">Clean now</string>
     <string name="optimizer_cleaning_label">Cleaning…</string>
     <string name="boost_cancel">Cancel</string>
-    <string name="boost_cancelled">Optimization cancelled</string>
-    <string name="boost_running_label">Optimizing…</string>
+    <string name="boost_cancelled">Cancelled</string>
+    <string name="boost_running_label">Running…</string>
     <string name="game_mode_select_games_first">Select at least one game first</string>
     <string name="system_meter_title">System Meter</string>
     <string name="system_meter_overlay">Overlay</string>
@@ -1662,10 +1662,10 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="status_bar_icon_sync_active">Sync active</string>
     <string name="status_bar_icon_sync_failing">Sync failing</string>
     <string name="status_bar_icon_bluetooth_battery">Bluetooth battery</string>
-    <string name="optimizer_performance_booster">Performance Booster</string>
-    <string name="optimizer_performance_booster_desc">Deep tune-up you can watch step by step</string>
-    <string name="optimizer_cleaner">Cleaner</string>
-    <string name="optimizer_cleaner_desc">Frees up space and memory in one tap</string>
+    <string name="optimizer_performance_booster">Full Maintenance</string>
+    <string name="optimizer_performance_booster_desc">Clears caches, closes background apps and recompiles apps, step by step</string>
+    <string name="optimizer_cleaner">Quick Clean</string>
+    <string name="optimizer_cleaner_desc">Clears app caches and closes background apps</string>
     <string name="optimizer_clean_done">Clean finished</string>
 
     <string name="debloater">Debloater</string>

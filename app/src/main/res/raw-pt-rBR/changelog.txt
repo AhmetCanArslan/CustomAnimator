@@ -1,4 +1,4 @@
-## 201 - 4.1
+## 202 - 4.1
 - Ferramentas de privacidade (Ferramentas): auditoria de App Ops com acessos recentes, relatório de permissões, scanner de rastreadores, destinos de apps e histórico de atividades.
 - Limites de dados (Ferramentas): defina limites de dados móveis e Wi-Fi por app, verificados durante o uso em vez de consultas periódicas.
 - Analisador de Wi-Fi (Ferramentas): veja redes próximas, canais e intensidade do sinal.
@@ -31,7 +31,7 @@
 - Instalador de APK (Ferramentas): instale arquivos APK, APKS e XAPK pelo Shizuku.
 - Busca de apps: encontre qualquer app ou configuração pela barra inicial.
 - Atalhos: adicione um atalho como widget para ocultar o selo do app e use os ícones originais dos apps.
-- O Compile Booster agora é uma tela completa com resultados por app.
+- O Compilador de apps agora é uma tela completa com resultados por app.
 - Extrator de APK: escolha a pasta onde os APKs são salvos.
 - Bloco Medidor do sistema, pastas do WhatsApp abrem em Arquivos, detalhe do registro de notificações e um motivo mais claro quando uma ação do Shizuku falha.
 - A sobreposição de capturas desliza a partir da borda e é dispensada deslizando até a borda.
@@ -41,7 +41,7 @@
 - Atalhos (Ferramentas): fixe na tela inicial apps, atividades ocultas, atalhos de toque longo, arquivos, pastas, fotos, links e comandos.
 - Remapear botões (Ferramentas): escolha o que acontece ao segurar o botão liga/desliga, incluindo ações personalizadas como lanterna ou captura de tela.
 - Trocador de ícone de APK e Extrator de APK (Ferramentas): troque o ícone de um app instalado ou salve o APK de qualquer app em Download/CustomAnimator.
-- Limpador do WhatsApp (Otimizador): apague mídias e backups antigos do WhatsApp por categoria e idade.
+- Limpador do WhatsApp (Manutenção): apague mídias e backups antigos do WhatsApp por categoria e idade.
 - Copiador de OTP (Ferramentas): os códigos de verificação das notificações são copiados automaticamente.
 - Salvar no dispositivo (Ferramentas): compartilhe qualquer coisa com este app para salvar em uma pasta ou copiar.
 - Filtros de notificações (Notificações): os filtros agora podem remover as notificações correspondentes; regras, filtros e histórico ficam em uma só tela.
@@ -51,7 +51,7 @@
 
 ## 190 - 3.7
 - Os recursos por app (Forçar parada automática, Desativador de permissões, largura, taxa de atualização e threads por app) não precisam mais de Acesso ao uso: o app em primeiro plano agora é detectado pelo Shizuku, na hora e sem polling.
-- Otimizador: nova Lista de exclusão para apps que Fechar apps em segundo plano e o Turbinar nunca devem forçar a parada, confirmação antes de fechar apps ou limpar caches e contagem de apps fechados.
+- Manutenção: nova lista de exclusão para apps que Fechar apps em segundo plano e Manutenção completa nunca devem forçar a parar, confirmação antes de fechar apps ou limpar o cache e contagem de apps fechados.
 - As notificações de captura de tela agora podem sumir sozinhas depois do tempo que você escolher.
 - Alterar o nome da operadora ficou mais confiável.
 - Menos anúncios: no máximo 2 anúncios em tela cheia por dia, com pelo menos 20 minutos entre eles; se não houver anúncio premiado disponível, o recurso é liberado de graça.
@@ -67,7 +67,7 @@
 
 ## 186 - 3.5
 - Gerenciador de ícones da barra de status (Ferramentas): alterne 40+ ícones — relógio, bateria, Wi-Fi, hotspot, NFC e mais — agrupados em Status, Conectividade, Som e Sistema, com Mostrar tudo / Ocultar tudo.
-- Nova aba Otimizador (substitui Boost e Cleaner): Limpador libera espaço e memória com um toque, Turbinar faz otimização profunda passo a passo — agora em uma única tela.
+- Nova aba Manutenção: Limpeza rápida limpa o cache e fecha apps em segundo plano, Manutenção completa também recompila os apps passo a passo, agora em uma só tela.
 - Blocos de Configurações rápidas reconstruídos: listas Instalados vs. Adicionar, categorias expansíveis com contagem, opções avançadas e criador de alternância mais simples; novo bloco Reiniciar interface do sistema, bloco de Som agora gerenciado aqui.
 - Navegação mais fluida: HomeTopBar extraída, ExpressiveNavBar renovada e prévia de animação re-temporizada.
 - Blocos e permissões mais confiáveis: todos compartilham BaseTileService e Shizuku agora usa awaitShizukuPermission para binder estável.
@@ -96,12 +96,12 @@
 - Largura por app: defina uma menor largura diferente para cada app e aplique-a automaticamente enquanto o app estiver em primeiro plano.
 - Melhorias no Modo Jogo: rastreamento mais confiável de apps em segundo plano e notificações aprimoradas.
 - Sugestões de comandos ampliadas no terminal e suporte ao árabe.
-- Boost: nova página de melhoria de desempenho do sistema para maximizar o desempenho do seu celular.
+- Nova página de ferramentas do sistema para fechar apps e limpar o cache.
 
 ## 174 - 3.1
 - Perfis: reúna escalas de animação, largura da tela, predefinições de bateria e opções do desenvolvedor em um perfil e aplique com um toque.
 - Widget de notificações: um widget da tela inicial com as notificações que correspondem à nova ação de regra "Mostrar no widget".
-- Widget de otimização: um toque limpa o cache dos apps e fecha os apps em segundo plano, mostrando o armazenamento e a RAM liberados; layouts pequeno, normal e largo.
+- Widget Limpeza rápida: um toque limpa o cache dos apps e fecha apps em segundo plano; layouts mini, normal e largo.
 - DPI por app: defina um DPI para cada app, aplicado automaticamente quando o app vai para o primeiro plano e revertido quando você sai dele.
 - Always On Display: novo bloco de AOD nas Configurações rápidas.
 - Desenvolvedor: adicionados "Desativar sugestões de rotação" e "Remover aviso de volume alto", aplicados novamente após reiniciar.

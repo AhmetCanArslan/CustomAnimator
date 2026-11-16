@@ -1,4 +1,4 @@
-## 201 - 4.1
+## 202 - 4.1
 - Gizlilik araçları (Araçlar): son erişimlerle App Ops denetimi, izin raporu, izleyici tarayıcı, uygulama hedefleri ve etkinlik geçmişi.
 - Veri Limitleri (Araçlar): uygulama başına mobil ve Wi-Fi veri limiti koy; kontrol sürekli sorgulama yerine kullanım anında yapılır.
 - Wi-Fi Analizörü (Araçlar): yakındaki ağları, kanalları ve sinyal gücünü gör.
@@ -31,7 +31,7 @@
 - APK Yükleyici (Araçlar): APK, APKS ve XAPK dosyalarını Shizuku ile yükle.
 - Uygulama Arama: ana çubuktan herhangi bir uygulamayı veya ayarı bul.
 - Kısayollar: uygulama rozetini gizlemek için kısayolu ana ekrana widget olarak ekle, uygulamanın orijinal simgelerini kullan.
-- Derleme Hızlandırıcı artık uygulama bazında sonuçlar gösteren tam bir ekran.
+- Uygulama Derleyici artık uygulama bazında sonuçlar gösteren tam bir ekran.
 - APK Çıkarıcı: APK'ların kaydedileceği klasörü seç.
 - Sistem Ölçer karosu, WhatsApp klasörleri Dosyalar'da açılır, bildirim günlüğü ayrıntı görünümü ve Shizuku işlemi başarısız olunca daha net neden.
 - Ekran görüntüsü katmanı kenardan kayarak gelir ve kenara kaydırınca kapanır.
@@ -41,7 +41,7 @@
 - Kısayollar (Araçlar): uygulamaları, gizli etkinlikleri, uygulamaların uzun basma kısayollarını, dosyaları, klasörleri, fotoğrafları, bağlantıları ve komutları ana ekrana sabitle.
 - Tuş Atama (Araçlar): güç tuşuna basılı tutunca ne olacağını seç; el feneri veya ekran görüntüsü gibi özel işlemler de var.
 - APK Simge Değiştirici ve APK Çıkarıcı (Araçlar): yüklü bir uygulamanın simgesini değiştir ya da APK'sını Download/CustomAnimator klasörüne kaydet.
-- WhatsApp Temizleyici (Optimizasyon): eski WhatsApp medyasını ve yedeklerini kategoriye ve yaşa göre sil.
+- WhatsApp Temizleyici (Bakım): eski WhatsApp medyasını ve yedeklerini kategoriye ve yaşa göre sil.
 - OTP Kopyalayıcı (Araçlar): bildirimlerdeki doğrulama kodları otomatik kopyalanır.
 - Cihaza kaydet (Araçlar): herhangi bir şeyi bu uygulamayla paylaşarak bir klasöre kaydet veya kopyala.
 - Bildirim Filtreleri (Bildirimler): filtreler artık eşleşen bildirimleri kaldırabiliyor; kurallar, filtreler ve geçmiş tek ekranda.
@@ -51,7 +51,7 @@
 
 ## 190 - 3.7
 - Uygulamaya özel özellikler (Otomatik Durdurma, İzin Devre Dışı Bırakıcı, uygulamaya özel genişlik, yenileme hızı ve iş parçacığı) artık Kullanım Erişimi gerektirmiyor — ön plandaki uygulama artık Shizuku üzerinden, anında ve sürekli sorgulama yapmadan algılanıyor.
-- Optimize Edici: Arka Plan Uygulamalarını Kapat ve Performans Artırıcı'nın asla durdurmayacağı uygulamalar için yeni Hariç Tutma Listesi, uygulamaları kapatmadan veya önbelleği temizlemeden önce onay ve kapatılan uygulama sayısı.
+- Bakım: Arka Plan Uygulamalarını Kapat ve Tam Bakım'ın asla durdurmayacağı uygulamalar için yeni Hariç Tutma Listesi, uygulamaları kapatmadan veya önbelleği temizlemeden önce onay ve kapatılan uygulama sayısı.
 - Ekran görüntüsü bildirimleri artık seçtiğin süre sonunda kendiliğinden kapanabiliyor.
 - Operatör adı değiştirme daha güvenilir.
 - Daha az reklam: tam ekran reklamlar günde en fazla 2 ve en az 20 dakika arayla; ödüllü reklam yoksa özellik ücretsiz açılıyor.
@@ -67,7 +67,7 @@
 
 ## 186 - 3.5
 - Durum Çubuğu Simge Yöneticisi (Araçlar): 40+ simgeyi — saat, pil, Wi-Fi, hotspot, NFC ve daha fazlası — Durum, Bağlantı, Ses ve Sistem gruplarında aç/kapat, Tümünü göster / Tümünü gizle ile.
-- Yeni Optimize Edici sekmesi (Boost ve Cleaner'ın yerini aldı): Temizleyici tek dokunuşla yer ve bellek açar, Performans Artırıcı adım adım daha derin iyileştirme yapar — artık tek ekranda.
+- Yeni Bakım sekmesi: Hızlı Temizlik önbelleği siler ve arka plan uygulamalarını kapatır, Tam Bakım ayrıca uygulamaları adım adım yeniden derler — artık tek ekranda.
 - Yeniden kurulan Hızlı Ayarlar kartları: Ekli ve Eklenecek listeler, sayı gösteren açılır kategoriler, gelişmiş seçenekler ve daha basit özel anahtar oluşturucu; yeni Sistem Arayüzünü Yeniden Başlat kartı, Ses kartı artık burada yönetiliyor.
 - Daha akıcı gezinme: HomeTopBar ayrıldı, ExpressiveNavBar yenilendi ve animasyon önizlemesi daha akıcı zamanlamayla yeniden düzenlendi.
 - Daha güvenilir kartlar ve izinler: tüm kartlar BaseTileService'i paylaşıyor, Shizuku artık kararlı bağlayıcı için awaitShizukuPermission kullanıyor.
@@ -96,12 +96,12 @@
 - Uygulama başına genişlik: her uygulama için farklı bir en küçük genişlik ayarlayın ve uygulama ön plandayken otomatik olarak uygulayın.
 - Oyun Modu iyileştirmeleri: daha güvenilir arka plan uygulaması takibi ve geliştirilmiş bildirimler.
 - Genişletilmiş terminal komut önerileri ve Arapça dil desteği.
-- Boost: telefon performansınızı en üst düzeye çıkaran yeni Sistem performans artırma sayfası.
+- Uygulamaları kapatmak ve önbelleği temizlemek için yeni sistem araçları sayfası.
 
 ## 174 - 3.1
 - Profiller: animasyon ölçeklerini, ekran genişliğini, pil ön ayarlarını ve geliştirici seçeneklerini tek bir profilde toplayın ve tek dokunuşla uygulayın.
 - Bildirim widget'ı: yeni "Widget'ta göster" kural eylemiyle eşleşen bildirimleri listeleyen ana ekran widget'ı.
-- Hızlandırma widget'ı: tek dokunuşla uygulama önbelleklerini temizler ve arka plan uygulamalarını kapatır, boşalan depolama ve RAM'i gösterir; küçük, normal ve geniş düzenler.
+- Hızlı Temizlik widget'ı: tek dokunuşla uygulama önbelleklerini siler ve arka plan uygulamalarını kapatır; küçük, normal ve geniş düzenler.
 - Uygulamaya özel DPI: her uygulama için bir DPI belirleyin; uygulama öne geldiğinde otomatik uygulanır, çıkınca geri alınır.
 - Always On Display: yeni AOD Hızlı Ayarlar kutusu.
 - Geliştirici: "Döndürme önerilerini kapat" ve "Yüksek ses uyarısını kaldır" eklendi, yeniden başlatmadan sonra tekrar uygulanır.
