@@ -1,4 +1,4 @@
-## 202 - 4.1
+## 204 - 4.1
 - Privacy tools (Tools): App Ops audit na may mga kamakailang access, ulat ng pahintulot, tracker scanner, app targets at activity history.
 - Data Limits (Tools): magtakda ng mobile at Wi-Fi data limit bawat app, sinusuri habang ginagamit sa halip na paulit-ulit na pag-check.
 - Wi-Fi Analyzer (Tools): tingnan ang mga kalapit na network, channel at lakas ng signal.

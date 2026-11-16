@@ -1,4 +1,4 @@
-## 202 - 4.1
+## 204 - 4.1
 - Strumenti per la privacy (Strumenti): verifica App Ops con accessi recenti, report dei permessi, scanner di tracker, destinazioni delle app e cronologia attività.
 - Limiti dati (Strumenti): imposta limiti di dati mobili e Wi-Fi per app, controllati durante l'uso invece che con controlli periodici.
 - Analizzatore Wi-Fi (Strumenti): visualizza reti vicine, canali e potenza del segnale.

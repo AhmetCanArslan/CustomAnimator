@@ -1,4 +1,4 @@
-## 202 - 4.1
+## 204 - 4.1
 - Herramientas de privacidad (Herramientas): auditoría de App Ops con accesos recientes, informe de permisos, escáner de rastreadores, destinos de apps e historial de actividad.
 - Límites de datos (Herramientas): define límites de datos móviles y Wi-Fi por app, comprobados al usarse en lugar de consultar periódicamente.
 - Analizador de Wi-Fi (Herramientas): ve las redes cercanas, los canales y la intensidad de la señal.

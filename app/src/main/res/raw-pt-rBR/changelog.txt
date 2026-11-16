@@ -1,4 +1,4 @@
-## 202 - 4.1
+## 204 - 4.1
 - Ferramentas de privacidade (Ferramentas): auditoria de App Ops com acessos recentes, relatório de permissões, scanner de rastreadores, destinos de apps e histórico de atividades.
 - Limites de dados (Ferramentas): defina limites de dados móveis e Wi-Fi por app, verificados durante o uso em vez de consultas periódicas.
 - Analisador de Wi-Fi (Ferramentas): veja redes próximas, canais e intensidade do sinal.

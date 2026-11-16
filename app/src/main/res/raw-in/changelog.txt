@@ -1,4 +1,4 @@
-## 202 - 4.1
+## 204 - 4.1
 - Alat privasi (Alat): audit App Ops dengan akses terbaru, laporan izin, pemindai pelacak, target aplikasi, dan riwayat aktivitas.
 - Batas Data (Alat): atur batas data seluler dan Wi-Fi per aplikasi, diperiksa saat digunakan, bukan dengan polling.
 - Penganalisis Wi-Fi (Alat): lihat jaringan di sekitar, saluran, dan kekuatan sinyal.

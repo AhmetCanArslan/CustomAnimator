@@ -1,4 +1,4 @@
-## 202 - 4.1
+## 204 - 4.1
 - Privacy tools (Tools): App Ops audit with recent accesses, permission report, tracker scanner, app targets and activity history.
 - Data Limits (Tools): set mobile and Wi-Fi data limits per app, checked as usage happens instead of polling.
 - Wi-Fi Analyzer (Tools): see nearby networks, channels and signal strength.

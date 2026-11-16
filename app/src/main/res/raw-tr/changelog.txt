@@ -1,4 +1,4 @@
-## 202 - 4.1
+## 204 - 4.1
 - Gizlilik araçları (Araçlar): son erişimlerle App Ops denetimi, izin raporu, izleyici tarayıcı, uygulama hedefleri ve etkinlik geçmişi.
 - Veri Limitleri (Araçlar): uygulama başına mobil ve Wi-Fi veri limiti koy; kontrol sürekli sorgulama yerine kullanım anında yapılır.
 - Wi-Fi Analizörü (Araçlar): yakındaki ağları, kanalları ve sinyal gücünü gör.
