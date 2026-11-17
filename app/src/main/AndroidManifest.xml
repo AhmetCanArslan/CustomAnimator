@@ -140,7 +140,7 @@
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Watches the battery level to alert the user at their chosen percentage" />
+                android:value="Watches the battery level to alert the user at their chosen percentage and shows the live battery notification" />
         </service>
 
         <service

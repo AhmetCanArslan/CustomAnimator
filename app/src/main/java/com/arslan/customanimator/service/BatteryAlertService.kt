@@ -1,5 +1,6 @@
 package com.arslan.customanimator.service
 
+import android.app.Notification
 import android.app.Service
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -9,28 +10,49 @@ import android.content.pm.ServiceInfo
 import android.os.BatteryManager
 import android.os.Build
 import android.os.IBinder
+import android.os.PowerManager
+import android.os.SystemClock
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import com.arslan.customanimator.utils.BatteryAlertNotifier
 import com.arslan.customanimator.utils.BatteryAlertPrefs
+import com.arslan.customanimator.utils.LiveBatteryState
+import com.arslan.customanimator.utils.LiveBatteryTracker
 import com.arslan.customanimator.utils.NotificationChannels
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlin.math.abs
 
 class BatteryAlertService : Service() {
 
     private lateinit var prefs: BatteryAlertPrefs
     private var receiver: BroadcastReceiver? = null
     private var lastLevel = -1
+    private var lastIntent: Intent? = null
+    private lateinit var tracker: LiveBatteryTracker
+    private var screenReceiver: BroadcastReceiver? = null
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private var liveJob: Job? = null
+    private var lastSampleAt = 0L
 
     override fun onCreate() {
         super.onCreate()
         prefs = BatteryAlertPrefs(this)
+        tracker = LiveBatteryTracker(this)
         NotificationChannels.ensure(this)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         startInForeground(lastLevel.coerceAtLeast(currentLevel()))
         registerReceiver()
+        syncLiveUpdates()
         return START_STICKY
     }
 
@@ -40,7 +62,7 @@ class BatteryAlertService : Service() {
     }
 
     private fun startInForeground(level: Int) {
-        val notification = BatteryAlertNotifier.buildWatcherNotification(this, level)
+        val notification = foregroundNotification(level)
         val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
         } else {
@@ -52,6 +74,90 @@ class BatteryAlertService : Service() {
             notification,
             type
         )
+    }
+
+    private fun foregroundNotification(level: Int): Notification {
+        val intent = lastIntent
+        if (!prefs.liveEnabled || intent == null) return BatteryAlertNotifier.buildWatcherNotification(this, level)
+        val state = liveState(intent, level)
+        return BatteryAlertNotifier.buildLiveNotification(
+            this,
+            state,
+            tracker.chargingSession(level),
+            tracker.dischargeReport()
+        )
+    }
+
+    private fun liveState(intent: Intent, level: Int): LiveBatteryState {
+        val currentMicroAmps = getSystemService(BatteryManager::class.java)
+            ?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW) ?: 0
+        return LiveBatteryState(
+            level = level,
+            charging = intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0,
+            currentMa = abs(currentMicroAmps / MICRO_PER_MILLI),
+            temperatureC = intent.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) / TENTHS,
+            voltageV = intent.getIntExtra(BatteryManager.EXTRA_VOLTAGE, 0) / MILLI_PER_UNIT
+        )
+    }
+
+    private fun syncLiveUpdates() {
+        if (!prefs.liveEnabled) {
+            liveJob?.cancel()
+            liveJob = null
+            unregisterScreenReceiver()
+            tracker.clear()
+            return
+        }
+        registerScreenReceiver()
+        updateLiveLoop(isScreenOn())
+    }
+
+    private fun updateLiveLoop(screenOn: Boolean) {
+        if (!screenOn) {
+            liveJob?.cancel()
+            liveJob = null
+            return
+        }
+        if (liveJob?.isActive == true) return
+        liveJob = scope.launch {
+            while (isActive) {
+                sampleLive(currentLevel())
+                delay(liveIntervalMs())
+            }
+        }
+    }
+
+    private fun liveIntervalMs(): Long = prefs.liveIntervalSeconds * MILLIS_PER_SECOND
+
+    private fun sampleDue(): Boolean = SystemClock.elapsedRealtime() - lastSampleAt >= liveIntervalMs()
+
+    private fun sampleLive(level: Int) {
+        val intent = lastIntent ?: return
+        lastSampleAt = SystemClock.elapsedRealtime()
+        val state = liveState(intent, level)
+        tracker.onBattery(level, state.charging, isScreenOn(), state.currentMa)
+        startInForeground(level)
+    }
+
+    private fun isScreenOn(): Boolean = getSystemService(PowerManager::class.java)?.isInteractive ?: true
+
+    private fun registerScreenReceiver() {
+        if (screenReceiver != null) return
+        val rcv = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                val screenOn = intent.action == Intent.ACTION_SCREEN_ON
+                tracker.onScreen(screenOn)
+                updateLiveLoop(screenOn)
+            }
+        }
+        val filter = IntentFilter(Intent.ACTION_SCREEN_ON).apply { addAction(Intent.ACTION_SCREEN_OFF) }
+        ContextCompat.registerReceiver(this, rcv, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+        screenReceiver = rcv
+    }
+
+    private fun unregisterScreenReceiver() {
+        screenReceiver?.let { runCatching { unregisterReceiver(it) } }
+        screenReceiver = null
     }
 
     private fun registerReceiver() {
@@ -75,6 +181,8 @@ class BatteryAlertService : Service() {
         val scale = intent.getIntExtra(BatteryManager.EXTRA_SCALE, -1)
         if (raw < 0 || scale <= 0) return
         val level = raw * 100 / scale
+        lastIntent = intent
+        if (prefs.liveEnabled && (level != lastLevel || sampleDue())) sampleLive(level)
         if (level == lastLevel) return
         lastLevel = level
 
@@ -85,6 +193,10 @@ class BatteryAlertService : Service() {
             return
         }
 
+        checkThresholds(level)
+    }
+
+    private fun checkThresholds(level: Int) {
         if (prefs.lowEnabled) {
             val threshold = prefs.lowLevel
             if (level <= threshold) {
@@ -111,6 +223,8 @@ class BatteryAlertService : Service() {
     }
 
     override fun onDestroy() {
+        scope.cancel()
+        unregisterScreenReceiver()
         receiver?.let { runCatching { unregisterReceiver(it) } }
         receiver = null
         super.onDestroy()
@@ -119,6 +233,10 @@ class BatteryAlertService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     companion object {
+        private const val MILLIS_PER_SECOND = 1000L
+        private const val MICRO_PER_MILLI = 1000
+        private const val TENTHS = 10f
+        private const val MILLI_PER_UNIT = 1000f
 
         fun start(context: Context) {
             ContextCompat.startForegroundService(
