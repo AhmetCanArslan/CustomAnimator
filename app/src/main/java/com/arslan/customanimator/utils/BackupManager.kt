@@ -30,6 +30,7 @@ object BackupManager {
         "high_volume_warning",
         "hwui_tweaks",
         "battery_tweaks",
+        "battery_live_state",
         "caffeine_prefs",
         "debloater_state",
         "debloater_list",
