@@ -5,10 +5,21 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.util.Log
+import java.text.DateFormat
+import java.util.Date
+import java.util.Locale
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.arslan.customanimator.MainActivity
 import com.arslan.customanimator.R
+
+data class LiveBatteryState(
+    val level: Int,
+    val charging: Boolean,
+    val currentMa: Int,
+    val temperatureC: Float,
+    val voltageV: Float
+)
 
 object BatteryAlertNotifier {
 
@@ -29,6 +40,45 @@ object BatteryAlertNotifier {
             .setCategory(NotificationCompat.CATEGORY_SERVICE)
             .setContentIntent(appIntent(context))
             .build()
+
+    fun buildLiveNotification(
+        context: Context,
+        state: LiveBatteryState,
+        charging: ChargingSession?,
+        report: BatteryReport?
+    ): Notification {
+        val title = context.getString(
+            if (state.charging) R.string.bt_live_title_charging else R.string.bt_live_title_discharging,
+            state.level,
+            state.currentMa
+        )
+        val details = String.format(Locale.getDefault(), "%.1f °C · %.2f V", state.temperatureC, state.voltageV)
+        val lines = listOf(details) + chargingLines(context, charging) + reportLines(context, report)
+        return NotificationCompat.Builder(context, NotificationChannels.BATTERY_LIVE)
+            .setSmallIcon(R.drawable.ic_notification_battery)
+            .setContentTitle(title)
+            .setContentText(lines.drop(1).firstOrNull() ?: details)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(lines.joinToString("\n")))
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setShowWhen(false)
+            .setCategory(NotificationCompat.CATEGORY_STATUS)
+            .setContentIntent(appIntent(context))
+            .build()
+    }
+
+    private fun chargingLines(context: Context, session: ChargingSession?): List<String> {
+        if (session == null) return emptyList()
+        val since = DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(session.pluggedAtMs))
+        return listOfNotNull(
+            context.getString(R.string.bt_live_charging_since, since, session.pluggedLevel, formatHoursMinutes(context.resources, session.durationMs)),
+            session.averageCurrentMa?.let { context.getString(R.string.bt_live_charging_average, it) },
+            session.percentPerHour?.let { context.getString(R.string.bt_live_charging_speed, formatPercentPerHour(it)) }
+        )
+    }
+
+    private fun reportLines(context: Context, report: BatteryReport?): List<String> =
+        report?.let { reportRows(context.resources, it) }.orEmpty().map { (label, value) -> "$label: $value" }
 
     fun notifyLow(context: Context, level: Int, threshold: Int) {
         notify(
