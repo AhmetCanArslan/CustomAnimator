@@ -22,8 +22,8 @@ import androidx.compose.ui.unit.sp
 import com.arslan.customanimator.ui.theme.AppShapes
 import com.arslan.customanimator.utils.BatteryHealthManager
 import com.arslan.customanimator.utils.BatteryHealthSnapshot
-import com.arslan.customanimator.utils.BatteryDrain
-import com.arslan.customanimator.utils.BatteryReport
+import com.arslan.customanimator.utils.formatMah
+import com.arslan.customanimator.utils.reportRows
 import com.arslan.customanimator.utils.BatteryUsageManager
 import com.arslan.customanimator.utils.BatteryUsageSnapshot
 import androidx.lifecycle.Lifecycle
@@ -33,9 +33,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.util.Date
 import java.util.Locale
-import java.text.DateFormat
 import com.arslan.customanimator.utils.LocalShizukuPermission
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import com.arslan.customanimator.ui.components.ScreenTopBar
@@ -120,47 +118,6 @@ private fun labelFor(labels: Map<Int, Int>, resources: Resources, raw: String): 
 private fun microToMilli(raw: String): String? = raw.toLongOrNull()?.let { "${it / 1000} mA" }
 
 private fun microAhToMilliAh(raw: String): String? = raw.toLongOrNull()?.let { "${it / 1000} mAh" }
-
-private fun formatMah(value: Double): String = String.format(Locale.getDefault(), "%.1f mAh", value)
-
-private const val REPORT_SEPARATOR = " · "
-private const val MINUTE_MS = 60_000L
-
-private fun formatHoursMinutes(resources: Resources, millis: Long): String {
-    val minutes = millis / MINUTE_MS
-    return resources.getString(R.string.bh_report_duration, (minutes / 60).toInt(), (minutes % 60).toInt())
-}
-
-private fun drainAmount(drain: BatteryDrain): String =
-    listOfNotNull("${drain.percent}%", drain.mah?.let(::formatMah)).joinToString(REPORT_SEPARATOR)
-
-private fun drainUsage(resources: Resources, drain: BatteryDrain): String =
-    formatHoursMinutes(resources, drain.durationMs) + REPORT_SEPARATOR + drainAmount(drain)
-
-private fun drainRate(drain: BatteryDrain): String? =
-    listOfNotNull(
-        drain.percentPerHour?.let { String.format(Locale.getDefault(), "%.1f%%/h", it) },
-        drain.mahPerHour?.let { String.format(Locale.getDefault(), "%.0f mAh/h", it) }
-    ).joinToString(REPORT_SEPARATOR).ifEmpty { null }
-
-private fun unpluggedSummary(report: BatteryReport): String? =
-    listOfNotNull(
-        report.unpluggedAtMs?.let { DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(it)) },
-        report.unpluggedLevel?.let { "$it%" }
-    ).joinToString(REPORT_SEPARATOR).ifEmpty { null }
-
-private fun reportRows(resources: Resources, report: BatteryReport): List<Pair<String, String>> =
-    listOf(
-        R.string.bh_report_unplugged to unpluggedSummary(report),
-        R.string.bh_report_elapsed to report.unpluggedAtMs?.let { formatHoursMinutes(resources, System.currentTimeMillis() - it) },
-        R.string.bh_time_on_battery to formatHoursMinutes(resources, report.total.durationMs),
-        R.string.bh_report_used to drainAmount(report.total),
-        R.string.bh_report_average to drainRate(report.total),
-        R.string.bh_report_screen_on to drainUsage(resources, report.screenOn),
-        R.string.bh_report_screen_on_rate to drainRate(report.screenOn),
-        R.string.bh_report_screen_off to drainUsage(resources, report.screenOff),
-        R.string.bh_report_screen_off_rate to drainRate(report.screenOff)
-    ).mapNotNull { (label, value) -> value?.let { resources.getString(label) to it } }
 
 private val BATTERY_METRICS = listOf(
     BatteryMetric(R.string.bh_level, { it.service["level"] }) { _, raw -> "$raw%" },
