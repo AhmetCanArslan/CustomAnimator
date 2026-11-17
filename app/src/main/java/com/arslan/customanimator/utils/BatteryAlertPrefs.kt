@@ -35,10 +35,24 @@ class BatteryAlertPrefs(context: Context) {
         get() = prefs.getBoolean(KEY_HIGH_NOTIFIED, false)
         set(value) = prefs.edit().putBoolean(KEY_HIGH_NOTIFIED, value).apply()
 
-    val anyEnabled: Boolean
+    var liveEnabled: Boolean
+        get() = prefs.getBoolean(KEY_LIVE_ENABLED, false)
+        set(value) = prefs.edit().putBoolean(KEY_LIVE_ENABLED, value).apply()
+
+    var liveIntervalSeconds: Int
+        get() = prefs.getInt(KEY_LIVE_INTERVAL, DEFAULT_LIVE_INTERVAL).takeIf { it in LIVE_INTERVALS } ?: DEFAULT_LIVE_INTERVAL
+        set(value) = prefs.edit().putInt(KEY_LIVE_INTERVAL, value).apply()
+
+    val alertsEnabled: Boolean
         get() = lowEnabled || highEnabled
 
+    val anyEnabled: Boolean
+        get() = alertsEnabled || liveEnabled
+
     companion object {
+        val LIVE_INTERVALS = listOf(5, 10, 30, 60)
+        private const val DEFAULT_LIVE_INTERVAL = 10
+        private const val KEY_LIVE_INTERVAL = "live_interval_seconds"
         private const val KEY_LOW_ENABLED = "low_enabled"
         private const val KEY_LOW_LEVEL = "low_level"
         private const val KEY_HIGH_ENABLED = "high_enabled"
@@ -46,5 +60,6 @@ class BatteryAlertPrefs(context: Context) {
         private const val KEY_REPEAT = "repeat_alerts"
         private const val KEY_LOW_NOTIFIED = "low_notified"
         private const val KEY_HIGH_NOTIFIED = "high_notified"
+        private const val KEY_LIVE_ENABLED = "live_enabled"
     }
 }
