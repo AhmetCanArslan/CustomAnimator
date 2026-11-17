@@ -108,7 +108,7 @@ object ButtonActions {
         ),
         SCREENSHOT(
             "screenshot", R.string.button_action_screenshot, "screenshot", Group.DEVICE, true,
-            { sendKey(KeyEvent.KEYCODE_SYSRQ) }
+            { sendKeyCombination(KeyEvent.KEYCODE_POWER, KeyEvent.KEYCODE_VOLUME_DOWN) }
         ),
         COPY_SCREENSHOT(
             "copy_screenshot", R.string.button_action_copy_screenshot, "content_copy", Group.DEVICE, false,
@@ -191,6 +191,9 @@ object ButtonActions {
 
     private fun sendKey(vararg keyCodes: Int): Boolean =
         ShizukuHelper.executeShellCommand(arrayOf("input", "keyevent") + keyCodes.map(Int::toString))
+
+    private fun sendKeyCombination(vararg keyCodes: Int): Boolean =
+        ShizukuHelper.executeShellCommand(arrayOf("input", "keycombination") + keyCodes.map(Int::toString))
 
     private fun statusBar(command: String): Boolean =
         ShizukuHelper.executeShellCommand(arrayOf("cmd", "statusbar", command))
