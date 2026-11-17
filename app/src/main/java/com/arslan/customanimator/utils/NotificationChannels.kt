@@ -13,6 +13,7 @@ object NotificationChannels {
 
     const val CAN_BE_DISABLED = "can_be_disabled"
     const val BATTERY_ALERTS = "battery_alert"
+    const val BATTERY_LIVE = "battery_live"
     const val DATA_LIMIT_ALERTS = "data_limit_alert"
     const val SCREENSHOT_ALERTS = "screenshot_actions_alert"
     const val LIVE_UPDATES = "live_updates"
@@ -66,6 +67,16 @@ object NotificationChannels {
             context.getString(R.string.bt_alert_channel_alert_name),
             NotificationManager.IMPORTANCE_HIGH
         ).apply { description = context.getString(R.string.bt_alert_channel_alert_desc) },
+        NotificationChannel(
+            BATTERY_LIVE,
+            context.getString(R.string.bt_live_channel_name),
+            NotificationManager.IMPORTANCE_LOW
+        ).apply {
+            description = context.getString(R.string.bt_live_channel_desc)
+            setShowBadge(false)
+            setSound(null, null)
+            enableVibration(false)
+        },
         NotificationChannel(
             DATA_LIMIT_ALERTS,
             context.getString(R.string.data_limit_channel_name),
