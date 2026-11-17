@@ -1,5 +1,6 @@
 package com.arslan.customanimator
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import android.os.Build
 import androidx.compose.foundation.clickable
@@ -26,6 +27,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.arslan.customanimator.data.BatteryTweak
 import com.arslan.customanimator.service.BatteryAlertService
+import com.arslan.customanimator.ui.theme.Motion
 import com.arslan.customanimator.utils.BatteryAlertPrefs
 import com.arslan.customanimator.utils.BatteryTweaksManager
 import kotlin.math.roundToInt
@@ -117,6 +119,8 @@ fun BatteryScreenContent(
     var alertHighEnabled by remember { mutableStateOf(alertPrefs.highEnabled) }
     var alertHighLevel by remember { mutableIntStateOf(alertPrefs.highLevel) }
     var alertRepeat by remember { mutableStateOf(alertPrefs.repeatAlerts) }
+    var liveEnabled by remember { mutableStateOf(alertPrefs.liveEnabled) }
+    var liveInterval by remember { mutableIntStateOf(alertPrefs.liveIntervalSeconds) }
 
     val requestNotificationPermission = rememberNotificationPermissionRequest()
 
@@ -510,6 +514,43 @@ fun BatteryScreenContent(
                     )
 
                     BatteryToggleRow(
+                        title = stringResource(R.string.bt_live),
+                        description = stringResource(R.string.bt_live_desc),
+                        checked = liveEnabled,
+                        enabled = true
+                    ) { enable ->
+                        val apply = {
+                            liveEnabled = enable
+                            alertPrefs.liveEnabled = enable
+                            if (enable) requestNotificationPermission()
+                            BatteryAlertService.sync(context)
+                        }
+                        if (enable) runWithPremiumFeature(context, R.string.bt_live, apply) else apply()
+                    }
+
+                    AnimatedVisibility(
+                        visible = liveEnabled,
+                        enter = Motion.expandIn(),
+                        exit = Motion.collapseOut()
+                    ) {
+                        Column {
+                            HorizontalDivider()
+                            BatteryChoiceRow(
+                                title = stringResource(R.string.bt_live_interval),
+                                description = stringResource(R.string.bt_live_interval_desc),
+                                selected = BatteryAlertPrefs.LIVE_INTERVALS.indexOf(liveInterval),
+                                options = BatteryAlertPrefs.LIVE_INTERVALS.map { stringResource(R.string.bt_live_interval_seconds, it) },
+                                enabled = true
+                            ) { index ->
+                                liveInterval = BatteryAlertPrefs.LIVE_INTERVALS[index]
+                                alertPrefs.liveIntervalSeconds = liveInterval
+                                BatteryAlertService.sync(context)
+                            }
+                        }
+                    }
+
+                    HorizontalDivider()
+                    BatteryToggleRow(
                         title = stringResource(R.string.bt_alert_low),
                         description = stringResource(R.string.bt_alert_low_desc),
                         checked = alertLowEnabled,
@@ -522,22 +563,28 @@ fun BatteryScreenContent(
                         BatteryAlertService.sync(context)
                     }
 
-                    if (alertLowEnabled) {
-                        HorizontalDivider()
-                        SliderRow(
-                            title = stringResource(R.string.bt_alert_low_level),
-                            description = stringResource(R.string.bt_alert_low_level_desc),
-                            value = alertLowLevel.toFloat(),
-                            min = 5f,
-                            max = 50f,
-                            steps = 0,
-                            enabled = true,
-                            display = { "${it.roundToInt()}%" }
-                        ) {
-                            alertLowLevel = it.roundToInt()
-                            alertPrefs.lowLevel = alertLowLevel
-                            alertPrefs.lowNotified = false
-                            BatteryAlertService.sync(context)
+                    AnimatedVisibility(
+                        visible = alertLowEnabled,
+                        enter = Motion.expandIn(),
+                        exit = Motion.collapseOut()
+                    ) {
+                        Column {
+                            HorizontalDivider()
+                            SliderRow(
+                                title = stringResource(R.string.bt_alert_low_level),
+                                description = stringResource(R.string.bt_alert_low_level_desc),
+                                value = alertLowLevel.toFloat(),
+                                min = 5f,
+                                max = 50f,
+                                steps = 0,
+                                enabled = true,
+                                display = { "${it.roundToInt()}%" }
+                            ) {
+                                alertLowLevel = it.roundToInt()
+                                alertPrefs.lowLevel = alertLowLevel
+                                alertPrefs.lowNotified = false
+                                BatteryAlertService.sync(context)
+                            }
                         }
                     }
 
@@ -555,35 +602,47 @@ fun BatteryScreenContent(
                         BatteryAlertService.sync(context)
                     }
 
-                    if (alertHighEnabled) {
-                        HorizontalDivider()
-                        SliderRow(
-                            title = stringResource(R.string.bt_alert_high_level),
-                            description = stringResource(R.string.bt_alert_high_level_desc),
-                            value = alertHighLevel.toFloat(),
-                            min = 50f,
-                            max = 100f,
-                            steps = 0,
-                            enabled = true,
-                            display = { "${it.roundToInt()}%" }
-                        ) {
-                            alertHighLevel = it.roundToInt()
-                            alertPrefs.highLevel = alertHighLevel
-                            alertPrefs.highNotified = false
-                            BatteryAlertService.sync(context)
+                    AnimatedVisibility(
+                        visible = alertHighEnabled,
+                        enter = Motion.expandIn(),
+                        exit = Motion.collapseOut()
+                    ) {
+                        Column {
+                            HorizontalDivider()
+                            SliderRow(
+                                title = stringResource(R.string.bt_alert_high_level),
+                                description = stringResource(R.string.bt_alert_high_level_desc),
+                                value = alertHighLevel.toFloat(),
+                                min = 50f,
+                                max = 100f,
+                                steps = 0,
+                                enabled = true,
+                                display = { "${it.roundToInt()}%" }
+                            ) {
+                                alertHighLevel = it.roundToInt()
+                                alertPrefs.highLevel = alertHighLevel
+                                alertPrefs.highNotified = false
+                                BatteryAlertService.sync(context)
+                            }
                         }
                     }
 
-                    if (alertLowEnabled || alertHighEnabled) {
-                        HorizontalDivider()
-                        BatteryToggleRow(
-                            title = stringResource(R.string.bt_alert_repeat),
-                            description = stringResource(R.string.bt_alert_repeat_desc),
-                            checked = alertRepeat,
-                            enabled = true
-                        ) {
-                            alertRepeat = it
-                            alertPrefs.repeatAlerts = it
+                    AnimatedVisibility(
+                        visible = alertLowEnabled || alertHighEnabled,
+                        enter = Motion.expandIn(),
+                        exit = Motion.collapseOut()
+                    ) {
+                        Column {
+                            HorizontalDivider()
+                            BatteryToggleRow(
+                                title = stringResource(R.string.bt_alert_repeat),
+                                description = stringResource(R.string.bt_alert_repeat_desc),
+                                checked = alertRepeat,
+                                enabled = true
+                            ) {
+                                alertRepeat = it
+                                alertPrefs.repeatAlerts = it
+                            }
                         }
                     }
                 }
