@@ -32,7 +32,8 @@ class ScreenWakeManager(private val context: Context) {
     }
 
     private fun checkProximityAndWake(durationSeconds: Int) {
-        val proximitySensor = sensorManager.getDefaultSensor(Sensor.TYPE_PROXIMITY)
+        val proximitySensor = sensorManager.getDefaultSensor(Sensor.TYPE_PROXIMITY, true)
+            ?: sensorManager.getDefaultSensor(Sensor.TYPE_PROXIMITY)
         if (proximitySensor == null) {
             performWake(durationSeconds)
             return
