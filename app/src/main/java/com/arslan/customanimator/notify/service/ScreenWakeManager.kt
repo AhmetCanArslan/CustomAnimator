@@ -39,6 +39,8 @@ class ScreenWakeManager(private val context: Context) {
             return
         }
 
+        val checkLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "CustomAnimator:NotifyPocketCheck")
+        checkLock.acquire(1000L)
         var handled = false
 
         val listener = object : SensorEventListener {
@@ -53,6 +55,7 @@ class ScreenWakeManager(private val context: Context) {
                 if (!isInPocket) {
                     performWake(durationSeconds)
                 }
+                if (checkLock.isHeld) checkLock.release()
             }
 
             override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
@@ -71,6 +74,7 @@ class ScreenWakeManager(private val context: Context) {
                 handled = true
                 unregisterProximityListener()
                 performWake(durationSeconds)
+                if (checkLock.isHeld) checkLock.release()
             }
         }
     }
