@@ -40,42 +40,31 @@ class ScreenWakeManager(private val context: Context) {
         }
 
         val checkLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "CustomAnimator:NotifyPocketCheck")
-        checkLock.acquire(1000L)
+        checkLock.acquire(PROXIMITY_WINDOW_MS + 500L)
         var handled = false
+
+        fun finish(wake: Boolean) {
+            if (handled) return
+            handled = true
+            unregisterProximityListener()
+            if (wake) performWake(durationSeconds)
+            if (checkLock.isHeld) checkLock.release()
+        }
 
         val listener = object : SensorEventListener {
             override fun onSensorChanged(event: SensorEvent?) {
-                if (event == null || handled) return
-                handled = true
-                unregisterProximityListener()
-
-                val distance = event.values[0]
-                val isInPocket = distance < proximitySensor.maximumRange
-
-                if (!isInPocket) {
-                    performWake(durationSeconds)
-                }
-                if (checkLock.isHeld) checkLock.release()
+                if (event != null && event.values[0] < proximitySensor.maximumRange) finish(false)
             }
 
             override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
         }
 
         proximityListener = listener
-        sensorManager.registerListener(
-            listener,
-            proximitySensor,
-            SensorManager.SENSOR_DELAY_FASTEST
-        )
+        sensorManager.registerListener(listener, proximitySensor, SensorManager.SENSOR_DELAY_FASTEST)
 
         scope.launch {
-            delay(500)
-            if (!handled) {
-                handled = true
-                unregisterProximityListener()
-                performWake(durationSeconds)
-                if (checkLock.isHeld) checkLock.release()
-            }
+            delay(PROXIMITY_WINDOW_MS)
+            finish(true)
         }
     }
 
@@ -114,5 +103,9 @@ class ScreenWakeManager(private val context: Context) {
     fun stop() {
         wakeJob?.cancel()
         unregisterProximityListener()
+    }
+
+    private companion object {
+        const val PROXIMITY_WINDOW_MS = 800L
     }
 }
