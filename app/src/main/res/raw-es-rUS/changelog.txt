@@ -1,3 +1,9 @@
+## 205 - 4.2
+- Salud de la batería: notificación de batería en vivo con nivel, corriente, temperatura, velocidad de carga y uso desde la última carga, con intervalo de actualización ajustable.
+- Mantenimiento (Premium): opción para actualizar la biblioteca multimedia tras la Limpieza rápida y el Mantenimiento completo, para que la galería y las apps de música muestren los cambios al instante.
+- Encendido de pantalla por notificación: la detección de bolsillo es más fiable y espera una lectura del sensor de proximidad antes de encender la pantalla.
+- Reasignación de botones: las acciones de pulsación larga del botón de encendido se ejecutan al soltarlo, la acción de captura de pantalla es más fiable y los selectores se cierran con fluidez antes de aplicar la elección.
+
 ## 204 - 4.1
 - Herramientas de privacidad (Herramientas): auditoría de App Ops con accesos recientes, informe de permisos, escáner de rastreadores, destinos de apps e historial de actividad.
 - Límites de datos (Herramientas): define límites de datos móviles y Wi-Fi por app, comprobados al usarse en lugar de consultar periódicamente.

@@ -1,3 +1,9 @@
+## 205 - 4.2
+- Salute batteria: notifica della batteria in tempo reale con livello, corrente, temperatura, velocità di ricarica e consumo dall'ultima ricarica, con intervallo di aggiornamento regolabile.
+- Manutenzione (Premium): opzione per aggiornare la libreria multimediale dopo Pulizia rapida e Manutenzione completa, così galleria e app musicali mostrano subito le modifiche.
+- Riattivazione schermo con notifiche: il rilevamento tasca è più affidabile e attende una lettura del sensore di prossimità prima di accendere lo schermo.
+- Rimappatura tasti: le azioni di pressione prolungata del tasto di accensione partono dopo il rilascio, l'azione screenshot è più affidabile e i selettori si chiudono in modo fluido prima di applicare la scelta.
+
 ## 204 - 4.1
 - Strumenti per la privacy (Strumenti): verifica App Ops con accessi recenti, report dei permessi, scanner di tracker, destinazioni delle app e cronologia attività.
 - Limiti dati (Strumenti): imposta limiti di dati mobili e Wi-Fi per app, controllati durante l'uso invece che con controlli periodici.

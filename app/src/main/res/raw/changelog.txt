@@ -1,3 +1,9 @@
+## 205 - 4.2
+- Battery Health: a live battery notification with level, current, temperature, charging speed and usage since the last charge, with an adjustable update interval.
+- Maintenance (Premium): optionally refresh the media library after Quick Clean and Full Maintenance, so the gallery and music apps show changes right away.
+- Notification screen wake: pocket detection is more reliable and waits for a proximity reading before turning the screen on.
+- Button Remapper: power long press actions run after the button is released, the screenshot action is more reliable, and pickers close smoothly before applying a choice.
+
 ## 204 - 4.1
 - Privacy tools (Tools): App Ops audit with recent accesses, permission report, tracker scanner, app targets and activity history.
 - Data Limits (Tools): set mobile and Wi-Fi data limits per app, checked as usage happens instead of polling.

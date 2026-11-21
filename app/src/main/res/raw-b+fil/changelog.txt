@@ -1,3 +1,9 @@
+## 205 - 4.2
+- Battery Health: live na notification ng baterya na may level, current, temperatura, bilis ng pag-charge at paggamit mula sa huling charge, na may naaayos na update interval.
+- Maintenance (Premium): opsyonal na i-refresh ang media library pagkatapos ng Quick Clean at Full Maintenance, para agad makita ng gallery at music apps ang mga pagbabago.
+- Pag-gising ng screen sa notification: mas maaasahan ang pocket detection at hinihintay nito ang pagbasa ng proximity bago buksan ang screen.
+- Button Remapper: tumatakbo ang mga long press action ng power pagkatapos bitawan ang button, mas maaasahan ang screenshot action, at maayos na nagsasara ang mga picker bago ilapat ang pinili.
+
 ## 204 - 4.1
 - Privacy tools (Tools): App Ops audit na may mga kamakailang access, ulat ng pahintulot, tracker scanner, app targets at activity history.
 - Data Limits (Tools): magtakda ng mobile at Wi-Fi data limit bawat app, sinusuri habang ginagamit sa halip na paulit-ulit na pag-check.

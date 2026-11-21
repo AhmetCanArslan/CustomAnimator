@@ -1,3 +1,9 @@
+## 205 - 4.2
+- Kesehatan Baterai: notifikasi baterai langsung dengan level, arus, suhu, kecepatan pengisian, dan pemakaian sejak pengisian terakhir, dengan interval pembaruan yang dapat diatur.
+- Pemeliharaan (Premium): opsi untuk menyegarkan pustaka media setelah Pembersihan Cepat dan Pemeliharaan Penuh, sehingga galeri dan aplikasi musik langsung menampilkan perubahan.
+- Bangunkan layar saat notifikasi: deteksi saku lebih andal dan menunggu pembacaan sensor jarak sebelum menyalakan layar.
+- Pemetaan Tombol: aksi tekan lama tombol daya dijalankan setelah tombol dilepas, aksi tangkapan layar lebih andal, dan pemilih tertutup mulus sebelum pilihan diterapkan.
+
 ## 204 - 4.1
 - Alat privasi (Alat): audit App Ops dengan akses terbaru, laporan izin, pemindai pelacak, target aplikasi, dan riwayat aktivitas.
 - Batas Data (Alat): atur batas data seluler dan Wi-Fi per aplikasi, diperiksa saat digunakan, bukan dengan polling.

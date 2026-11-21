@@ -1,3 +1,9 @@
+## 205 - 4.2
+- Pil Sağlığı: seviye, akım, sıcaklık, şarj hızı ve son şarjdan beri kullanımı gösteren canlı pil bildirimi; güncelleme aralığı ayarlanabilir.
+- Bakım (Premium): Hızlı Temizlik ve Tam Bakım sonrasında medya kitaplığını isteğe bağlı yenile, galeri ve müzik uygulamaları değişiklikleri hemen gösterir.
+- Bildirimle ekran uyandırma: cep algılama daha güvenilir ve ekranı açmadan önce yakınlık sensörü okumasını bekliyor.
+- Tuş Eşleyici: güç tuşu uzun basma eylemleri tuş bırakıldıktan sonra çalışır, ekran görüntüsü eylemi daha güvenilir ve seçim pencereleri seçimi uygulamadan önce akıcı şekilde kapanır.
+
 ## 204 - 4.1
 - Gizlilik araçları (Araçlar): son erişimlerle App Ops denetimi, izin raporu, izleyici tarayıcı, uygulama hedefleri ve etkinlik geçmişi.
 - Veri Limitleri (Araçlar): uygulama başına mobil ve Wi-Fi veri limiti koy; kontrol sürekli sorgulama yerine kullanım anında yapılır.
