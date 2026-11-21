@@ -560,6 +560,7 @@ private fun runClean(context: Context): CleanOutcome {
     DeveloperOptionsManager.clearAllAppCaches()
     MemoryBooster.boost()
     ShizukuHelper.executeShellCommand(arrayOf("sync"))
+    if (shouldRefreshMedia(context)) MediaScanManager.scanInternalStorage()
     val after = BoostStats.snapshot(context)
     return CleanOutcome(
         storageFreed = (after.availableStorageBytes - before.availableStorageBytes).coerceAtLeast(0L),
