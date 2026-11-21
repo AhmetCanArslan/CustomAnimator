@@ -1,6 +1,8 @@
 package com.arslan.customanimator
 
 import android.widget.Toast
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -46,6 +48,7 @@ import com.arslan.customanimator.ui.components.IconBadge
 import com.arslan.customanimator.ui.components.ScreenTopBar
 import com.arslan.customanimator.ui.components.screenContentPadding
 import com.arslan.customanimator.ui.components.SliderRow
+import com.arslan.customanimator.ui.theme.Motion
 import com.arslan.customanimator.utils.ButtonRemapperManager
 import com.arslan.customanimator.utils.ButtonRemapperManager.PowerLongPress
 import com.arslan.customanimator.utils.ButtonTrigger
@@ -314,17 +317,23 @@ private fun GestureRow(
             Text(text = stringResource(gesture.titleRes), style = MaterialTheme.typography.titleSmall)
             value()
         }
-        if (assigned) {
-            IconButton(onClick = onClear, enabled = enabled, shapes = IconButtonDefaults.shapes()) {
-                Icon(imageVector = Icons.Filled.Close, contentDescription = stringResource(R.string.clear))
-            }
-        } else {
-            Box(modifier = Modifier.minimumInteractiveComponentSize(), contentAlignment = Alignment.Center) {
-                Icon(
-                    imageVector = Icons.Filled.ChevronRight,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+        AnimatedContent(
+            targetState = assigned,
+            transitionSpec = { Motion.popIn() togetherWith Motion.popOut() },
+            label = "gestureTrailing"
+        ) { showClear ->
+            if (showClear) {
+                IconButton(onClick = onClear, enabled = enabled, shapes = IconButtonDefaults.shapes()) {
+                    Icon(imageVector = Icons.Filled.Close, contentDescription = stringResource(R.string.clear))
+                }
+            } else {
+                Box(modifier = Modifier.minimumInteractiveComponentSize(), contentAlignment = Alignment.Center) {
+                    Icon(
+                        imageVector = Icons.Filled.ChevronRight,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         }
     }
