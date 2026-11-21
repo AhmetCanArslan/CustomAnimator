@@ -16,6 +16,7 @@ import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.PermMedia
 import androidx.compose.material.icons.filled.StopCircle
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -39,7 +40,9 @@ import com.arslan.customanimator.utils.CloseAppsExclusionManager
 import com.arslan.customanimator.utils.CompileFilterManager
 import com.arslan.customanimator.utils.InstalledAppsProvider
 import com.arslan.customanimator.utils.DeveloperOptionsManager
+import com.arslan.customanimator.utils.MediaScanManager
 import com.arslan.customanimator.utils.MemoryBooster
+import com.arslan.customanimator.utils.SettingsManager
 import com.arslan.customanimator.utils.ShizukuHelper
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -53,6 +56,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import com.arslan.customanimator.ui.components.ScreenTopBar
 import com.arslan.customanimator.ui.components.AppCard
 import com.arslan.customanimator.ui.components.IconBadge
+import com.arslan.customanimator.ui.components.ToggleRow
 
 private val SPINNER_FRAMES = listOf("|", "/", "-", "\\")
 
@@ -197,6 +201,10 @@ private fun OptimizerHome(
             )
         }
 
+        if (MediaScanManager.isSupported()) {
+            item(key = "media_scan") { MediaScanToggleCard() }
+        }
+
         item(key = "quick_actions") {
             QuickActionsCard(
                 enabled = hasShizukuPermission && !isCleaning,
@@ -211,6 +219,27 @@ private fun OptimizerHome(
         }
     }
 }
+
+@Composable
+private fun MediaScanToggleCard() {
+    val context = LocalContext.current
+    var enabled by remember { mutableStateOf(SettingsManager.isMaintenanceMediaScanEnabled(context)) }
+    AppCard(contentPadding = 0.dp) {
+        ToggleRow(
+            title = stringResource(R.string.optimizer_media_scan),
+            subtitle = stringResource(R.string.optimizer_media_scan_desc),
+            icon = Icons.Filled.PermMedia,
+            checked = enabled,
+            onCheckedChange = { checked ->
+                enabled = checked
+                SettingsManager.setMaintenanceMediaScanEnabled(context, checked)
+            }
+        )
+    }
+}
+
+private fun shouldRefreshMedia(context: Context): Boolean =
+    MediaScanManager.isSupported() && SettingsManager.isMaintenanceMediaScanEnabled(context)
 
 private enum class QuickAction(
     val titleRes: Int,
