@@ -130,6 +130,12 @@ fun ButtonRemapperScreen(
         }
     }
 
+    fun setLongPressBehavior(behavior: PowerLongPress?) {
+        applyChoice(LongPressChoice(behavior, null)) {
+            ButtonRemapperManager.setPowerLongPress(context, contentResolver, behavior)
+        }
+    }
+
     fun applyPickedAction(action: ShortcutEntry) {
         val trigger = pickerTrigger
         if (trigger != ButtonTrigger.POWER_LONG_PRESS) {
@@ -166,9 +172,7 @@ fun ButtonRemapperScreen(
             customEnabled = hasShizukuPermission,
             onSelected = { behavior ->
                 showLongPressSheet = false
-                applyChoice(LongPressChoice(behavior, null)) {
-                    ButtonRemapperManager.setPowerLongPress(context, contentResolver, behavior)
-                }
+                setLongPressBehavior(behavior)
             },
             onCustom = {
                 showLongPressSheet = false
@@ -178,12 +182,15 @@ fun ButtonRemapperScreen(
         )
     }
 
-    val assigned: (ButtonTrigger) -> Boolean = { trigger ->
-        if (trigger == ButtonTrigger.POWER_LONG_PRESS) {
-            powerLongPress.behavior != null || powerLongPress.action != null
-        } else {
-            serviceActions[trigger] != null
-        }
+    fun isAssigned(trigger: ButtonTrigger): Boolean =
+        if (trigger == ButtonTrigger.POWER_LONG_PRESS) powerLongPress != LongPressChoice.DEFAULT else serviceActions[trigger] != null
+
+    fun openTrigger(trigger: ButtonTrigger) {
+        if (trigger == ButtonTrigger.POWER_LONG_PRESS) showLongPressSheet = true else pickAction(trigger, serviceActions[trigger])
+    }
+
+    fun clearTrigger(trigger: ButtonTrigger) {
+        if (trigger == ButtonTrigger.POWER_LONG_PRESS) setLongPressBehavior(null) else applyServiceAction(trigger, null)
     }
 
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
@@ -238,24 +245,10 @@ fun ButtonRemapperScreen(
                         val isLongPress = trigger == ButtonTrigger.POWER_LONG_PRESS
                         GestureRow(
                             gesture = slot.gesture,
-                            assigned = assigned(trigger),
+                            assigned = isAssigned(trigger),
                             enabled = if (isLongPress) actionsEnabled else hasShizukuPermission,
-                            onClick = {
-                                if (isLongPress) {
-                                    showLongPressSheet = true
-                                } else {
-                                    pickAction(trigger, serviceActions[trigger])
-                                }
-                            },
-                            onClear = {
-                                if (isLongPress) {
-                                    applyChoice(LongPressChoice(null, null)) {
-                                        ButtonRemapperManager.setPowerLongPress(context, contentResolver, null)
-                                    }
-                                } else {
-                                    applyServiceAction(trigger, null)
-                                }
-                            }
+                            onClick = { openTrigger(trigger) },
+                            onClear = { clearTrigger(trigger) }
                         ) {
                             if (isLongPress) LongPressValue(powerLongPress) else ActionValue(serviceActions[trigger])
                         }
@@ -523,7 +516,11 @@ private fun LazyListScope.gap(height: Dp) {
 
 private val MULTI_PRESS_TRIGGERS = ButtonTrigger.service.filter { it.presses > 0 }
 
-private data class LongPressChoice(val behavior: PowerLongPress?, val action: ShortcutEntry?)
+private data class LongPressChoice(val behavior: PowerLongPress?, val action: ShortcutEntry?) {
+    companion object {
+        val DEFAULT = LongPressChoice(null, null)
+    }
+}
 
 private fun PowerLongPress.labelRes(): Int = when (this) {
     PowerLongPress.POWER_MENU -> R.string.button_remapper_power_menu
