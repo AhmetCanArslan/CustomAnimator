@@ -223,23 +223,26 @@ private fun OptimizerHome(
 @Composable
 private fun MediaScanToggleCard() {
     val context = LocalContext.current
+    val isPremium by rememberIsPremium()
     var enabled by remember { mutableStateOf(SettingsManager.isMaintenanceMediaScanEnabled(context)) }
     AppCard(contentPadding = 0.dp) {
         ToggleRow(
             title = stringResource(R.string.optimizer_media_scan),
             subtitle = stringResource(R.string.optimizer_media_scan_desc),
-            icon = Icons.Filled.PermMedia,
-            checked = enabled,
+            icon = if (isPremium) Icons.Filled.PermMedia else Icons.Filled.Lock,
+            checked = isPremium && enabled,
             onCheckedChange = { checked ->
-                enabled = checked
-                SettingsManager.setMaintenanceMediaScanEnabled(context, checked)
+                runWithPremiumFeature(context, R.string.optimizer_media_scan) {
+                    enabled = checked
+                    SettingsManager.setMaintenanceMediaScanEnabled(context, checked)
+                }
             }
         )
     }
 }
 
 private fun shouldRefreshMedia(context: Context): Boolean =
-    MediaScanManager.isSupported() && SettingsManager.isMaintenanceMediaScanEnabled(context)
+    isPremiumNow() && MediaScanManager.isSupported() && SettingsManager.isMaintenanceMediaScanEnabled(context)
 
 private enum class QuickAction(
     val titleRes: Int,

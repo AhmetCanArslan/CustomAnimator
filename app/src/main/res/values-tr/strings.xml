@@ -471,7 +471,7 @@ Animatör Süresi: %3$.2f</string>
     <string name="premium_paywall_subtitle">Tek seferlik satın alma. Abonelik yok, sonsuza kadar senin.</string>
     <string name="premium_paywall_buy">Premium\'u aç</string>
     <string name="premium_paywall_buy_price">%1$s karşılığında aç</string>
-    <string name="premium_feature_runs">Sınırsız Oyun Modu ve Bakım</string>
+    <string name="premium_feature_runs">Sınırsız Oyun Modu ve Bakım, temizlik sonrası medya kitaplığı yenileme</string>
     <string name="premium_feature_system_tools">Debloater ve Activity Manager</string>
     <string name="premium_feature_apk_tools">APK Extractor, APK Installer, Icon Changer ve WhatsApp Cleaner</string>
     <string name="premium_feature_per_app">Uygulamaya özel her özellikte sınırsız uygulama</string>
