@@ -8,6 +8,8 @@ import android.os.Build
 import android.provider.Settings
 import com.arslan.customanimator.data.ShortcutEntry
 import com.arslan.customanimator.data.ShortcutType
+import com.arslan.customanimator.service.IPowerKeyStateUserService
+import com.arslan.customanimator.service.PowerKeyStateUserService
 import java.util.UUID
 
 object ButtonRemapperManager {
@@ -24,6 +26,13 @@ object ButtonRemapperManager {
             fun fromValue(value: Int): PowerLongPress? = entries.firstOrNull { it.value == value }
         }
     }
+
+    private const val POWER_RELEASE_TIMEOUT_MS = 3000L
+
+    private val powerKeyState = ShizukuUserService(
+        PowerKeyStateUserService::class.java, "power_key_state", daemon = true, revision = 1,
+        IPowerKeyStateUserService.Stub::asInterface
+    )
 
     private const val POWER_LONG_PRESS_KEY = "power_button_long_press"
     private const val POWER_LONG_PRESS_CONFIG = "config_longPressOnPowerBehavior"
@@ -83,8 +92,11 @@ object ButtonRemapperManager {
         return writePowerLongPress(context, resolver, PowerLongPress.ASSISTANT)
     }
 
-    suspend fun performCustomLongPress(context: Context): Boolean =
-        getAction(context, ButtonTrigger.POWER_LONG_PRESS)?.let { ShortcutMaker.launch(context, it) } ?: false
+    suspend fun performCustomLongPress(context: Context): Boolean {
+        val action = getAction(context, ButtonTrigger.POWER_LONG_PRESS) ?: return false
+        val released = powerKeyState.call(context) { it.awaitPowerReleased(POWER_RELEASE_TIMEOUT_MS) } == true
+        return released && ShortcutMaker.launch(context, action)
+    }
 
     suspend fun perform(context: Context, trigger: ButtonTrigger): Boolean {
         val action = getAction(context, trigger) ?: return false
