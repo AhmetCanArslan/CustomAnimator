@@ -414,14 +414,14 @@ private fun LongPressSheet(
         title = stringResource(R.string.button_remapper_power_long_press),
         subtitle = null,
         onDismiss = onDismiss
-    ) {
+    ) { closeThen ->
         item {
             PickerRow(
                 title = stringResource(R.string.button_remapper_system_default),
                 subtitle = defaultSubtitle,
                 selected = !custom && choice.behavior == null,
                 enabled = enabled,
-                onClick = { onSelected(null) },
+                onClick = { closeThen { onSelected(null) } },
                 leading = { IconBadge(icon = Icons.Filled.PhoneAndroid, size = 40.dp) }
             )
         }
@@ -431,7 +431,7 @@ private fun LongPressSheet(
                 subtitle = "",
                 selected = !custom && choice.behavior == behavior,
                 enabled = enabled,
-                onClick = { onSelected(behavior) },
+                onClick = { closeThen { onSelected(behavior) } },
                 leading = { IconBadge(icon = behavior.icon(), size = 40.dp) }
             )
         }
@@ -441,7 +441,7 @@ private fun LongPressSheet(
                 subtitle = customSubtitle,
                 selected = custom,
                 enabled = customEnabled,
-                onClick = onCustom,
+                onClick = { closeThen(onCustom) },
                 leading = { IconBadge(icon = Icons.Filled.TouchApp, size = 40.dp) }
             )
         }
