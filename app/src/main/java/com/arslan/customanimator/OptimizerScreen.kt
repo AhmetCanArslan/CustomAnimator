@@ -718,6 +718,12 @@ private suspend fun executeBoost(context: Context, writer: TerminalWriter) {
     writer.stage("> [6/6] Compacting memory", "> Compacting memory")
     compactMemory(writer)
 
+    if (withContext(Dispatchers.IO) { shouldRefreshMedia(context) }) {
+        writer.stage("> [+] Refreshing media library", "> Scanning media")
+        val scanned = withContext(Dispatchers.IO) { MediaScanManager.scanInternalStorage() }
+        writer.line(if (scanned) "   · media scan OK" else "   · media scan FAILED", STAGE_DELAY_MS)
+    }
+
     writer.status("> Verifying")
     writer.line("> Verifying device state", FINALIZE_DELAY_MS)
     val after = withContext(Dispatchers.IO) { BoostStats.snapshot(context) }
