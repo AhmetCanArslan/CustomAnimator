@@ -117,8 +117,8 @@ internal fun ActionPickerSheet(
         title = stringResource(R.string.button_remapper_custom_pick),
         subtitle = null,
         onDismiss = onDismiss
-    ) {
-        if (step.withSources) sourceItems(hasShizukuPermission, onSource)
+    ) { closeThen ->
+        if (step.withSources) sourceItems(hasShizukuPermission) { tile -> closeThen { onSource(tile) } }
         ButtonActions.Group.entries.forEach { group ->
             item { SectionHeader(title = stringResource(group.titleRes)) }
             items(ButtonActions.Quick.entries.filter { it.group == group }, key = { "quick_" + it.key }) { quick ->
@@ -128,7 +128,7 @@ internal fun ActionPickerSheet(
                     iconKey = quick.iconKey,
                     selected = current?.type == ShortcutType.QUICK && current.actionKey == quick.key,
                     enabled = !quick.needsShizuku || hasShizukuPermission,
-                    onClick = { onPick(ButtonActions.quickEntry(context, quick)) }
+                    onClick = { closeThen { onPick(ButtonActions.quickEntry(context, quick)) } }
                 )
             }
         }
@@ -141,7 +141,7 @@ internal fun ActionPickerSheet(
                     iconKey = preset.iconKey,
                     selected = current?.type == ShortcutType.TOGGLE && current.actionKey == preset.key,
                     enabled = hasShizukuPermission,
-                    onClick = { onPick(ButtonActions.toggleEntry(context, preset)) }
+                    onClick = { closeThen { onPick(ButtonActions.toggleEntry(context, preset)) } }
                 )
             }
         }
