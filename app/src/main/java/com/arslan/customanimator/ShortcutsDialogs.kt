@@ -38,6 +38,7 @@ import com.arslan.customanimator.ui.theme.AppShapes
 import com.arslan.customanimator.utils.PremiumLimits
 import com.arslan.customanimator.utils.ShortcutMaker
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.arslan.customanimator.ui.components.clearFocusOnTapOutside
 
@@ -102,15 +103,24 @@ internal fun PickerSheet(
     title: String,
     subtitle: String?,
     onDismiss: () -> Unit,
-    content: LazyListScope.() -> Unit
+    content: LazyListScope.(closeThen: (() -> Unit) -> Unit) -> Unit
 ) {
+    val sheetState = rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)
+    )
+    val coroutineScope = rememberCoroutineScope()
+    var closing by remember { mutableStateOf(false) }
+    val close: (() -> Unit) -> Unit = { action ->
+        if (!closing) {
+            closing = true
+            coroutineScope.launch { sheetState.hide() }.invokeOnCompletion { action() }
+        }
+    }
     ModalBottomSheet(
         modifier = Modifier.clearFocusOnTapOutside(),
         onDismissRequest = onDismiss,
-        sheetState = rememberBottomSheetState(
-            initialValue = SheetValue.Hidden,
-            enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)
-        ),
+        sheetState = sheetState,
         shape = AppShapes.sheet,
         containerColor = MaterialTheme.colorScheme.surfaceContainerLow
     ) {
@@ -131,9 +141,10 @@ internal fun PickerSheet(
             Spacer(modifier = Modifier.height(16.dp))
             LazyColumn(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
-                contentPadding = PaddingValues(bottom = 24.dp),
-                content = content
-            )
+                contentPadding = PaddingValues(bottom = 24.dp)
+            ) {
+                content(close)
+            }
         }
     }
 }
