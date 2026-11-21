@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
@@ -253,7 +254,7 @@ fun ButtonRemapperScreen(
                             onClick = { openTrigger(trigger) },
                             onClear = { clearTrigger(trigger) }
                         ) {
-                            if (isLongPress) LongPressValue(powerLongPress) else ActionValue(serviceActions[trigger])
+                            GestureValue(if (isLongPress) powerLongPress else LongPressChoice(null, serviceActions[trigger]))
                         }
                     }
                 }
@@ -369,20 +370,21 @@ private fun Mark(width: Dp, height: Dp, color: Color) {
 }
 
 @Composable
-private fun ActionValue(action: ShortcutEntry?) {
-    if (action == null) DefaultValue() else ActionChip(entry = action)
-}
-
-@Composable
-private fun LongPressValue(choice: LongPressChoice) {
-    val action = choice.action
-    val behavior = choice.behavior
-    when {
-        action != null -> ActionChip(entry = action)
-        behavior != null -> LabelChip(label = stringResource(behavior.labelRes())) { modifier ->
-            Icon(imageVector = behavior.icon(), contentDescription = null, modifier = modifier)
+private fun GestureValue(choice: LongPressChoice) {
+    AnimatedContent(
+        targetState = choice,
+        transitionSpec = { Motion.popIn(CHIP_ORIGIN) togetherWith Motion.popOut(CHIP_ORIGIN) },
+        label = "gestureValue"
+    ) { shown ->
+        val action = shown.action
+        val behavior = shown.behavior
+        when {
+            action != null -> ActionChip(entry = action)
+            behavior != null -> LabelChip(label = stringResource(behavior.labelRes())) { modifier ->
+                Icon(imageVector = behavior.icon(), contentDescription = null, modifier = modifier)
+            }
+            else -> DefaultValue()
         }
-        else -> DefaultValue()
     }
 }
 
@@ -522,6 +524,8 @@ private enum class RemapKey(val header: KeyHeaderSpec?, val gestures: List<Gestu
 private fun LazyListScope.gap(height: Dp) {
     item { Spacer(modifier = Modifier.height(height)) }
 }
+
+private val CHIP_ORIGIN = TransformOrigin(0f, 0.5f)
 
 private val MULTI_PRESS_TRIGGERS = ButtonTrigger.service.filter { it.presses > 0 }
 
