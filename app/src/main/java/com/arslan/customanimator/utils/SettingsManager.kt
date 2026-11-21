@@ -87,6 +87,15 @@ object SettingsManager {
         getPrefs(context).edit().putBoolean("simple_mode", isSimpleMode).apply()
     }
 
+    private const val KEY_MAINTENANCE_MEDIA_SCAN = "maintenance_media_scan"
+
+    fun isMaintenanceMediaScanEnabled(context: Context): Boolean =
+        getPrefs(context).getBoolean(KEY_MAINTENANCE_MEDIA_SCAN, false)
+
+    fun setMaintenanceMediaScanEnabled(context: Context, enabled: Boolean) {
+        getPrefs(context).edit().putBoolean(KEY_MAINTENANCE_MEDIA_SCAN, enabled).apply()
+    }
+
     private const val KEY_TERMINAL_RISK_ACCEPTED = "terminal_risk_accepted"
 
     fun hasAcceptedTerminalRisk(context: Context): Boolean {
