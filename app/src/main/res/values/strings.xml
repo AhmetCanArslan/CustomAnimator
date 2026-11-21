@@ -1678,6 +1678,8 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="optimizer_performance_booster_desc">Clears caches, closes background apps and recompiles apps, step by step</string>
     <string name="optimizer_cleaner">Quick Clean</string>
     <string name="optimizer_cleaner_desc">Clears app caches and closes background apps</string>
+    <string name="optimizer_media_scan">Also refresh media library</string>
+    <string name="optimizer_media_scan_desc">Runs a media scan after Quick Clean and Full Maintenance. New, moved or deleted photos, videos and music on internal storage then show up correctly in the gallery and music apps, without a restart.</string>
     <string name="optimizer_clean_done">Clean finished</string>
 
     <string name="debloater">Debloater</string>

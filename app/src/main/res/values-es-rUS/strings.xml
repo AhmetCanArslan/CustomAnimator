@@ -1549,6 +1549,8 @@ Duración del Animador: %3$.2f</string>
     <string name="optimizer_performance_booster_desc">Borra la caché, cierra apps en segundo plano y recompila apps, paso a paso</string>
     <string name="optimizer_cleaner">Limpieza rápida</string>
     <string name="optimizer_cleaner_desc">Borra la caché de las apps y cierra las apps en segundo plano</string>
+    <string name="optimizer_media_scan">Actualizar también la biblioteca multimedia</string>
+    <string name="optimizer_media_scan_desc">Ejecuta un escaneo multimedia después de la Limpieza rápida y el Mantenimiento completo. Las fotos, videos y música nuevos, movidos o borrados del almacenamiento interno se muestran correctamente en la galería y las apps de música, sin reiniciar.</string>
     <string name="optimizer_clean_done">Limpieza finalizada</string>
     <string name="bh_title">Salud de la batería</string>
     <string name="bh_nav_desc">Capacidad, ciclos de carga, temperatura, voltaje y cada métrica que informa el sistema.</string>

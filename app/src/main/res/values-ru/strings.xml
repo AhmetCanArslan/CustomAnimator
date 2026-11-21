@@ -1551,6 +1551,8 @@
     <string name="optimizer_performance_booster_desc">Очищает кэш, закрывает фоновые приложения и перекомпилирует приложения шаг за шагом</string>
     <string name="optimizer_cleaner">Быстрая очистка</string>
     <string name="optimizer_cleaner_desc">Очищает кэш приложений и закрывает фоновые приложения</string>
+    <string name="optimizer_media_scan">Также обновлять медиатеку</string>
+    <string name="optimizer_media_scan_desc">Запускает сканирование медиафайлов после быстрой очистки и полного обслуживания. Новые, перемещённые или удалённые фото, видео и музыка во внутренней памяти правильно отображаются в галерее и музыкальных приложениях без перезагрузки.</string>
     <string name="optimizer_clean_done">Очистка завершена</string>
     <string name="bh_title">Состояние батареи</string>
     <string name="bh_nav_desc">Ёмкость, циклы заряда, температура, напряжение и все показатели, которые сообщает система.</string>

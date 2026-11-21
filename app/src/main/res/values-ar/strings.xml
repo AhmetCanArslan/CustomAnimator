@@ -1588,6 +1588,8 @@
     <string name="optimizer_performance_booster_desc">يمسح ذاكرة التخزين المؤقت ويغلق تطبيقات الخلفية ويعيد تجميع التطبيقات خطوة بخطوة</string>
     <string name="optimizer_cleaner">التنظيف السريع</string>
     <string name="optimizer_cleaner_desc">يمسح ذاكرة التخزين المؤقت للتطبيقات ويغلق تطبيقات الخلفية</string>
+    <string name="optimizer_media_scan">تحديث مكتبة الوسائط أيضًا</string>
+    <string name="optimizer_media_scan_desc">يشغّل فحص الوسائط بعد التنظيف السريع والصيانة الكاملة، فتظهر الصور والفيديوهات والموسيقى الجديدة أو المنقولة أو المحذوفة في وحدة التخزين الداخلية بشكل صحيح في تطبيقات المعرض والموسيقى دون إعادة التشغيل.</string>
     <string name="optimizer_clean_done">انتهى التنظيف</string>
     <string name="bh_title">صحة البطارية</string>
     <string name="bh_nav_desc">السعة ودورات الشحن ودرجة الحرارة والجهد وكل مقياس يبلغ عنه النظام.</string>

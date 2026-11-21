@@ -1549,6 +1549,8 @@ Tagal ng Animator: %3$.2f</string>
     <string name="optimizer_performance_booster_desc">Kinaklaro ang cache, isinasara ang mga background app at nire-recompile ang mga app, isa-isang hakbang</string>
     <string name="optimizer_cleaner">Quick Clean</string>
     <string name="optimizer_cleaner_desc">Kinaklaro ang cache ng app at isinasara ang mga background app</string>
+    <string name="optimizer_media_scan">I-refresh din ang media library</string>
+    <string name="optimizer_media_scan_desc">Nagpapatakbo ng media scan pagkatapos ng Quick Clean at Full Maintenance. Lalabas nang tama sa gallery at music app ang mga bago, inilipat o binurang larawan, video at musika sa internal storage, nang hindi nagre-restart.</string>
     <string name="optimizer_clean_done">Tapos na ang paglilinis</string>
     <string name="bh_title">Kalusugan ng baterya</string>
     <string name="bh_nav_desc">Kapasidad, charge cycle, temperatura, boltahe at bawat metric na iniuulat ng system.</string>

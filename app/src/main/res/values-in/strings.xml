@@ -1549,6 +1549,8 @@ Durasi Animator: %3$.2f</string>
     <string name="optimizer_performance_booster_desc">Menghapus cache, menutup aplikasi latar belakang, dan mengompilasi ulang aplikasi, langkah demi langkah</string>
     <string name="optimizer_cleaner">Bersihkan Cepat</string>
     <string name="optimizer_cleaner_desc">Menghapus cache aplikasi dan menutup aplikasi latar belakang</string>
+    <string name="optimizer_media_scan">Segarkan juga pustaka media</string>
+    <string name="optimizer_media_scan_desc">Menjalankan pemindaian media setelah Pembersihan Cepat dan Pemeliharaan Penuh. Foto, video, dan musik baru, dipindah, atau dihapus di penyimpanan internal akan tampil dengan benar di galeri dan aplikasi musik tanpa memulai ulang.</string>
     <string name="optimizer_clean_done">Pembersihan selesai</string>
     <string name="bh_title">Kesehatan baterai</string>
     <string name="bh_nav_desc">Kapasitas, siklus pengisian, suhu, tegangan, dan setiap metrik yang dilaporkan sistem.</string>

@@ -1557,6 +1557,8 @@ Animatör Süresi: %3$.2f</string>
     <string name="optimizer_performance_booster_desc">Önbelleği siler, arka plan uygulamalarını kapatır ve uygulamaları adım adım yeniden derler</string>
     <string name="optimizer_cleaner">Hızlı Temizlik</string>
     <string name="optimizer_cleaner_desc">Uygulama önbelleklerini siler ve arka plan uygulamalarını kapatır</string>
+    <string name="optimizer_media_scan">Medya kitaplığını da yenile</string>
+    <string name="optimizer_media_scan_desc">Hızlı Temizlik ve Tam Bakım sonrasında medya taraması çalıştırır. Dahili depolamadaki yeni, taşınan veya silinen fotoğraf, video ve müzikler yeniden başlatmaya gerek kalmadan galeri ve müzik uygulamalarında doğru görünür.</string>
     <string name="optimizer_clean_done">Temizlik tamamlandı</string>
     <string name="bh_title">Pil sağlığı</string>
     <string name="bh_nav_desc">Kapasite, şarj döngüleri, sıcaklık, voltaj ve sistemin bildirdiği tüm metrikler.</string>

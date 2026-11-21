@@ -1569,6 +1569,8 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="optimizer_performance_booster_desc">Svuota la cache, chiude le app in background e ricompila le app, passo dopo passo</string>
     <string name="optimizer_cleaner">Pulizia rapida</string>
     <string name="optimizer_cleaner_desc">Svuota la cache delle app e chiude le app in background</string>
+    <string name="optimizer_media_scan">Aggiorna anche la libreria multimediale</string>
+    <string name="optimizer_media_scan_desc">Esegue una scansione multimediale dopo la Pulizia rapida e la Manutenzione completa. Foto, video e musica nuovi, spostati o eliminati nella memoria interna appaiono correttamente nella galleria e nelle app musicali, senza riavviare.</string>
     <string name="optimizer_clean_done">Pulizia completata</string>
     <string name="bh_title">Salute della batteria</string>
     <string name="bh_nav_desc">Capacità, cicli di ricarica, temperatura, tensione e ogni metrica riportata dal sistema.</string>
