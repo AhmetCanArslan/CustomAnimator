@@ -1,6 +1,7 @@
 package com.arslan.customanimator
 
 import android.graphics.Bitmap
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -159,7 +160,11 @@ internal fun PickerRow(
     trailing: (@Composable () -> Unit)? = null,
     leading: @Composable () -> Unit
 ) {
-    val background = if (selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow
+    val background by animateColorAsState(
+        targetValue = if (selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow,
+        animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
+        label = "pickerRowBackground"
+    )
     Row(
         modifier = Modifier
             .fillMaxWidth()
