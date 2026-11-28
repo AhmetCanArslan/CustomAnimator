@@ -658,6 +658,7 @@ private fun DebloatToggleChip(selected: Boolean, label: String, onClick: () -> U
     )
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun DebloatRow(
     app: DebloatAppInfo,
@@ -692,7 +693,10 @@ private fun DebloatRow(
                     overflow = TextOverflow.Ellipsis
                 )
                 if (app.risk != null || app.state != DebloatState.ACTIVE) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
                         app.risk?.let { StatusPill(text = stringResource(riskLabel(it)), tone = riskTone(it)) }
                         if (app.state != DebloatState.ACTIVE) {
                             StatusPill(text = stringResource(stateLabel(app.state)), tone = StatusTone.WARNING)
