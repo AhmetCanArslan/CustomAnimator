@@ -369,9 +369,12 @@ class HotspotUserService : IHotspotUserService.Stub {
             }
             defaultReturn(method)
         }
-        val start = tethering.javaClass.methods.firstOrNull {
-            it.name == "startTethering" && it.parameterTypes.size == 3
-        } ?: error("startTethering missing")
+        val start = tethering.javaClass.getMethod(
+            "startTethering",
+            request.javaClass,
+            Executor::class.java,
+            callbackClass
+        )
         start.invoke(tethering, request, directExecutor(), callback)
         val outcome = result.poll(START_TIMEOUT_SECONDS, TimeUnit.SECONDS) ?: "no response from tethering service"
         return outcome.takeIf { it != STARTED }
