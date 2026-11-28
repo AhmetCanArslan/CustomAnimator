@@ -2,6 +2,8 @@ package com.arslan.customanimator
 
 import com.arslan.customanimator.utils.PremiumLimits
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
@@ -742,7 +744,7 @@ private fun DebloatDetailDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = true),
         title = { Text(app.label, maxLines = 2, overflow = TextOverflow.Ellipsis) },
-        text = { DebloatDetailBody(app = app, onExport = onExport) },
+        text = { DebloatDetailBody(app = app, onDisable = onDisable, onExport = onExport) },
         confirmButton = {
             if (app.state == DebloatState.ACTIVE) {
                 if (!app.isProtected) {
@@ -753,25 +755,27 @@ private fun DebloatDetailDialog(
             }
         },
         dismissButton = {
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.close)) }
-                if (app.state == DebloatState.ACTIVE && !app.isProtected) {
-                    TextButton(onClick = onDisable, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.debloater_action_disable)) }
-                }
-            }
+            TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.close)) }
         }
     )
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun DebloatDetailBody(app: DebloatAppInfo, onExport: () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+private fun DebloatDetailBody(app: DebloatAppInfo, onDisable: () -> Unit, onExport: () -> Unit) {
+    Column(
+        modifier = Modifier.verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
         Text(
             text = app.packageName,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
             app.risk?.let { StatusPill(text = stringResource(riskLabel(it)), tone = riskTone(it)) }
             StatusPill(text = stringResource(stateLabel(app.state)), tone = stateTone(app.state))
             if (app.isSystemApp) {
@@ -796,6 +800,11 @@ private fun DebloatDetailBody(app: DebloatAppInfo, onExport: () -> Unit) {
             )
             Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
             Text(stringResource(R.string.debloater_export_apk))
+        }
+        if (app.state == DebloatState.ACTIVE && !app.isProtected) {
+            OutlinedButton(onClick = onDisable, modifier = Modifier.fillMaxWidth(), shapes = ButtonDefaults.shapes()) {
+                Text(stringResource(R.string.debloater_action_disable))
+            }
         }
         if (app.isProtected) {
             Text(
