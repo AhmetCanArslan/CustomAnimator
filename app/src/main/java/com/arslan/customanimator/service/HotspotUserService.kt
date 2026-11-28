@@ -1,6 +1,7 @@
 package com.arslan.customanimator.service
 
 import android.content.Context
+import android.content.ContextWrapper
 import android.os.Build
 import android.os.Bundle
 import android.os.IBinder
@@ -17,6 +18,7 @@ import java.net.InetAddress
 import java.util.concurrent.Executor
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
+import java.util.function.Supplier
 
 class HotspotUserService : IHotspotUserService.Stub {
 
@@ -131,9 +133,21 @@ class HotspotUserService : IHotspotUserService.Stub {
         context?.getSystemService(Context.WIFI_SERVICE)
     }.getOrNull()
 
-    private fun tetheringManager(): Any? = runCatching {
-        context?.getSystemService(TETHERING_SERVICE)
-    }.getOrNull()
+    private val shellTetheringManager: Any? by lazy {
+        runCatching {
+            val base = context ?: error("context unavailable")
+            val shellContext = object : ContextWrapper(base) {
+                override fun getOpPackageName(): String = SHELL_PACKAGE
+                override fun getPackageName(): String = SHELL_PACKAGE
+            }
+            val connector = Supplier<IBinder> { serviceBinder(TETHERING_SERVICE) }
+            Class.forName("android.net.TetheringManager")
+                .getConstructor(Context::class.java, Supplier::class.java)
+                .newInstance(shellContext, connector)
+        }.onFailure { Log.d(TAG, "tethering manager unavailable: ${describe(it)}") }.getOrNull()
+    }
+
+    private fun tetheringManager(): Any? = shellTetheringManager
 
     private fun readApState(wifi: Any): Int {
         val method = wifi.javaClass.methods.firstOrNull {
