@@ -15,6 +15,8 @@ import java.lang.reflect.Method
 import java.lang.reflect.Proxy
 import java.net.InetAddress
 import java.util.concurrent.Executor
+import java.util.concurrent.LinkedBlockingQueue
+import java.util.concurrent.TimeUnit
 
 class HotspotUserService : IHotspotUserService.Stub {
 
@@ -115,9 +117,9 @@ class HotspotUserService : IHotspotUserService.Stub {
     override fun setHotspotEnabled(enabled: Boolean): String {
         val response = JSONObject()
         return try {
-            val started = if (enabled) startTethering() else stopTethering()
-            response.put("success", started)
-            if (!started) response.put("error", "tethering request refused")
+            val failure = if (enabled) startTethering() else stopTethering()
+            response.put("success", failure == null)
+            failure?.let { response.put("error", it) }
             response.toString()
         } catch (e: Throwable) {
             Log.e(TAG, "setHotspotEnabled failed", e)
@@ -353,56 +355,39 @@ class HotspotUserService : IHotspotUserService.Stub {
         }
     }
 
-    private fun startTethering(): Boolean {
-        val tethering = tetheringManager()
-        if (tethering != null) {
-            val started = runCatching {
-                val requestClass =
-                    Class.forName("android.net.TetheringManager\$TetheringRequest\$Builder")
-                val requestBuilder = requestClass
-                    .getConstructor(Int::class.javaPrimitiveType)
-                    .newInstance(TETHERING_WIFI)
-                val request = requestClass.getMethod("build").invoke(requestBuilder)
-                val callbackClass =
-                    Class.forName("android.net.TetheringManager\$StartTetheringCallback")
-                val callback = Proxy.newProxyInstance(
-                    callbackClass.classLoader,
-                    arrayOf(callbackClass)
-                ) { _, method, _ -> defaultReturn(method) }
-                val start = tethering.javaClass.methods.firstOrNull {
-                    it.name == "startTethering" && it.parameterTypes.size == 3
-                } ?: error("startTethering missing")
-                start.invoke(tethering, request, directExecutor(), callback)
-                true
-            }.getOrElse {
-                Log.d(TAG, "TetheringManager start failed: ${describe(it)}")
-                false
+    private fun startTethering(): String? {
+        val tethering = tetheringManager() ?: return legacyTethering(enable = true)
+        val requestClass = Class.forName("android.net.TetheringManager\$TetheringRequest\$Builder")
+        val requestBuilder = requestClass.getConstructor(Int::class.javaPrimitiveType).newInstance(TETHERING_WIFI)
+        val request = requestClass.getMethod("build").invoke(requestBuilder)
+        val callbackClass = Class.forName("android.net.TetheringManager\$StartTetheringCallback")
+        val result = LinkedBlockingQueue<String>()
+        val callback = Proxy.newProxyInstance(callbackClass.classLoader, arrayOf(callbackClass)) { _, method, args ->
+            when (method.name) {
+                "onTetheringStarted" -> result.offer(STARTED)
+                "onTetheringFailed" -> result.offer("tethering error ${args?.getOrNull(0)}")
             }
-            if (started) return true
+            defaultReturn(method)
         }
-        return legacyTethering(enable = true)
+        val start = tethering.javaClass.methods.firstOrNull {
+            it.name == "startTethering" && it.parameterTypes.size == 3
+        } ?: error("startTethering missing")
+        start.invoke(tethering, request, directExecutor(), callback)
+        val outcome = result.poll(START_TIMEOUT_SECONDS, TimeUnit.SECONDS) ?: "no response from tethering service"
+        return outcome.takeIf { it != STARTED }
     }
 
-    private fun stopTethering(): Boolean {
-        val tethering = tetheringManager()
-        if (tethering != null) {
-            val stopped = runCatching {
-                val stop = tethering.javaClass.methods.firstOrNull {
-                    it.name == "stopTethering" && it.parameterTypes.size == 1 &&
-                        it.parameterTypes[0] == Int::class.javaPrimitiveType
-                } ?: error("stopTethering missing")
-                stop.invoke(tethering, TETHERING_WIFI)
-                true
-            }.getOrElse {
-                Log.d(TAG, "TetheringManager stop failed: ${describe(it)}")
-                false
-            }
-            if (stopped) return true
-        }
-        return legacyTethering(enable = false)
+    private fun stopTethering(): String? {
+        val tethering = tetheringManager() ?: return legacyTethering(enable = false)
+        val stop = tethering.javaClass.methods.firstOrNull {
+            it.name == "stopTethering" && it.parameterTypes.size == 1 &&
+                it.parameterTypes[0] == Int::class.javaPrimitiveType
+        } ?: error("stopTethering missing")
+        stop.invoke(tethering, TETHERING_WIFI)
+        return null
     }
 
-    private fun legacyTethering(enable: Boolean): Boolean = runCatching {
+    private fun legacyTethering(enable: Boolean): String? {
         val connectivity = context?.getSystemService(Context.CONNECTIVITY_SERVICE)
             ?: error("connectivity service unavailable")
         if (!enable) {
@@ -410,22 +395,17 @@ class HotspotUserService : IHotspotUserService.Stub {
                 it.name == "stopTethering" && it.parameterTypes.size == 1
             } ?: error("stopTethering missing")
             stop.invoke(connectivity, TETHERING_WIFI)
-            return@runCatching true
+            return null
         }
-        val callbackClass =
-            Class.forName("android.net.ConnectivityManager\$OnStartTetheringCallback")
-        val callback = Proxy.newProxyInstance(
-            callbackClass.classLoader,
-            arrayOf(callbackClass)
-        ) { _, method, _ -> defaultReturn(method) }
+        val callbackClass = Class.forName("android.net.ConnectivityManager\$OnStartTetheringCallback")
+        val callback = Proxy.newProxyInstance(callbackClass.classLoader, arrayOf(callbackClass)) { _, method, _ ->
+            defaultReturn(method)
+        }
         val start = connectivity.javaClass.methods.firstOrNull {
             it.name == "startTethering" && it.parameterTypes.size == 3
         } ?: error("startTethering missing")
         start.invoke(connectivity, TETHERING_WIFI, false, callback)
-        true
-    }.getOrElse {
-        Log.e(TAG, "legacy tethering failed", it)
-        false
+        return null
     }
 
     private fun registerTetheringCallback() {
@@ -575,6 +555,8 @@ class HotspotUserService : IHotspotUserService.Stub {
         const val TETHERING_WIFI = 0
         const val STATE_DISABLED = 11
         const val STATE_ENABLED = 13
+        const val STARTED = "started"
+        const val START_TIMEOUT_SECONDS = 10L
         const val SECURITY_OPEN = 0
         const val SECURITY_WPA2_PSK = 1
         const val SECURITY_WPA3_SAE_TRANSITION = 2
