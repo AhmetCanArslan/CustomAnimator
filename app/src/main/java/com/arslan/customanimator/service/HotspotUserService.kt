@@ -89,13 +89,16 @@ class HotspotUserService : IHotspotUserService.Stub {
     }
 
     private fun wifiService(): Any {
-        val binder = Class.forName("android.os.ServiceManager")
-            .getMethod("getService", String::class.java)
-            .invoke(null, Context.WIFI_SERVICE) as? IBinder ?: error("wifi service unavailable")
+        val binder = serviceBinder(Context.WIFI_SERVICE)
         val stub = Class.forName("android.net.wifi.IWifiManager\$Stub")
         return stub.getMethod("asInterface", IBinder::class.java).invoke(null, binder)
             ?: error("IWifiManager unavailable")
     }
+
+    private fun serviceBinder(name: String): IBinder =
+        Class.forName("android.os.ServiceManager")
+            .getMethod("getService", String::class.java)
+            .invoke(null, name) as? IBinder ?: error("$name service unavailable")
 
     private fun attributionBundle(): Bundle {
         val bundle = Bundle()
