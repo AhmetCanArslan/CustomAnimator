@@ -45,7 +45,8 @@ class HotspotUserService : IHotspotUserService.Stub {
         }
 
         root.put("supported", true)
-        root.put("state", runCatching { readApState(wifi) }.getOrElse { errors += describe(it); STATE_DISABLED })
+        val state = runCatching { readApState(wifi) }.getOrElse { errors += describe(it); STATE_DISABLED }
+        root.put("state", state)
 
         runCatching { root.put("config", readConfig(wifi)) }
             .onFailure { errors += describe(it) }
@@ -53,7 +54,7 @@ class HotspotUserService : IHotspotUserService.Stub {
         runCatching { root.put("caps", readCapabilities(wifi)) }
             .onFailure { errors += describe(it) }
 
-        root.put("clients", readClients())
+        root.put("clients", if (state == STATE_ENABLED) readClients() else JSONArray())
 
         if (errors.isNotEmpty()) root.put("error", errors.joinToString("; "))
         return root.toString()
@@ -570,6 +571,7 @@ class HotspotUserService : IHotspotUserService.Stub {
         const val TETHERING_SERVICE = "tethering"
         const val TETHERING_WIFI = 0
         const val STATE_DISABLED = 11
+        const val STATE_ENABLED = 13
         const val SECURITY_OPEN = 0
         const val SECURITY_WPA2_PSK = 1
         const val SECURITY_WPA3_SAE_TRANSITION = 2
