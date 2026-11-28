@@ -431,10 +431,9 @@ private fun DebloatSelectionBar(
 @Composable
 private fun DebloatSummaryCard(changedCount: Int, enabled: Boolean, onRestoreAll: () -> Unit) {
     AppCard(contentPadding = 0.dp) {
-        Row(
+        Column(
             modifier = Modifier.fillMaxWidth().padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
                 text = if (changedCount == 0) {
@@ -443,18 +442,22 @@ private fun DebloatSummaryCard(changedCount: Int, enabled: Boolean, onRestoreAll
                     stringResource(R.string.debloater_status, changedCount)
                 },
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.weight(1f)
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             if (changedCount > 0) {
-                FilledTonalButton(onClick = onRestoreAll, enabled = enabled, shapes = ButtonDefaults.shapes()) {
+                FilledTonalButton(
+                    onClick = onRestoreAll,
+                    enabled = enabled,
+                    shapes = ButtonDefaults.shapes(),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
                     Icon(
                         imageVector = Icons.Filled.Restore,
                         contentDescription = null,
                         modifier = Modifier.size(ButtonDefaults.IconSize)
                     )
                     Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
-                    Text(stringResource(R.string.debloater_restore_all))
+                    Text(stringResource(R.string.debloater_restore_all), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
