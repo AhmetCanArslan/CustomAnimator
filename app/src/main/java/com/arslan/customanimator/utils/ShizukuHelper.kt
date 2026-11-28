@@ -198,7 +198,8 @@ object ShizukuHelper {
             try {
                 runCatching { process.outputStream.close() }
                 val lines = ArrayDeque<String>()
-                val stderrThread = Thread { drainInto(process.errorStream, lines, maxLines) }
+                val errorStream = process.errorStream
+                val stderrThread = Thread { drainInto(errorStream, lines, maxLines) }
                 stderrThread.start()
                 drainInto(process.inputStream, lines, maxLines)
                 stderrThread.join()
