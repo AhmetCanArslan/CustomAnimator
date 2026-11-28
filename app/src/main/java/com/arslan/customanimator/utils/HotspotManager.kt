@@ -34,7 +34,7 @@ object HotspotManager {
     enum class PassphraseError { TOO_SHORT, TOO_LONG }
 
     private val service = ShizukuUserService(
-        HotspotUserService::class.java, "hotspot", daemon = true, revision = 2, IHotspotUserService.Stub::asInterface
+        HotspotUserService::class.java, "hotspot", daemon = true, revision = 3, IHotspotUserService.Stub::asInterface
     )
 
     fun validateSsid(ssid: String): SsidError? = when {
