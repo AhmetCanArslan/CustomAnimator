@@ -384,29 +384,45 @@ private fun DebloatSelectionBar(
 ) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        tonalElevation = 3.dp,
-        modifier = Modifier.imePadding()
+        tonalElevation = 3.dp
     ) {
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                .navigationBarsPadding()
+                .imePadding()
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            Text(
-                text = stringResource(R.string.debloater_selected, count),
-                style = MaterialTheme.typography.labelLarge,
-                modifier = Modifier.weight(1f)
-            )
-            TextButton(onClick = onClear, enabled = enabled, shapes = ButtonDefaults.shapes()) {
-                Text(stringResource(R.string.debloater_clear_selection))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = stringResource(R.string.debloater_selected, count),
+                    style = MaterialTheme.typography.labelLarge,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f)
+                )
+                TextButton(onClick = onClear, enabled = enabled, shapes = ButtonDefaults.shapes()) {
+                    Text(stringResource(R.string.debloater_clear_selection))
+                }
             }
-            TextButton(onClick = onDisable, enabled = enabled, shapes = ButtonDefaults.shapes()) {
-                Text(stringResource(R.string.debloater_action_disable))
-            }
-            Button(onClick = onRemove, enabled = enabled, shapes = ButtonDefaults.shapes()) {
-                Text(stringResource(R.string.debloater_action_remove))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(
+                    onClick = onDisable,
+                    enabled = enabled,
+                    shapes = ButtonDefaults.shapes(),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(stringResource(R.string.debloater_action_disable), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                Button(
+                    onClick = onRemove,
+                    enabled = enabled,
+                    shapes = ButtonDefaults.shapes(),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(stringResource(R.string.debloater_action_remove), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
             }
         }
     }
