@@ -55,6 +55,14 @@ fun runWithAppLimit(context: Context, configuredPackages: Collection<String>, pa
     PremiumPaywall.show(context.getString(R.string.premium_app_limit, PremiumLimits.FREE_APPS))
 }
 
+fun runWithPerAppWidthPremium(context: Context, alreadySet: Boolean, action: () -> Unit) {
+    if (alreadySet) {
+        action()
+        return
+    }
+    runWithPremiumFeature(context, R.string.per_app_width, action)
+}
+
 fun runWithButtonPremium(context: Context, alreadySet: Boolean, action: () -> Unit) {
     if (isPremiumNow() || alreadySet) {
         action()

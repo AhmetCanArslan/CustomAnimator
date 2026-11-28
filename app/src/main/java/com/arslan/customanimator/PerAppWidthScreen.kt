@@ -131,7 +131,7 @@ fun PerAppWidthScreen(
                 PerAppWidthRow(
                     app = app,
                     widthDp = overrides[app.packageName],
-                    onClick = { runWithAppLimit(context, overrides.keys, app.packageName) { editingApp = app } },
+                    onClick = { runWithPerAppWidthPremium(context, app.packageName in overrides) { editingApp = app } },
                     onClear = {
                         manager.setWidth(app.packageName, null)
                         overrides = manager.getOverrides()
