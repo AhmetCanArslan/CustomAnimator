@@ -124,6 +124,6 @@ class PerAppWidthManager(context: Context) {
         private const val COMPAT_RESET = "reset"
         private val RESIZE_LOCK = Any()
         const val MIN_WIDTH = SettingsManager.MIN_SMALLEST_WIDTH
-        const val MAX_WIDTH = SettingsManager.MAX_SMALLEST_WIDTH
+        const val MAX_WIDTH = 2048
     }
 }
