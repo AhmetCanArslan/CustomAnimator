@@ -30,7 +30,15 @@ class AodManager(private val context: Context) {
 
     fun recoverStaleState() {
         scope.launch {
+            releaseOwnershipIfTurnedOff()
             if (currentAodReason == 0) turnOffAod()
+        }
+    }
+
+    private fun releaseOwnershipIfTurnedOff() {
+        if (ownsAod && !AlwaysOnDisplayManager.isActive(context.contentResolver)) {
+            ownsAod = false
+            Log.d("AodManager", "AOD turned off externally, ownership released")
         }
     }
 
@@ -55,6 +63,7 @@ class AodManager(private val context: Context) {
     }
 
     private fun acquireAod(durationSeconds: Int): Boolean {
+        releaseOwnershipIfTurnedOff()
         if (ownsAod) {
             Log.d("AodManager", "AOD already on, re-arming for $durationSeconds")
             return true
