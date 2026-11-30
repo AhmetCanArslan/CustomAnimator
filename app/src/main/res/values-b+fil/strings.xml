@@ -19,6 +19,8 @@
     <string name="developer_section_debugging">Debugging</string>
     <string name="developer_section_drawing">Input at drawing</string>
     <string name="developer_needs_shizuku">Kailangan ng mga aksyong ito na nakakonekta ang Shizuku.</string>
+    <string name="developer_options_toggle">Mga opsyon ng developer</string>
+    <string name="developer_options_toggle_desc">I-off ang mga opsyon ng developer nang hindi nawawala ang mga setting nito. Hindi magbabago ang USB at wireless debugging.</string>
     <string name="usb_debugging">USB Debugging</string>
     <string name="usb_debugging_desc">Payagan ang debugging sa pamamagitan ng koneksyon sa USB</string>
     <string name="wireless_debugging">Wireless Debugging</string>

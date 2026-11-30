@@ -19,6 +19,8 @@
     <string name="developer_section_debugging">Debugging</string>
     <string name="developer_section_drawing">Input &amp; gambar</string>
     <string name="developer_needs_shizuku">Tindakan ini memerlukan Shizuku yang terhubung.</string>
+    <string name="developer_options_toggle">Opsi developer</string>
+    <string name="developer_options_toggle_desc">Nonaktifkan opsi developer tanpa kehilangan setelannya. Debugging USB dan nirkabel tidak berubah.</string>
     <string name="usb_debugging">Debugging USB</string>
     <string name="usb_debugging_desc">Izinkan debugging melalui koneksi USB</string>
     <string name="wireless_debugging">Debugging Nirkabel</string>

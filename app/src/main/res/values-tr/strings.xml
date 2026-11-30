@@ -19,6 +19,8 @@
     <string name="developer_section_debugging">Hata ayıklama</string>
     <string name="developer_section_drawing">Giriş ve çizim</string>
     <string name="developer_needs_shizuku">Bu işlemler için Shizuku bağlı olmalı.</string>
+    <string name="developer_options_toggle">Geliştirici seçenekleri</string>
+    <string name="developer_options_toggle_desc">Geliştirici seçeneklerini ayarlarını kaybetmeden kapat. USB ve kablosuz hata ayıklama olduğu gibi kalır.</string>
     <string name="usb_debugging">USB Hata Ayıklama</string>
     <string name="usb_debugging_desc">USB bağlantısı üzerinden hata ayıklamaya izin ver</string>
     <string name="wireless_debugging">Kablosuz Hata Ayıklama</string>

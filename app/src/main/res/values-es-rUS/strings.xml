@@ -19,6 +19,8 @@
     <string name="developer_section_debugging">Depuración</string>
     <string name="developer_section_drawing">Entrada y dibujo</string>
     <string name="developer_needs_shizuku">Estas acciones requieren que Shizuku esté conectado.</string>
+    <string name="developer_options_toggle">Opciones para desarrolladores</string>
+    <string name="developer_options_toggle_desc">Desactiva las opciones para desarrolladores sin perder su configuración. La depuración USB e inalámbrica no cambian.</string>
     <string name="usb_debugging">Depuración USB</string>
     <string name="usb_debugging_desc">Permitir depuración mediante conexión USB</string>
     <string name="wireless_debugging">Depuración Inalámbrica</string>

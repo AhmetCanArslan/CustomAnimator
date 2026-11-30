@@ -19,6 +19,8 @@
     <string name="developer_section_debugging">Debug</string>
     <string name="developer_section_drawing">Input e disegno</string>
     <string name="developer_needs_shizuku">Queste azioni richiedono che Shizuku sia connesso.</string>
+    <string name="developer_options_toggle">Opzioni sviluppatore</string>
+    <string name="developer_options_toggle_desc">Disattiva le opzioni sviluppatore senza perderne le impostazioni. Il debug USB e wireless non cambiano.</string>
     <string name="usb_debugging">Debug USB</string>
     <string name="usb_debugging_desc">Consenti il debug tramite connessione USB</string>
     <string name="wireless_debugging">Debug wireless</string>

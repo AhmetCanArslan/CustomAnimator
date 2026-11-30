@@ -19,6 +19,8 @@
     <string name="developer_section_debugging">Отладка</string>
     <string name="developer_section_drawing">Ввод и отрисовка</string>
     <string name="developer_needs_shizuku">Эти действия требуют подключения Shizuku.</string>
+    <string name="developer_options_toggle">Параметры разработчика</string>
+    <string name="developer_options_toggle_desc">Отключить параметры разработчика без потери их настроек. Отладка по USB и Wi-Fi не изменится.</string>
     <string name="usb_debugging">Отладка по USB</string>
     <string name="usb_debugging_desc">Разрешить отладку через USB-соединение</string>
     <string name="wireless_debugging">Беспроводная отладка</string>

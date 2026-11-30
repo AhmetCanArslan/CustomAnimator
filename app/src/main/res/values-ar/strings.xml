@@ -19,6 +19,8 @@
     <string name="developer_section_debugging">تصحيح الأخطاء</string>
     <string name="developer_section_drawing">الإدخال والرسم</string>
     <string name="developer_needs_shizuku">تتطلب هذه الإجراءات اتصال شيزوكو.</string>
+    <string name="developer_options_toggle">خيارات المطور</string>
+    <string name="developer_options_toggle_desc">إيقاف خيارات المطور دون فقدان إعداداتها. يبقى تصحيح أخطاء USB واللاسلكي كما هو.</string>
     <string name="usb_debugging">تصحيح أخطاء USB</string>
     <string name="usb_debugging_desc">السماح بتصحيح الأخطاء عبر اتصال USB</string>
     <string name="wireless_debugging">التصحيح اللاسلكي</string>
