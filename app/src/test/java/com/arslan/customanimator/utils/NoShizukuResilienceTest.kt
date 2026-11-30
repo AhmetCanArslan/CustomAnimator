@@ -1,6 +1,7 @@
 package com.arslan.customanimator.utils
 
 import android.content.Context
+import android.provider.Settings
 import com.arslan.customanimator.R
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
@@ -53,6 +54,19 @@ class NoShizukuResilienceTest {
             WifiConfigReader.Result.Error(R.string.developer_needs_shizuku, needsShizukuPermission = true),
             runBlocking { WifiConfigReader.readSavedNetworks(context) }
         )
+    }
+
+    @Test
+    fun developerOptionsToggleWithoutShizukuLeavesAdbUntouched() {
+        val resolver = context.contentResolver
+        Settings.Global.putInt(resolver, Settings.Global.ADB_ENABLED, 1)
+        Settings.Global.putInt(resolver, "adb_wifi_enabled", 1)
+        assertTrue(DeveloperOptionsManager.setDeveloperOptionsEnabled(context, resolver, true))
+        assertTrue(DeveloperOptionsManager.isDeveloperOptionsEnabled(resolver))
+        assertTrue(DeveloperOptionsManager.setDeveloperOptionsEnabled(context, resolver, false))
+        assertFalse(DeveloperOptionsManager.isDeveloperOptionsEnabled(resolver))
+        assertTrue(DeveloperOptionsManager.isAdbEnabled(resolver))
+        assertTrue(DeveloperOptionsManager.isAdbWifiEnabled(resolver))
     }
 
     @Test
