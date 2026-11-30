@@ -158,6 +158,10 @@ object ToggleTilePresets {
                     "cast", "global", "ble_scan_always_enabled", "1", "0"
                 ),
                 setting(
+                    "developer_options", R.string.developer_options_toggle, R.string.developer_options_toggle_desc,
+                    "developer_mode", "global", "development_settings_enabled", "1", "0"
+                ),
+                setting(
                     "wireless_debugging", R.string.qs_toggle_wireless_debugging, R.string.qs_toggle_wireless_debugging_desc,
                     "lan", "global", "adb_wifi_enabled", "1", "0"
                 ),
