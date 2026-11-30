@@ -72,7 +72,7 @@ class NotifyListenerService : NotificationListenerService() {
         loggingManager = LoggingManager.getInstance(this)
         loggingPreferences = LoggingPreferences(this)
         aodManager = AodManager(this)
-        aodManager.recoverStaleState()
+        aodManager.start()
         startPersistentNotification()
     }
 

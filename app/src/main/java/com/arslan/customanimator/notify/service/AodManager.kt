@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.database.ContentObserver
 import android.os.PowerManager
 import android.provider.Settings
 import android.util.Log
@@ -22,13 +23,24 @@ class AodManager(private val context: Context) {
     private var unlockReceiver: BroadcastReceiver? = null
     private var currentAodReason: Int = 0
 
+    private val aodObserver = object : ContentObserver(null) {
+        override fun onChange(selfChange: Boolean) {
+            scope.launch { releaseOwnershipIfTurnedOff() }
+        }
+    }
+
     private var ownsAod: Boolean
         get() = prefs.getBoolean(KEY_OWNS_AOD, false)
         set(value) {
             prefs.edit().putBoolean(KEY_OWNS_AOD, value).commit()
         }
 
-    fun recoverStaleState() {
+    fun start() {
+        context.contentResolver.registerContentObserver(
+            Settings.Secure.getUriFor(AlwaysOnDisplayManager.DOZE_ALWAYS_ON),
+            false,
+            aodObserver
+        )
         scope.launch {
             releaseOwnershipIfTurnedOff()
             if (currentAodReason == 0) turnOffAod()
@@ -141,6 +153,7 @@ class AodManager(private val context: Context) {
     }
 
     fun stop() {
+        context.contentResolver.unregisterContentObserver(aodObserver)
         aodJob?.cancel()
         unregisterUnlockReceiver()
         turnOffAod()
