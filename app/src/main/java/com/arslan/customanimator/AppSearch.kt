@@ -53,6 +53,7 @@ import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DeleteSweep
+import androidx.compose.material.icons.filled.DeveloperMode
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.FilterAlt
 import androidx.compose.material.icons.automirrored.filled.FormatTextdirectionRToL
@@ -248,6 +249,7 @@ private fun searchEntries(): List<SearchEntry> = listOf(
     HomeTab.TOOLS.row(R.string.lock_screen_rotation, R.string.lock_screen_rotation_desc, Icons.Filled.ScreenLockRotation),
     HomeTab.TOOLS.row(R.string.reset_rotation, R.string.reset_rotation_desc, Icons.Filled.ScreenRotation),
     HomeTab.DEVELOPER.row(R.string.developer_title, null),
+    HomeTab.DEVELOPER.row(R.string.developer_options_toggle, R.string.developer_options_toggle_desc, Icons.Filled.DeveloperMode),
     HomeTab.DEVELOPER.row(R.string.usb_debugging, R.string.usb_debugging_desc, Icons.Filled.Usb),
     HomeTab.DEVELOPER.row(R.string.wireless_debugging, R.string.wireless_debugging_desc, Icons.Filled.WifiTethering),
     HomeTab.DEVELOPER.row(R.string.dont_keep_activities, R.string.dont_keep_activities_desc, Icons.Filled.LayersClear),
