@@ -65,7 +65,7 @@ class AodManager(private val context: Context) {
         }
         ownsAod = true
         return try {
-            Settings.Secure.putInt(context.contentResolver, "doze_always_on", 1)
+            Settings.Secure.putInt(context.contentResolver, AlwaysOnDisplayManager.DOZE_ALWAYS_ON, 1)
             Log.d("AodManager", "AOD turned ON")
             true
         } catch (e: SecurityException) {
@@ -101,7 +101,7 @@ class AodManager(private val context: Context) {
     private fun turnOffAod() {
         if (!ownsAod) return
         try {
-            Settings.Secure.putInt(context.contentResolver, "doze_always_on", 0)
+            Settings.Secure.putInt(context.contentResolver, AlwaysOnDisplayManager.DOZE_ALWAYS_ON, 0)
             ownsAod = false
             Log.d("AodManager", "AOD turned back OFF")
         } catch (e: SecurityException) {

@@ -7,7 +7,7 @@ import android.provider.Settings
 
 object AlwaysOnDisplayManager {
 
-    private const val DOZE_ALWAYS_ON = "doze_always_on"
+    const val DOZE_ALWAYS_ON = "doze_always_on"
 
     fun isSupported(): Boolean = systemBoolean("config_dozeAlwaysOnDisplayAvailable", true)
 
