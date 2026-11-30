@@ -11,6 +11,8 @@ object AlwaysOnDisplayManager {
 
     fun isSupported(): Boolean = systemBoolean("config_dozeAlwaysOnDisplayAvailable", true)
 
+    private fun isOnByDefault(): Boolean = systemBoolean("config_dozeAlwaysOnEnabled", false)
+
     private fun systemBoolean(name: String, missingValue: Boolean): Boolean {
         return try {
             val resources = Resources.getSystem()
@@ -23,7 +25,7 @@ object AlwaysOnDisplayManager {
 
     fun isActive(contentResolver: ContentResolver): Boolean {
         return try {
-            Settings.Secure.getInt(contentResolver, DOZE_ALWAYS_ON, 0) == 1
+            Settings.Secure.getInt(contentResolver, DOZE_ALWAYS_ON, if (isOnByDefault()) 1 else 0) == 1
         } catch (e: Exception) {
             false
         }
