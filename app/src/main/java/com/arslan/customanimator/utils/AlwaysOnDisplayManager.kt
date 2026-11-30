@@ -9,17 +9,15 @@ object AlwaysOnDisplayManager {
 
     private const val DOZE_ALWAYS_ON = "doze_always_on"
 
-    fun isSupported(): Boolean {
+    fun isSupported(): Boolean = systemBoolean("config_dozeAlwaysOnDisplayAvailable", true)
+
+    private fun systemBoolean(name: String, missingValue: Boolean): Boolean {
         return try {
             val resources = Resources.getSystem()
-            val id = resources.getIdentifier(
-                "config_dozeAlwaysOnDisplayAvailable",
-                "bool",
-                "android"
-            )
-            if (id == 0) true else resources.getBoolean(id)
+            val id = resources.getIdentifier(name, "bool", "android")
+            if (id == 0) missingValue else resources.getBoolean(id)
         } catch (e: Exception) {
-            true
+            missingValue
         }
     }
 
