@@ -59,6 +59,20 @@ object DeveloperOptionsManager {
         }
     }
 
+    fun isDeveloperOptionsEnabled(contentResolver: ContentResolver): Boolean {
+        return try {
+            Settings.Global.getInt(contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    fun setDeveloperOptionsEnabled(context: Context, contentResolver: ContentResolver, enabled: Boolean): Boolean {
+        return putGlobalInt(
+            context, contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, if (enabled) 1 else 0
+        )
+    }
+
     fun isAdbEnabled(contentResolver: ContentResolver): Boolean {
         return try {
             Settings.Global.getInt(contentResolver, Settings.Global.ADB_ENABLED, 0) == 1
