@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.BorderAll
+import androidx.compose.material.icons.filled.DeveloperMode
 import androidx.compose.material.icons.automirrored.filled.FormatTextdirectionRToL
 import androidx.compose.material.icons.filled.LayersClear
 import androidx.compose.material.icons.filled.Memory
@@ -51,6 +52,9 @@ fun DeveloperScreenContent(
     val contentResolver = context.contentResolver
     val coroutineScope = rememberCoroutineScope()
 
+    var developerOptionsEnabled by remember {
+        mutableStateOf(DeveloperOptionsManager.isDeveloperOptionsEnabled(contentResolver))
+    }
     var adbEnabled by remember { mutableStateOf(DeveloperOptionsManager.isAdbEnabled(contentResolver)) }
     var adbWifiEnabled by remember { mutableStateOf(DeveloperOptionsManager.isAdbWifiEnabled(contentResolver)) }
     var dontKeepActivities by remember { mutableStateOf(DeveloperOptionsManager.isAlwaysFinishActivitiesEnabled(contentResolver)) }
@@ -69,6 +73,7 @@ fun DeveloperScreenContent(
     DisposableEffect(lifecycleOwner) {
         val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
             if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
+                developerOptionsEnabled = DeveloperOptionsManager.isDeveloperOptionsEnabled(contentResolver)
                 adbEnabled = DeveloperOptionsManager.isAdbEnabled(contentResolver)
                 adbWifiEnabled = DeveloperOptionsManager.isAdbWifiEnabled(contentResolver)
                 dontKeepActivities = DeveloperOptionsManager.isAlwaysFinishActivitiesEnabled(contentResolver)
@@ -170,6 +175,22 @@ fun DeveloperScreenContent(
 
             cardSection(
                 R.string.developer_section_debugging,
+                {
+                    ToggleRow(
+                        icon = Icons.Filled.DeveloperMode,
+                        title = stringResource(R.string.developer_options_toggle),
+                        description = stringResource(R.string.developer_options_toggle_desc),
+                        checked = developerOptionsEnabled,
+                        enabled = secureToggleEnabled,
+                        onCheckedChange = { newValue ->
+                            applyToggle(
+                                newValue,
+                                { developerOptionsEnabled = it },
+                                { DeveloperOptionsManager.setDeveloperOptionsEnabled(context, contentResolver, newValue) }
+                            )
+                        }
+                    )
+                },
                 {
                     ToggleRow(
                         icon = Icons.Filled.Usb,
