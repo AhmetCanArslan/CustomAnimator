@@ -7,6 +7,7 @@ import android.content.IntentFilter
 import android.os.PowerManager
 import android.provider.Settings
 import android.util.Log
+import com.arslan.customanimator.utils.AlwaysOnDisplayManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -58,12 +59,7 @@ class AodManager(private val context: Context) {
             Log.d("AodManager", "AOD already on, re-arming for $durationSeconds")
             return true
         }
-        val currentState = try {
-            Settings.Secure.getInt(context.contentResolver, "doze_always_on")
-        } catch (e: Settings.SettingNotFoundException) {
-            0
-        }
-        if (currentState != 0) {
+        if (AlwaysOnDisplayManager.isActive(context.contentResolver)) {
             Log.d("AodManager", "AOD already enabled by user, skipping")
             return false
         }
