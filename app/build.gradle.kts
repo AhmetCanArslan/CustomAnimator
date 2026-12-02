@@ -127,3 +127,6 @@ tasks.register("updateClearUrlsRules") {
     }
 }
 
+if (gradle.startParameter.taskNames.any { it.endsWith("bundleRelease") }) {
+    tasks.matching { it.name == "preReleaseBuild" }.configureEach { dependsOn("updateClearUrlsRules") }
+}
