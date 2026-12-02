@@ -5,6 +5,7 @@ import android.provider.Settings
 import androidx.test.core.app.ApplicationProvider
 import com.arslan.customanimator.notify.service.AodManager
 import com.arslan.customanimator.utils.AlwaysOnDisplayManager
+import kotlinx.coroutines.Job
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -53,6 +54,42 @@ class AodManagerTest {
         manager.stopAodForReason(-1)
         Thread.sleep(SETTLE_MS)
         assertEquals(1, readAod())
+    }
+
+    @Test
+    fun aodWaitsForScreenWake() {
+        setAod(0)
+        val wake = Job()
+        manager.triggerAod(-1, wake)
+        Thread.sleep(SETTLE_MS)
+        assertEquals(0, readAod())
+        wake.complete()
+        waitUntil { readAod() == 1 }
+    }
+
+    @Test
+    fun dismissDuringScreenWakeCancelsPendingAod() {
+        setAod(0)
+        val wake = Job()
+        manager.triggerAod(-1, wake)
+        Thread.sleep(SETTLE_MS)
+        manager.stopAodForReason(-1)
+        Thread.sleep(SETTLE_MS)
+        wake.complete()
+        Thread.sleep(SETTLE_MS)
+        assertEquals(0, readAod())
+    }
+
+    @Test
+    fun aodEnabledBeforeScreenWakeIsLeftToUser() {
+        setAod(1)
+        val wake = Job()
+        manager.triggerAod(-1, wake)
+        Thread.sleep(SETTLE_MS)
+        setAod(0)
+        wake.complete()
+        Thread.sleep(SETTLE_MS)
+        assertEquals(0, readAod())
     }
 
     private fun setAod(value: Int) {
