@@ -20,14 +20,6 @@ import com.arslan.customanimator.utils.BatteryAlertPrefs
 import com.arslan.customanimator.utils.LiveBatteryState
 import com.arslan.customanimator.utils.LiveBatteryTracker
 import com.arslan.customanimator.utils.NotificationChannels
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
-import kotlinx.coroutines.launch
 import kotlin.math.abs
 
 class BatteryAlertService : Service() {
@@ -38,8 +30,6 @@ class BatteryAlertService : Service() {
     private var lastIntent: Intent? = null
     private lateinit var tracker: LiveBatteryTracker
     private var screenReceiver: BroadcastReceiver? = null
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-    private var liveJob: Job? = null
     private var lastSampleAt = 0L
 
     override fun onCreate() {
@@ -102,29 +92,12 @@ class BatteryAlertService : Service() {
 
     private fun syncLiveUpdates() {
         if (!prefs.liveEnabled) {
-            liveJob?.cancel()
-            liveJob = null
             unregisterScreenReceiver()
             tracker.clear()
             return
         }
         registerScreenReceiver()
-        updateLiveLoop(isScreenOn())
-    }
-
-    private fun updateLiveLoop(screenOn: Boolean) {
-        if (!screenOn) {
-            liveJob?.cancel()
-            liveJob = null
-            return
-        }
-        if (liveJob?.isActive == true) return
-        liveJob = scope.launch {
-            while (isActive) {
-                sampleLive(currentLevel())
-                delay(liveIntervalMs())
-            }
-        }
+        sampleLive(currentLevel())
     }
 
     private fun liveIntervalMs(): Long = prefs.liveIntervalSeconds * MILLIS_PER_SECOND
@@ -147,7 +120,7 @@ class BatteryAlertService : Service() {
             override fun onReceive(context: Context, intent: Intent) {
                 val screenOn = intent.action == Intent.ACTION_SCREEN_ON
                 tracker.onScreen(screenOn)
-                updateLiveLoop(screenOn)
+                if (screenOn) sampleLive(currentLevel())
             }
         }
         val filter = IntentFilter(Intent.ACTION_SCREEN_ON).apply { addAction(Intent.ACTION_SCREEN_OFF) }
@@ -223,7 +196,6 @@ class BatteryAlertService : Service() {
     }
 
     override fun onDestroy() {
-        scope.cancel()
         unregisterScreenReceiver()
         receiver?.let { runCatching { unregisterReceiver(it) } }
         receiver = null
