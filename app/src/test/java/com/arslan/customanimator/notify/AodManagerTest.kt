@@ -11,6 +11,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.shadows.ShadowBuild
 
 @RunWith(RobolectricTestRunner::class)
 class AodManagerTest {
@@ -90,6 +91,17 @@ class AodManagerTest {
         wake.complete()
         Thread.sleep(SETTLE_MS)
         assertEquals(0, readAod())
+    }
+
+    @Test
+    fun oneUiAodEnabledBeforeNotificationIsNotTouched() {
+        ShadowBuild.setManufacturer("samsung")
+        setAod(0)
+        Settings.System.putInt(resolver, AlwaysOnDisplayManager.ONEUI_AOD_MODE, 1)
+        manager.triggerAod(-1)
+        Thread.sleep(SETTLE_MS)
+        assertEquals(0, readAod())
+        assertEquals(false, state.getBoolean("owns_aod", false))
     }
 
     private fun setAod(value: Int) {
