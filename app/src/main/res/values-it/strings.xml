@@ -785,6 +785,9 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="pn_filters_empty">Ancora nessun filtro. Tocca Aggiungi filtro oppure l\'icona del filtro su una notifica nella cronologia.</string>
     <string name="pn_filter_new_title">Nuovo filtro</string>
     <string name="pn_filter_edit_title">Modifica filtro</string>
+    <string name="pn_filter_unsaved_title">Annullare le modifiche?</string>
+    <string name="pn_filter_unsaved_body">Le modifiche a questo filtro andranno perse se esci senza salvare.</string>
+    <string name="pn_filter_unsaved_discard">Annulla modifiche</string>
     <string name="pn_filter_fields_hint">Inserisci un titolo, un testo o entrambi per intercettare solo alcune notifiche. Lasciali vuoti per intercettare tutte le notifiche di quest\'app.</string>
     <string name="pn_filter_title_field">Il titolo contiene</string>
     <string name="pn_filter_body_field">Il testo contiene</string>

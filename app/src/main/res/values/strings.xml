@@ -822,6 +822,9 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="pn_filters_empty">No filters yet. Tap Add filter, or tap the filter icon on a notification in the history.</string>
     <string name="pn_filter_new_title">New filter</string>
     <string name="pn_filter_edit_title">Edit filter</string>
+    <string name="pn_filter_unsaved_title">Discard changes?</string>
+    <string name="pn_filter_unsaved_body">Your changes to this filter will be lost if you leave without saving.</string>
+    <string name="pn_filter_unsaved_discard">Discard</string>
     <string name="pn_filter_fields_hint">Fill in a title, a text or both to catch only some notifications. Leave both empty to catch every notification from this app.</string>
     <string name="pn_filter_title_field">Title contains</string>
     <string name="pn_filter_body_field">Text contains</string>

@@ -765,6 +765,9 @@
     <string name="pn_filters_empty">Фильтров пока нет. Нажмите «Добавить фильтр» или значок фильтра у уведомления в истории.</string>
     <string name="pn_filter_new_title">Новый фильтр</string>
     <string name="pn_filter_edit_title">Изменить фильтр</string>
+    <string name="pn_filter_unsaved_title">Отменить изменения?</string>
+    <string name="pn_filter_unsaved_body">Изменения этого фильтра будут потеряны, если выйти без сохранения.</string>
+    <string name="pn_filter_unsaved_discard">Отменить</string>
     <string name="pn_filter_fields_hint">Укажите заголовок, текст или оба, чтобы перехватывать только некоторые уведомления. Оставьте оба поля пустыми, чтобы перехватывать все уведомления этого приложения.</string>
     <string name="pn_filter_title_field">Заголовок содержит</string>
     <string name="pn_filter_body_field">Текст содержит</string>

@@ -765,6 +765,9 @@ Duración del Animador: %3$.2f</string>
     <string name="pn_filters_empty">Aún no hay filtros. Toca Agregar filtro o toca el ícono de filtro en una notificación del historial.</string>
     <string name="pn_filter_new_title">Nuevo filtro</string>
     <string name="pn_filter_edit_title">Editar filtro</string>
+    <string name="pn_filter_unsaved_title">¿Descartar cambios?</string>
+    <string name="pn_filter_unsaved_body">Perderás los cambios de este filtro si sales sin guardar.</string>
+    <string name="pn_filter_unsaved_discard">Descartar</string>
     <string name="pn_filter_fields_hint">Escribe un título, un texto o ambos para atrapar solo algunas notificaciones. Déjalos vacíos para atrapar todas las notificaciones de esta app.</string>
     <string name="pn_filter_title_field">El título contiene</string>
     <string name="pn_filter_body_field">El texto contiene</string>

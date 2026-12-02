@@ -808,6 +808,9 @@
     <string name="pn_filters_empty">لا توجد فلاتر بعد. اضغط على إضافة فلتر، أو اضغط على أيقونة الفلتر في أحد الإشعارات في السجل.</string>
     <string name="pn_filter_new_title">فلتر جديد</string>
     <string name="pn_filter_edit_title">تعديل الفلتر</string>
+    <string name="pn_filter_unsaved_title">تجاهل التغييرات؟</string>
+    <string name="pn_filter_unsaved_body">ستفقد تغييراتك على هذا الفلتر إذا خرجت دون حفظ.</string>
+    <string name="pn_filter_unsaved_discard">تجاهل</string>
     <string name="pn_filter_fields_hint">املأ العنوان أو النص أو كليهما لالتقاط بعض الإشعارات فقط. اتركهما فارغين لالتقاط كل إشعارات هذا التطبيق.</string>
     <string name="pn_filter_title_field">العنوان يحتوي على</string>
     <string name="pn_filter_body_field">النص يحتوي على</string>

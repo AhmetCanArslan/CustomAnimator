@@ -765,6 +765,9 @@ Tagal ng Animator: %3$.2f</string>
     <string name="pn_filters_empty">Wala pang filter. I-tap ang Magdagdag ng filter, o i-tap ang filter icon sa isang notification sa history.</string>
     <string name="pn_filter_new_title">Bagong filter</string>
     <string name="pn_filter_edit_title">I-edit ang filter</string>
+    <string name="pn_filter_unsaved_title">Itapon ang mga pagbabago?</string>
+    <string name="pn_filter_unsaved_body">Mawawala ang mga pagbabago mo sa filter na ito kung aalis ka nang hindi nagse-save.</string>
+    <string name="pn_filter_unsaved_discard">Itapon</string>
     <string name="pn_filter_fields_hint">Maglagay ng title, text o pareho para saluhin lang ang ilang notification. Iwanang blangko ang dalawa para saluhin ang lahat ng notification mula sa app na ito.</string>
     <string name="pn_filter_title_field">Naglalaman ang title ng</string>
     <string name="pn_filter_body_field">Naglalaman ang text ng</string>

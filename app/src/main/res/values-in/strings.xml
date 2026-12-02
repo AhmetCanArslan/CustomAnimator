@@ -765,6 +765,9 @@ Durasi Animator: %3$.2f</string>
     <string name="pn_filters_empty">Belum ada filter. Ketuk Tambah filter, atau ketuk ikon filter pada notifikasi di riwayat.</string>
     <string name="pn_filter_new_title">Filter baru</string>
     <string name="pn_filter_edit_title">Edit filter</string>
+    <string name="pn_filter_unsaved_title">Buang perubahan?</string>
+    <string name="pn_filter_unsaved_body">Perubahan pada filter ini akan hilang jika kamu keluar tanpa menyimpan.</string>
+    <string name="pn_filter_unsaved_discard">Buang</string>
     <string name="pn_filter_fields_hint">Isi judul, teks, atau keduanya untuk menangkap sebagian notifikasi saja. Kosongkan keduanya untuk menangkap semua notifikasi dari aplikasi ini.</string>
     <string name="pn_filter_title_field">Judul berisi</string>
     <string name="pn_filter_body_field">Teks berisi</string>
