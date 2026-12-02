@@ -61,6 +61,7 @@ internal fun FilterEditorDialog(
     var body by rememberSaveable { mutableStateOf(initial.bodyPattern) }
     var bodyRegex by rememberSaveable { mutableStateOf(initial.bodyIsRegex) }
     var dismisses by rememberSaveable { mutableStateOf(initial.blocksNotification) }
+    var confirmDiscard by rememberSaveable { mutableStateOf(false) }
 
     val draft = initial.withPatterns(title, titleRegex, body, bodyRegex).copy(blocksNotification = dismisses)
     val titleInvalid = titleRegex && !isValidRegex(title)
@@ -72,9 +73,29 @@ internal fun FilterEditorDialog(
         history.count { IgnoreMatcher.matches(draft, it.packageName, it.title, it.body) }
     }
 
+    val requestDismiss = { if (draft != initial) confirmDiscard = true else onDismiss() }
+
+    if (confirmDiscard) {
+        AlertDialog(
+            onDismissRequest = { confirmDiscard = false },
+            title = { Text(stringResource(R.string.pn_filter_unsaved_title)) },
+            text = { Text(stringResource(R.string.pn_filter_unsaved_body)) },
+            confirmButton = {
+                TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) {
+                    Text(stringResource(R.string.pn_filter_unsaved_discard), color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmDiscard = false }, shapes = ButtonDefaults.shapes()) {
+                    Text(stringResource(R.string.cancel))
+                }
+            }
+        )
+    }
+
     AlertDialog(
         modifier = Modifier.clearFocusOnTapOutside(),
-        onDismissRequest = onDismiss,
+        onDismissRequest = requestDismiss,
         title = {
             Text(
                 text = stringResource(if (isNew) R.string.pn_filter_new_title else R.string.pn_filter_edit_title),
@@ -154,7 +175,7 @@ internal fun FilterEditorDialog(
                         Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error)
                     }
                 }
-                TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) {
+                TextButton(onClick = requestDismiss, shapes = ButtonDefaults.shapes()) {
                     Text(stringResource(R.string.cancel))
                 }
             }
