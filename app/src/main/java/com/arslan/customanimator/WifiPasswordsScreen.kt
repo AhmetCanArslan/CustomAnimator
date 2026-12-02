@@ -40,12 +40,11 @@ import com.arslan.customanimator.data.WifiSecurity
 import com.arslan.customanimator.utils.QrCodeRenderer
 import com.arslan.customanimator.utils.WifiBackupCodec
 import com.arslan.customanimator.utils.WifiConfigReader
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
+import android.net.wifi.WifiManager
+import com.arslan.customanimator.ui.components.BroadcastEffect
 import kotlinx.coroutines.withContext
 import com.arslan.customanimator.utils.LocalShizukuPermission
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -54,7 +53,6 @@ import com.arslan.customanimator.ui.components.AppCard
 import com.arslan.customanimator.ui.components.clearFocusOnTapOutside
 
 private const val QR_SIZE_PX = 640
-private const val CONNECTED_POLL_MS = 5000L
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -85,15 +83,8 @@ fun WifiPasswordsScreen(
 
     LaunchedEffect(hasShizukuPermission) { reload() }
 
-    val lifecycleOwner = LocalLifecycleOwner.current
-
-    LaunchedEffect(lifecycleOwner) {
-        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            while (true) {
-                connectedSsid = withContext(Dispatchers.IO) { WifiConfigReader.getConnectedSsid(context) }
-                delay(CONNECTED_POLL_MS)
-            }
-        }
+    BroadcastEffect(WifiManager.NETWORK_STATE_CHANGED_ACTION) {
+        coroutineScope.launch { connectedSsid = withContext(Dispatchers.IO) { WifiConfigReader.getConnectedSsid(context) } }
     }
 
     val savedNetworks = (result as? WifiConfigReader.Result.Success)?.networks.orEmpty()
