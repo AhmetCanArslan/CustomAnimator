@@ -26,12 +26,13 @@ import com.arslan.customanimator.utils.formatMah
 import com.arslan.customanimator.utils.reportRows
 import com.arslan.customanimator.utils.BatteryUsageManager
 import com.arslan.customanimator.utils.BatteryUsageSnapshot
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import android.content.Intent
+import android.os.BatteryManager
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import com.arslan.customanimator.ui.components.BroadcastEffect
 import kotlinx.coroutines.withContext
 import java.util.Locale
 import com.arslan.customanimator.utils.LocalShizukuPermission
@@ -40,8 +41,6 @@ import com.arslan.customanimator.ui.components.ScreenTopBar
 import com.arslan.customanimator.ui.components.screenContentPadding
 import com.arslan.customanimator.ui.components.AppCard
 
-private const val BATTERY_HEALTH_REFRESH_MS = 2000L
-private const val BATTERY_USAGE_REFRESH_MS = 60000L
 
 private class BatteryMetric(
     val labelRes: Int,
@@ -173,22 +172,15 @@ fun BatteryHealthScreen(
     var snapshot by remember { mutableStateOf<BatteryHealthSnapshot?>(null) }
     var usage by remember { mutableStateOf<BatteryUsageSnapshot?>(null) }
 
-    val lifecycleOwner = LocalLifecycleOwner.current
-
-    LaunchedEffect(hasShizukuPermission, lifecycleOwner) {
-        if (!hasShizukuPermission) return@LaunchedEffect
-        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            launch {
-                while (true) {
-                    snapshot = withContext(Dispatchers.IO) { BatteryHealthManager.readSnapshot() }
-                    delay(BATTERY_HEALTH_REFRESH_MS)
-                }
-            }
-            while (true) {
-                usage = withContext(Dispatchers.IO) { BatteryUsageManager.readUsage(context) }
-                delay(BATTERY_USAGE_REFRESH_MS)
-            }
-        }
+    val scope = rememberCoroutineScope()
+    var usageLevel by remember(hasShizukuPermission) { mutableIntStateOf(-1) }
+    BroadcastEffect(Intent.ACTION_BATTERY_CHANGED, key = hasShizukuPermission) { intent ->
+        if (!hasShizukuPermission) return@BroadcastEffect
+        scope.launch { snapshot = withContext(Dispatchers.IO) { BatteryHealthManager.readSnapshot() } }
+        val level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
+        if (level == usageLevel) return@BroadcastEffect
+        usageLevel = level
+        scope.launch { usage = withContext(Dispatchers.IO) { BatteryUsageManager.readUsage(context) } }
     }
 
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
