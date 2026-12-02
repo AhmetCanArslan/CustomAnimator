@@ -83,19 +83,16 @@ class ForegroundAppWatcherService : Service() {
     @Volatile
     private var activeWatchers: List<AppVisibilityWatcher> = emptyList()
 
-    private lateinit var tracker: AppVisibilityTracker
+    private var foregroundPackage: String? = null
     private lateinit var monitor: AppMonitorConnection
 
     private val reconnectBackoff = ReconnectBackoff(RECONNECT_BASE_DELAY_MS, MAX_RECONNECT_ATTEMPTS)
     private var reconnectJob: Job? = null
 
     private val foregroundListener = object : IForegroundAppListener.Stub() {
-        override fun onForegroundActivitiesChanged(pid: Int, packages: Array<String>?, foreground: Boolean) {
-            handleEvent { tracker.onForegroundActivitiesChanged(pid, packages.orEmpty().toSet(), foreground) }
-        }
-
-        override fun onProcessDied(pid: Int) {
-            handleEvent { tracker.onProcessDied(pid) }
+        override fun onForegroundApp(packageName: String?) {
+            val topPackage = packageName.takeIf { it != this@ForegroundAppWatcherService.packageName }
+            scope.launch(eventDispatcher) { onTopPackageChanged(topPackage) }
         }
     }
 
@@ -122,7 +119,6 @@ class ForegroundAppWatcherService : Service() {
         super.onCreate()
         NotificationChannels.ensure(this)
         refreshWatchers()
-        tracker = AppVisibilityTracker(packageName)
         monitor = AppMonitorConnection(this, foregroundListener, ::onListeningChanged, ::onConnectionLost)
         screenOn = (getSystemService(Context.POWER_SERVICE) as PowerManager).isInteractive
         registerReceiver(
@@ -192,7 +188,7 @@ class ForegroundAppWatcherService : Service() {
         }
         if (!isListening) {
             scope.launch(eventDispatcher) {
-                tracker.reset()
+                foregroundPackage = null
                 stopWatchers()
             }
         }
@@ -204,7 +200,7 @@ class ForegroundAppWatcherService : Service() {
 
     private fun onScreenOn() {
         screenOn = true
-        scope.launch(eventDispatcher) { reassertVisible(activeWatchers, emptySet()) }
+        scope.launch(eventDispatcher) { foregroundPackage?.let { dispatch(activeWatchers, it, foreground = true) } }
         startMonitoring()
     }
 
@@ -217,31 +213,22 @@ class ForegroundAppWatcherService : Service() {
         watchers.forEach { it.onWatchStopped(applicationContext) }
     }
 
-    private fun handleEvent(update: () -> List<VisibilityChange>) {
-        scope.launch(eventDispatcher) {
-            val changes = update()
-            if (!screenOn) return@launch
-            val watchersNow = activeWatchers
-            changes.forEach { dispatch(watchersNow, it) }
-            if (changes.any { !it.foreground }) {
-                val justForegrounded = changes.filter { it.foreground }.map { it.packageName }.toSet()
-                reassertVisible(watchersNow, justForegrounded)
-            }
-        }
+    private fun onTopPackageChanged(packageName: String?) {
+        val previous = foregroundPackage
+        if (packageName == previous) return
+        foregroundPackage = packageName
+        if (!screenOn) return
+        val watchersNow = activeWatchers
+        previous?.let { dispatch(watchersNow, it, foreground = false) }
+        packageName?.let { dispatch(watchersNow, it, foreground = true) }
     }
 
-    private fun reassertVisible(watchersNow: List<AppVisibilityWatcher>, skip: Set<String>) {
-        (tracker.visiblePackages() - skip).forEach {
-            dispatch(watchersNow, VisibilityChange(it, foreground = true))
-        }
-    }
-
-    private fun dispatch(watchersNow: List<AppVisibilityWatcher>, change: VisibilityChange) {
+    private fun dispatch(watchersNow: List<AppVisibilityWatcher>, packageName: String, foreground: Boolean) {
         watchersNow.forEach {
-            if (change.foreground) {
-                it.onAppForegrounded(applicationContext, change.packageName, scope)
+            if (foreground) {
+                it.onAppForegrounded(applicationContext, packageName, scope)
             } else {
-                it.onAppBackgrounded(applicationContext, change.packageName, scope)
+                it.onAppBackgrounded(applicationContext, packageName, scope)
             }
         }
     }
