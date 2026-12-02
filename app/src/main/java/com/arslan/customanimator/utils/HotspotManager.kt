@@ -11,6 +11,7 @@ import com.arslan.customanimator.data.HotspotSecurity
 import com.arslan.customanimator.data.HotspotSnapshot
 import com.arslan.customanimator.data.HotspotState
 import com.arslan.customanimator.service.HotspotUserService
+import com.arslan.customanimator.service.IHotspotListener
 import com.arslan.customanimator.service.IHotspotUserService
 import org.json.JSONArray
 import org.json.JSONObject
@@ -34,7 +35,7 @@ object HotspotManager {
     enum class PassphraseError { TOO_SHORT, TOO_LONG }
 
     private val service = ShizukuUserService(
-        HotspotUserService::class.java, "hotspot", daemon = true, revision = 3, IHotspotUserService.Stub::asInterface
+        HotspotUserService::class.java, "hotspot", daemon = true, revision = 4, IHotspotUserService.Stub::asInterface
     )
 
     fun validateSsid(ssid: String): SsidError? = when {
@@ -91,6 +92,10 @@ object HotspotManager {
     suspend fun unblockClient(context: Context, config: HotspotConfig, mac: String): Outcome {
         val remaining = config.blockedDevices.filterNot { it.equals(mac, ignoreCase = true) }
         return applyConfig(context, config.copy(blockedDevices = remaining))
+    }
+
+    suspend fun setListener(context: Context, listener: IHotspotListener?) {
+        withService(context) { it.setListener(listener) }
     }
 
     private suspend fun <T> withService(context: Context, block: (IHotspotUserService) -> T): T? =

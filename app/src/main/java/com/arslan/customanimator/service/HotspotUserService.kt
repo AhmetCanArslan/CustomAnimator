@@ -26,6 +26,9 @@ class HotspotUserService : IHotspotUserService.Stub {
     private val liveClients = mutableMapOf<String, ClientRecord>()
     private var callbackRegistered = false
 
+    @Volatile
+    private var listener: IHotspotListener? = null
+
     constructor()
 
     constructor(context: Context) {
@@ -35,6 +38,10 @@ class HotspotUserService : IHotspotUserService.Stub {
 
     override fun destroy() {
         System.exit(0)
+    }
+
+    override fun setListener(listener: IHotspotListener?) {
+        this.listener = listener
     }
 
     override fun getStateJson(): String {
@@ -434,6 +441,9 @@ class HotspotUserService : IHotspotUserService.Stub {
             val handler = InvocationHandler { _, method, args ->
                 if (method.name == "onClientsChanged") {
                     runCatching { cacheClients(args?.getOrNull(0) as? List<*>) }
+                }
+                if (method.declaringClass != Any::class.java) {
+                    runCatching { listener?.onChanged() }
                 }
                 defaultReturn(method)
             }
