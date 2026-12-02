@@ -116,3 +116,14 @@ dependencies {
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
 }
+
+tasks.register("updateClearUrlsRules") {
+    val target = layout.projectDirectory.file("src/main/res/raw/clearurls_rules.json")
+    outputs.upToDateWhen { false }
+    doLast {
+        val rules = resources.text.fromUri("https://rules2.clearurls.xyz/data.minify.json").asString()
+        check(rules.trimStart().startsWith("{\"providers\"")) { "Unexpected ClearURLs rules format" }
+        target.asFile.writeText(rules)
+    }
+}
+
