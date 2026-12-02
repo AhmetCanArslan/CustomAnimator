@@ -38,7 +38,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.arslan.customanimator.ui.components.AppCard
 import com.arslan.customanimator.ui.components.IconBadge
@@ -52,7 +51,11 @@ import com.arslan.customanimator.utils.SetupHelper
 import com.arslan.customanimator.utils.SetupStage
 import com.arslan.customanimator.utils.ShizukuHelper
 import com.arslan.customanimator.utils.ShizukuState
-import kotlinx.coroutines.delay
+import com.arslan.customanimator.utils.LocalShizukuAvailable
+import com.arslan.customanimator.utils.LocalShizukuPermission
+import com.arslan.customanimator.utils.LocalWriteSecureSettings
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import com.arslan.customanimator.ui.components.ScreenTopBar
 import com.arslan.customanimator.ui.components.screenContentPadding
@@ -64,38 +67,12 @@ val LocalOpenSetupGuide = staticCompositionLocalOf<() -> Unit> { {} }
 @Composable
 fun rememberSetupStage(): State<SetupStage> {
     val context = LocalContext.current
-    val stage = remember { mutableStateOf(SetupHelper.stage(context)) }
-    val lifecycleOwner = LocalLifecycleOwner.current
-    var active by remember { mutableStateOf(true) }
-
-    DisposableEffect(lifecycleOwner) {
-        val observer = LifecycleEventObserver { _, event ->
-            when (event) {
-                Lifecycle.Event.ON_RESUME -> {
-                    active = true
-                    stage.value = SetupHelper.stage(context)
-                }
-
-                Lifecycle.Event.ON_PAUSE -> active = false
-                else -> Unit
-            }
-        }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
-    }
-
-    LaunchedEffect(active) {
-        while (active) {
-            delay(1000)
-            val current = SetupHelper.stage(context)
-            if (current != stage.value) {
-                stage.value = current
-                ShizukuState.refresh()
-            }
-        }
-    }
-
-    return stage
+    val available = LocalShizukuAvailable.current
+    val permission = LocalShizukuPermission.current
+    val writeSecureSettings = LocalWriteSecureSettings.current
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
+    val resumed = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
+    return remember(available, permission, writeSecureSettings, resumed) { mutableStateOf(SetupHelper.stage(context)) }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
