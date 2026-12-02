@@ -55,20 +55,24 @@ class AodManager(private val context: Context) {
         }
     }
 
-    fun triggerAod(durationSeconds: Int) {
+    fun triggerAod(durationSeconds: Int, screenWake: Job? = null) {
         aodJob?.cancel()
         aodJob = scope.launch {
             unregisterUnlockReceiver()
             try {
-                if (!acquireAod(durationSeconds)) {
+                if (isAodEnabledByUser()) {
                     currentAodReason = 0
                     return@launch
                 }
                 currentAodReason = durationSeconds
-                when {
-                    durationSeconds > 0 -> holdAodFor(durationSeconds)
-                    durationSeconds == -2 -> registerUnlockReceiver()
+                if (durationSeconds == -2) registerUnlockReceiver()
+                screenWake?.join()
+                if (!acquireAod(durationSeconds)) {
+                    unregisterUnlockReceiver()
+                    currentAodReason = 0
+                    return@launch
                 }
+                if (durationSeconds > 0) holdAodFor(durationSeconds)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

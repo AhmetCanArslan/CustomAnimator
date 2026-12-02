@@ -178,7 +178,7 @@ class NotifyListenerService : NotificationListenerService() {
 
             val ruleLabel = buildRuleLabel(rule.appNames, rule.keywords, rule.titleKeywords, rule.bodyKeywords)
 
-            for (action in rule.actions) {
+            for (action in rule.actions.sortedBy { it.type == RuleType.AOD }) {
                 if (shouldExecute) execute(action, rule.id, posted)
                 matched.add(
                     MatchedRuleInfo(
@@ -211,7 +211,10 @@ class NotifyListenerService : NotificationListenerService() {
                 durationSeconds = action.screenDurationSeconds ?: 10,
                 pocketModeEnabled = action.pocketModeEnabled ?: true,
             )
-            RuleType.AOD -> aodManager.triggerAod(durationSeconds = action.aodDurationSeconds ?: 10)
+            RuleType.AOD -> aodManager.triggerAod(
+                durationSeconds = action.aodDurationSeconds ?: 10,
+                screenWake = if (screenWakeManager.isInitialized()) screenWakeManager.value.wakeJob else null,
+            )
             RuleType.FLASH_SCREEN -> screenFlashManager.value.triggerFlash(
                 color = ScreenFlashColor.fromName(action.screenFlashColor),
                 durationSeconds = action.screenFlashDurationSeconds ?: 5,

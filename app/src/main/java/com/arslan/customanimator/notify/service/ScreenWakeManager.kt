@@ -19,7 +19,8 @@ class ScreenWakeManager(private val context: Context) {
     private val powerManager = context.getSystemService(Context.POWER_SERVICE) as PowerManager
     private val sensorManager = context.getSystemService(Context.SENSOR_SERVICE) as SensorManager
     private val scope = CoroutineScope(Dispatchers.Main.immediate)
-    private var wakeJob: Job? = null
+    var wakeJob: Job? = null
+        private set
 
     fun wakeScreen(durationSeconds: Int, pocketModeEnabled: Boolean) {
         wakeJob?.cancel()
