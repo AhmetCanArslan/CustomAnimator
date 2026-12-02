@@ -46,7 +46,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.repeatOnLifecycle
+import com.arslan.customanimator.service.IHotspotListener
 import com.arslan.customanimator.data.HotspotBand
 import com.arslan.customanimator.data.HotspotCapabilities
 import com.arslan.customanimator.data.HotspotClient
@@ -69,14 +70,14 @@ import com.arslan.customanimator.ui.theme.AppShapes
 import com.arslan.customanimator.utils.HotspotManager
 import com.arslan.customanimator.utils.QrCodeRenderer
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.arslan.customanimator.utils.LocalShizukuPermission
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import com.arslan.customanimator.ui.components.ScreenTopBar
 
-private const val POLL_INTERVAL_MS = 3000L
 private const val QR_SIZE_PX = 640
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -100,7 +101,6 @@ fun HotspotManagerScreen(
     var showQr by remember { mutableStateOf(false) }
     var showMenu by remember { mutableStateOf(false) }
     var refreshKey by remember { mutableStateOf(0) }
-    var isVisible by remember { mutableStateOf(true) }
 
     val toast: (String) -> Unit = { message ->
         Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
@@ -127,27 +127,30 @@ fun HotspotManagerScreen(
     }
 
     val lifecycleOwner = LocalLifecycleOwner.current
-    DisposableEffect(lifecycleOwner) {
-        val observer = LifecycleEventObserver { _, event ->
-            when (event) {
-                Lifecycle.Event.ON_RESUME -> isVisible = true
-                Lifecycle.Event.ON_PAUSE -> isVisible = false
-                else -> Unit
+    LaunchedEffect(hasShizukuPermission, lifecycleOwner) {
+        if (!hasShizukuPermission) return@LaunchedEffect
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            val listener = object : IHotspotListener.Stub() {
+                override fun onChanged() {
+                    refreshKey++
+                }
+            }
+            try {
+                withContext(Dispatchers.IO) { HotspotManager.setListener(context, listener) }
+                refreshKey++
+                awaitCancellation()
+            } finally {
+                withContext(NonCancellable + Dispatchers.IO) { HotspotManager.setListener(context, null) }
             }
         }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    LaunchedEffect(hasShizukuPermission, refreshKey, isVisible) {
+    LaunchedEffect(hasShizukuPermission, refreshKey) {
         if (!hasShizukuPermission) {
             isLoading = false
             return@LaunchedEffect
         }
-        while (isVisible) {
-            refresh()
-            delay(POLL_INTERVAL_MS)
-        }
+        refresh()
     }
 
     val current = snapshot
@@ -240,7 +243,6 @@ fun HotspotManagerScreen(
                                 HotspotManager.setEnabled(context, enable)
                             }
                             reportOutcome(outcome)
-                            delay(1200)
                             refresh()
                             isWorking = false
                         }
@@ -398,7 +400,6 @@ fun HotspotManagerScreen(
                                         isDirty = false
                                         toast(resources.getString(R.string.hotspot_config_applied))
                                     }
-                                    delay(600)
                                     refresh()
                                     isWorking = false
                                 }
