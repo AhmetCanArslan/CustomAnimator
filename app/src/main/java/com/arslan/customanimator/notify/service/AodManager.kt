@@ -83,7 +83,9 @@ class AodManager(private val context: Context) {
 
     private fun isAodEnabledByUser(): Boolean {
         releaseOwnershipIfTurnedOff()
-        return !ownsAod && AlwaysOnDisplayManager.isActive(context.contentResolver)
+        if (ownsAod) return false
+        val resolver = context.contentResolver
+        return AlwaysOnDisplayManager.isActive(resolver) || AlwaysOnDisplayManager.isOneUiAodOn(resolver)
     }
 
     private fun acquireAod(durationSeconds: Int): Boolean {

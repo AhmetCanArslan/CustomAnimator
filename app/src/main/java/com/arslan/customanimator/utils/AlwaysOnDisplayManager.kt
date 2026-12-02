@@ -8,6 +8,7 @@ import android.provider.Settings
 object AlwaysOnDisplayManager {
 
     const val DOZE_ALWAYS_ON = "doze_always_on"
+    const val ONEUI_AOD_MODE = "aod_mode"
 
     fun isSupported(): Boolean = systemBoolean("config_dozeAlwaysOnDisplayAvailable", true)
 
@@ -30,6 +31,9 @@ object AlwaysOnDisplayManager {
             false
         }
     }
+
+    fun isOneUiAodOn(contentResolver: ContentResolver): Boolean =
+        DeveloperOptionsManager.isOneUi() && Settings.System.getInt(contentResolver, ONEUI_AOD_MODE, 0) == 1
 
     fun canApply(context: Context): Boolean =
         isSupported() &&
