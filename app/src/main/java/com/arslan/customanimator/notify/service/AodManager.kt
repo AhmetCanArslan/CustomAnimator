@@ -9,6 +9,7 @@ import android.os.PowerManager
 import android.provider.Settings
 import android.util.Log
 import com.arslan.customanimator.utils.AlwaysOnDisplayManager
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -68,6 +69,8 @@ class AodManager(private val context: Context) {
                     durationSeconds > 0 -> holdAodFor(durationSeconds)
                     durationSeconds == -2 -> registerUnlockReceiver()
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("AodManager", "Error executing AOD rule", e)
             }
