@@ -77,15 +77,19 @@ class AodManager(private val context: Context) {
         }
     }
 
-    private fun acquireAod(durationSeconds: Int): Boolean {
+    private fun isAodEnabledByUser(): Boolean {
         releaseOwnershipIfTurnedOff()
+        return !ownsAod && AlwaysOnDisplayManager.isActive(context.contentResolver)
+    }
+
+    private fun acquireAod(durationSeconds: Int): Boolean {
+        if (isAodEnabledByUser()) {
+            Log.d("AodManager", "AOD already enabled by user, skipping")
+            return false
+        }
         if (ownsAod) {
             Log.d("AodManager", "AOD already on, re-arming for $durationSeconds")
             return true
-        }
-        if (AlwaysOnDisplayManager.isActive(context.contentResolver)) {
-            Log.d("AodManager", "AOD already enabled by user, skipping")
-            return false
         }
         ownsAod = true
         return try {
