@@ -1661,7 +1661,7 @@
     <string name="debloater_restore_all_title">Восстановить всё?</string>
     <string name="debloater_restore_all_message">Все приложения, которые Custom Animator удалил или отключил, будут переустановлены и включены для этого пользователя.</string>
     <string name="debloater_restore_all_done">Восстановлено приложений: %1$d.</string>
-    <string name="debloater_search_hint">Поиск по названию или имени пакета</string>
+    <string name="debloater_search_hint">Поиск</string>
     <string name="debloater_filter_all">Все</string>
     <string name="debloater_filter_risk">Риск</string>
     <string name="debloater_filter_state">Состояние</string>

@@ -1659,7 +1659,7 @@ Durasi Animator: %3$.2f</string>
     <string name="debloater_restore_all_title">Pulihkan semuanya?</string>
     <string name="debloater_restore_all_message">Semua aplikasi yang dihapus atau dinonaktifkan oleh Custom Animator akan dipasang ulang dan diaktifkan untuk pengguna ini.</string>
     <string name="debloater_restore_all_done">%1$d aplikasi dipulihkan.</string>
-    <string name="debloater_search_hint">Cari aplikasi atau nama paket</string>
+    <string name="debloater_search_hint">Cari</string>
     <string name="debloater_filter_all">Semua</string>
     <string name="debloater_filter_risk">Risiko</string>
     <string name="debloater_filter_state">Status</string>

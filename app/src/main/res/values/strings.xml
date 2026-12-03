@@ -1700,7 +1700,7 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="debloater_restore_all_title">Restore everything?</string>
     <string name="debloater_restore_all_message">Every app that Custom Animator removed or disabled will be reinstalled and enabled for this user.</string>
     <string name="debloater_restore_all_done">Restored %1$d apps.</string>
-    <string name="debloater_search_hint">Search apps or package names</string>
+    <string name="debloater_search_hint">Search</string>
     <string name="debloater_filter_all">All</string>
     <string name="debloater_filter_risk">Risk</string>
     <string name="debloater_filter_state">Status</string>

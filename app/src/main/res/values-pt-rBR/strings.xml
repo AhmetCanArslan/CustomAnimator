@@ -1659,7 +1659,7 @@ Duração do Animador: %3$.2f</string>
     <string name="debloater_restore_all_title">Restaurar tudo?</string>
     <string name="debloater_restore_all_message">Todos os apps que o Custom Animator removeu ou desativou serão reinstalados e ativados para este usuário.</string>
     <string name="debloater_restore_all_done">%1$d apps restaurados.</string>
-    <string name="debloater_search_hint">Buscar apps ou nomes de pacote</string>
+    <string name="debloater_search_hint">Buscar</string>
     <string name="debloater_filter_all">Todos</string>
     <string name="debloater_filter_risk">Risco</string>
     <string name="debloater_filter_state">Status</string>

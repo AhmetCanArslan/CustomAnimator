@@ -1698,7 +1698,7 @@
     <string name="debloater_restore_all_title">استعادة كل شيء؟</string>
     <string name="debloater_restore_all_message">ستتم إعادة تثبيت وتفعيل كل تطبيق أزاله Custom Animator أو عطّله لهذا المستخدم.</string>
     <string name="debloater_restore_all_done">تمت استعادة %1$d تطبيقًا.</string>
-    <string name="debloater_search_hint">ابحث عن تطبيق أو اسم حزمة</string>
+    <string name="debloater_search_hint">بحث</string>
     <string name="debloater_filter_all">الكل</string>
     <string name="debloater_filter_risk">الخطورة</string>
     <string name="debloater_filter_state">الحالة</string>

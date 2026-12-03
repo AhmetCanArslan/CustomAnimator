@@ -1667,7 +1667,7 @@ Animatör Süresi: %3$.2f</string>
     <string name="debloater_restore_all_title">Her şey geri yüklensin mi?</string>
     <string name="debloater_restore_all_message">Custom Animator tarafından kaldırılan veya devre dışı bırakılan her uygulama bu kullanıcı için yeniden yüklenip etkinleştirilecek.</string>
     <string name="debloater_restore_all_done">%1$d uygulama geri yüklendi.</string>
-    <string name="debloater_search_hint">Uygulama veya paket adı ara</string>
+    <string name="debloater_search_hint">Ara</string>
     <string name="debloater_filter_all">Tümü</string>
     <string name="debloater_filter_risk">Risk</string>
     <string name="debloater_filter_state">Durum</string>

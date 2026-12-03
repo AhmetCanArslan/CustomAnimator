@@ -1659,7 +1659,7 @@ Tagal ng Animator: %3$.2f</string>
     <string name="debloater_restore_all_title">Ibalik ang lahat?</string>
     <string name="debloater_restore_all_message">Ang bawat app na inalis o dini-disable ng Custom Animator ay muling ii-install at ie-enable para sa user na ito.</string>
     <string name="debloater_restore_all_done">Naibalik ang %1$d na app.</string>
-    <string name="debloater_search_hint">Maghanap ng app o package name</string>
+    <string name="debloater_search_hint">Maghanap</string>
     <string name="debloater_filter_all">Lahat</string>
     <string name="debloater_filter_risk">Panganib</string>
     <string name="debloater_filter_state">Status</string>

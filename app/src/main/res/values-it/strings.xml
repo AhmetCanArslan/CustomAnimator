@@ -1679,7 +1679,7 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="debloater_restore_all_title">Ripristinare tutto?</string>
     <string name="debloater_restore_all_message">Tutte le app che Custom Animator ha rimosso o disattivato verranno reinstallate e riattivate per questo utente.</string>
     <string name="debloater_restore_all_done">Ripristinate %1$d app.</string>
-    <string name="debloater_search_hint">Cerca app o nomi di pacchetto</string>
+    <string name="debloater_search_hint">Cerca</string>
     <string name="debloater_filter_all">Tutte</string>
     <string name="debloater_filter_risk">Rischio</string>
     <string name="debloater_filter_state">Stato</string>
