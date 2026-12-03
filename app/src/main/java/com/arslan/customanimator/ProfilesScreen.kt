@@ -140,7 +140,7 @@ fun ProfilesScreen(
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = screenContentPadding(padding, top = 4.dp, bottom = 96.dp),
+            contentPadding = screenContentPadding(padding, bottom = 96.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item {

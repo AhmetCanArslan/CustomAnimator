@@ -267,7 +267,7 @@ fun ProfileEditorScreen(
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = screenContentPadding(padding, top = 4.dp, bottom = 110.dp),
+            contentPadding = screenContentPadding(padding, bottom = 110.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item {

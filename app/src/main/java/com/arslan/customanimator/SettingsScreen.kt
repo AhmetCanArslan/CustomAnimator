@@ -164,7 +164,7 @@ fun SettingsScreen(
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = screenContentPadding(paddingValues, top = 0.dp, bottom = 0.dp),
+            contentPadding = screenContentPadding(paddingValues, bottom = 0.dp),
             verticalArrangement = Arrangement.spacedBy(24.dp)
         ) {
             item(key = "top_spacer") {

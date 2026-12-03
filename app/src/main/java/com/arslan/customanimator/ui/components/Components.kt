@@ -130,7 +130,7 @@ fun AppCard(
 fun screenContentPadding(
     scaffoldPadding: PaddingValues,
     horizontal: Dp = 16.dp,
-    top: Dp = 16.dp,
+    top: Dp = 4.dp,
     bottom: Dp = 16.dp
 ): PaddingValues {
     val direction = LocalLayoutDirection.current
