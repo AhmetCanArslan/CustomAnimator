@@ -1,5 +1,10 @@
 package com.arslan.customanimator
 
+import kotlin.coroutines.cancellation.CancellationException
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.material3.ModalBottomSheetProperties
+import androidx.activity.compose.PredictiveBackHandler
 import android.graphics.Bitmap
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
@@ -118,13 +123,26 @@ internal fun PickerSheet(
             coroutineScope.launch { sheetState.hide() }.invokeOnCompletion { action() }
         }
     }
+    var backProgress by remember { mutableFloatStateOf(0f) }
     ModalBottomSheet(
-        modifier = Modifier.clearFocusOnTapOutside(),
+        modifier = Modifier
+            .clearFocusOnTapOutside()
+            .graphicsLayer { translationY = backProgress * size.height },
         onDismissRequest = onDismiss,
         sheetState = sheetState,
+        properties = ModalBottomSheetProperties(shouldDismissOnBackPress = false),
         shape = AppShapes.sheet,
         containerColor = MaterialTheme.colorScheme.surfaceContainerLow
     ) {
+        PredictiveBackHandler(enabled = !closing) { events ->
+            try {
+                events.collect { backProgress = it.progress }
+                close(onDismiss)
+            } catch (e: CancellationException) {
+                backProgress = 0f
+                throw e
+            }
+        }
         Column(
             modifier = Modifier
                 .padding(horizontal = 20.dp)
