@@ -7,6 +7,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.animation.AnimatedVisibility
+import com.arslan.customanimator.ui.theme.Motion
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
@@ -160,9 +162,15 @@ fun DebloaterScreen(
             )
         },
         bottomBar = {
-            if (selected.isNotEmpty()) {
+            var shownCount by remember { mutableIntStateOf(0) }
+            if (selected.isNotEmpty()) shownCount = selected.size
+            AnimatedVisibility(
+                visible = selected.isNotEmpty(),
+                enter = Motion.expandIn(),
+                exit = Motion.collapseOut()
+            ) {
                 DebloatSelectionBar(
-                    count = selected.size,
+                    count = shownCount,
                     enabled = !isWorking,
                     onClear = { selected = emptySet() },
                     onRemove = {
