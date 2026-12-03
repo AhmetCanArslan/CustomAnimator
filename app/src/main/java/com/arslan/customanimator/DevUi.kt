@@ -334,14 +334,15 @@ internal fun InfoCard(
     dismissKey: String,
     texts: List<String>,
     containerColor: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.secondaryContainer,
-    contentColor: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.onSecondaryContainer
+    contentColor: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.onSecondaryContainer,
+    modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     val visible = rememberInfoNoticeVisible(dismissKey)
     if (!visible.value) return
 
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = containerColor),
         shape = AppShapes.card
     ) {

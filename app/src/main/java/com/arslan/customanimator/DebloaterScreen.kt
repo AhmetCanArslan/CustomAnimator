@@ -6,8 +6,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.ui.graphics.Shape
 import com.arslan.customanimator.ui.theme.Motion
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
@@ -49,6 +51,8 @@ import com.arslan.customanimator.ui.components.AppCard
 import com.arslan.customanimator.utils.ShizukuHelper
 
 private const val LIST_CARD_DISMISS_KEY = "debloater_list_card"
+private val ROW_GAP = 2.dp
+private val HEADER_GAP = 10.dp
 
 private data class DebloatFilters(
     val risk: DebloatRisk? = null,
@@ -190,10 +194,11 @@ fun DebloaterScreen(
                 .consumeWindowInsets(paddingValues)
                 .imePadding(),
             contentPadding = screenContentPadding(paddingValues),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(ROW_GAP)
         ) {
             item(key = "info") {
                 InfoCard(
+                    modifier = Modifier.padding(bottom = HEADER_GAP),
                     dismissKey = "debloater_info",
                     texts = listOf(stringResource(R.string.debloater_info)),
                     containerColor = MaterialTheme.colorScheme.errorContainer,
@@ -202,7 +207,7 @@ fun DebloaterScreen(
             }
 
             if (!hasShizukuPermission) {
-                item(key = "nudge") {
+                headerItem(key = "nudge") {
                     SetupNudgeCard(
                         message = stringResource(R.string.developer_needs_shizuku),
                         onOpenSetup = openSetup
@@ -211,7 +216,7 @@ fun DebloaterScreen(
             }
 
             if (changedCount > 0) {
-                item(key = "summary") {
+                headerItem(key = "summary") {
                     DebloatSummaryCard(
                         changedCount = changedCount,
                         enabled = hasShizukuPermission && !isWorking,
@@ -221,10 +226,15 @@ fun DebloaterScreen(
             }
 
             item(key = "list") {
-                DebloatListCard(entryCount = listCount, updatedAtMs = listUpdatedAt, failed = listFailed)
+                DebloatListCard(
+                    entryCount = listCount,
+                    updatedAtMs = listUpdatedAt,
+                    failed = listFailed,
+                    modifier = Modifier.padding(bottom = HEADER_GAP)
+                )
             }
 
-            item(key = "search") {
+            headerItem(key = "search") {
                 AppSearchBar(
                     searchQuery = searchQuery,
                     onSearchQueryChange = { searchQuery = it },
@@ -233,7 +243,7 @@ fun DebloaterScreen(
                 )
             }
 
-            item(key = "filters") {
+            headerItem(key = "filters") {
                 DebloatFilterRows(filters = filters, onChange = { filters = it })
             }
 
@@ -253,9 +263,11 @@ fun DebloaterScreen(
                     )
                 }
             } else {
-                items(visibleApps, key = { it.packageName }) { app ->
+                itemsIndexed(visibleApps, key = { _, app -> app.packageName }) { index, app ->
                     DebloatRow(
                         app = app,
+                        shape = AppShapes.segment(index, visibleApps.size),
+                        modifier = Modifier.animateItem(),
                         selected = selected.contains(app.packageName),
                         onSelectedChange = { checked ->
                             selected = if (checked) selected + app.packageName else selected - app.packageName
@@ -265,7 +277,6 @@ fun DebloaterScreen(
                 }
             }
 
-            item(key = "spacer") { Spacer(modifier = Modifier.height(16.dp)) }
         }
     }
 
@@ -335,6 +346,12 @@ fun DebloaterScreen(
                 }
             }
         )
+    }
+}
+
+private fun LazyListScope.headerItem(key: String, content: @Composable () -> Unit) {
+    item(key = key) {
+        Box(modifier = Modifier.padding(bottom = HEADER_GAP)) { content() }
     }
 }
 
@@ -466,7 +483,7 @@ private fun DebloatSummaryCard(changedCount: Int, enabled: Boolean, onRestoreAll
 }
 
 @Composable
-private fun DebloatListCard(entryCount: Int, updatedAtMs: Long, failed: Boolean) {
+private fun DebloatListCard(entryCount: Int, updatedAtMs: Long, failed: Boolean, modifier: Modifier) {
     val context = LocalContext.current
     val visible = rememberInfoNoticeVisible(LIST_CARD_DISMISS_KEY)
     if (entryCount > 0 && !visible.value) return
@@ -482,7 +499,7 @@ private fun DebloatListCard(entryCount: Int, updatedAtMs: Long, failed: Boolean)
         failed -> stringResource(R.string.debloater_list_failed)
         else -> stringResource(R.string.debloater_list_missing)
     }
-    AppCard(contentPadding = 0.dp) {
+    AppCard(contentPadding = 0.dp, modifier = modifier) {
         Row(
             modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 4.dp, bottom = 16.dp),
             verticalAlignment = Alignment.Top
@@ -663,14 +680,16 @@ private fun DebloatToggleChip(selected: Boolean, label: String, onClick: () -> U
 @Composable
 private fun DebloatRow(
     app: DebloatAppInfo,
+    shape: Shape,
+    modifier: Modifier,
     selected: Boolean,
     onSelectedChange: (Boolean) -> Unit,
     onClick: () -> Unit
 ) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-        modifier = Modifier.fillMaxWidth(),
-        shape = AppShapes.card,
+        modifier = modifier.fillMaxWidth(),
+        shape = shape,
         onClick = onClick
     ) {
         Row(
