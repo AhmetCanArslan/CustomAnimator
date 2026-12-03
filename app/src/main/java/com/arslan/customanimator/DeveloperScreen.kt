@@ -183,11 +183,14 @@ fun DeveloperScreenContent(
                         checked = developerOptionsEnabled,
                         enabled = secureToggleEnabled,
                         onCheckedChange = { newValue ->
-                            applyToggle(
-                                newValue,
-                                { developerOptionsEnabled = it },
-                                { DeveloperOptionsManager.setDeveloperOptionsEnabled(context, contentResolver, newValue) }
-                            )
+                            val toggle = {
+                                applyToggle(
+                                    newValue,
+                                    { developerOptionsEnabled = it },
+                                    { DeveloperOptionsManager.setDeveloperOptionsEnabled(context, contentResolver, newValue) }
+                                )
+                            }
+                            if (newValue) toggle() else runWithPremiumFeature(context, R.string.developer_options_toggle, toggle)
                         }
                     )
                 },
