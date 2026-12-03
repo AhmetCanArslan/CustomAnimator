@@ -682,10 +682,10 @@
     <string name="premium_feature_runs">وضع الألعاب والصيانة بلا حدود، مع تحديث مكتبة الوسائط بعد التنظيف</string>
     <string name="premium_feature_system_tools">Debloater وActivity Manager</string>
     <string name="premium_feature_apk_tools">APK Extractor وAPK Installer وIcon Changer وWhatsApp Cleaner</string>
-    <string name="premium_feature_per_app">تطبيقات غير محدودة في كل ميزة خاصة بالتطبيقات</string>
+    <string name="premium_feature_per_app">تطبيقات غير محدودة في كل ميزة خاصة بالتطبيقات، بالإضافة إلى عرض كل تطبيق</string>
     <string name="premium_feature_unlimited_items">اختصارات وقواعد إشعارات غير محدودة</string>
     <string name="premium_feature_buttons">تعيين الضغط المزدوج والثلاثي وأزرار الصوت</string>
-    <string name="premium_feature_advanced">محرر قاعدة بيانات الإعدادات واختبارات صحة الجهاز ودقة ومعدل إطارات لكل لعبة</string>
+    <string name="premium_feature_advanced">محرر قاعدة بيانات الإعدادات واختبارات صحة الجهاز ودقة ومعدل إطارات لكل لعبة وإيقاف خيارات المطور</string>
     <string name="premium_feature_insights">عمليات التطبيقات ومجموعات الاستعداد وسجل النشاط وحدود البيانات ومحلل Wi-Fi وتقرير البطارية وأدوات NFC</string>
     <string name="premium_feature_required">%1$s يتطلب النسخة المدفوعة.</string>
     <string name="premium_button_required">الضغط المزدوج والثلاثي وأزرار الصوت تتطلب النسخة المدفوعة.</string>

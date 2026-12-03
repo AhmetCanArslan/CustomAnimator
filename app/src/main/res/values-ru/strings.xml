@@ -476,10 +476,10 @@
     <string name="premium_feature_runs">Игровой режим и Обслуживание без ограничений, а также обновление медиатеки после очистки</string>
     <string name="premium_feature_system_tools">Debloater и Activity Manager</string>
     <string name="premium_feature_apk_tools">APK Extractor, APK Installer, Icon Changer и WhatsApp Cleaner</string>
-    <string name="premium_feature_per_app">Неограниченное число приложений в каждой функции для приложений</string>
+    <string name="premium_feature_per_app">Неограниченное число приложений в каждой функции для приложений, а также ширина для приложений</string>
     <string name="premium_feature_unlimited_items">Неограниченные ярлыки и правила уведомлений</string>
     <string name="premium_feature_buttons">Двойное и тройное нажатие и переназначение кнопок громкости</string>
-    <string name="premium_feature_advanced">Редактор базы настроек, тесты состояния устройства, разрешение и FPS для каждой игры</string>
+    <string name="premium_feature_advanced">Редактор базы настроек, тесты состояния устройства, разрешение и FPS для каждой игры и выключение параметров разработчика</string>
     <string name="premium_feature_insights">Операции приложений, группы ожидания, история активности, лимиты трафика, анализатор Wi-Fi, отчёт о батарее и инструменты NFC</string>
     <string name="premium_feature_required">%1$s требует Premium.</string>
     <string name="premium_button_required">Двойное и тройное нажатие и кнопки громкости требуют Premium.</string>

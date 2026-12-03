@@ -476,10 +476,10 @@ Duração do Animador: %3$.2f</string>
     <string name="premium_feature_runs">Modo jogo e Manutenção sem limites, com atualização da biblioteca de mídia após a limpeza</string>
     <string name="premium_feature_system_tools">Debloater e Activity Manager</string>
     <string name="premium_feature_apk_tools">APK Extractor, APK Installer, Icon Changer e WhatsApp Cleaner</string>
-    <string name="premium_feature_per_app">Apps ilimitados em todos os recursos por app</string>
+    <string name="premium_feature_per_app">Apps ilimitados em todos os recursos por app, além da largura por app</string>
     <string name="premium_feature_unlimited_items">Atalhos e regras de notificação ilimitados</string>
     <string name="premium_feature_buttons">Remapeamento de toque duplo, toque triplo e botões de volume</string>
-    <string name="premium_feature_advanced">Editor do banco de dados de configurações, testes de saúde do aparelho e resolução e FPS por jogo</string>
+    <string name="premium_feature_advanced">Editor do banco de dados de configurações, testes de saúde do aparelho, resolução e FPS por jogo e desativar as opções do desenvolvedor</string>
     <string name="premium_feature_insights">Operações de apps, grupos de espera, histórico de atividade, limites de dados, analisador de Wi-Fi, relatório da bateria e ferramentas NFC</string>
     <string name="premium_feature_required">%1$s exige Premium.</string>
     <string name="premium_button_required">Toque duplo, triplo e botões de volume exigem Premium.</string>

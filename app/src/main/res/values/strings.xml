@@ -696,10 +696,10 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="premium_feature_runs">Game Mode and Maintenance without limits, plus media library refresh after cleaning</string>
     <string name="premium_feature_system_tools">Debloater and Activity Manager</string>
     <string name="premium_feature_apk_tools">APK Extractor, APK Installer, Icon Changer and WhatsApp Cleaner</string>
-    <string name="premium_feature_per_app">Unlimited apps in every per-app feature</string>
+    <string name="premium_feature_per_app">Unlimited apps in every per-app feature, plus Per-App Width</string>
     <string name="premium_feature_unlimited_items">Unlimited shortcuts and notification rules</string>
     <string name="premium_feature_buttons">Double press, triple press and volume key remapping</string>
-    <string name="premium_feature_advanced">Settings database editor, device health tests and per-game resolution and FPS</string>
+    <string name="premium_feature_advanced">Settings database editor, device health tests, per-game resolution and FPS, and turning off developer options</string>
     <string name="premium_feature_insights">App Ops, standby buckets, activity history, data limits, Wi-Fi analyzer, battery report and NFC tools</string>
     <string name="premium_feature_required">%1$s needs Premium.</string>
     <string name="premium_button_required">Double press, triple press and volume buttons need Premium.</string>

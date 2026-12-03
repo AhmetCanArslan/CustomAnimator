@@ -476,10 +476,10 @@ Durasi Animator: %3$.2f</string>
     <string name="premium_feature_runs">Mode Game dan Pemeliharaan tanpa batas, plus penyegaran pustaka media setelah pembersihan</string>
     <string name="premium_feature_system_tools">Debloater dan Activity Manager</string>
     <string name="premium_feature_apk_tools">APK Extractor, APK Installer, Icon Changer, dan WhatsApp Cleaner</string>
-    <string name="premium_feature_per_app">Aplikasi tanpa batas di setiap fitur per aplikasi</string>
+    <string name="premium_feature_per_app">Aplikasi tanpa batas di setiap fitur per aplikasi, plus Lebar Per Aplikasi</string>
     <string name="premium_feature_unlimited_items">Pintasan dan aturan notifikasi tanpa batas</string>
     <string name="premium_feature_buttons">Pemetaan ulang tekan dua kali, tekan tiga kali, dan tombol volume</string>
-    <string name="premium_feature_advanced">Editor database setelan, tes kesehatan perangkat, serta resolusi dan FPS per game</string>
+    <string name="premium_feature_advanced">Editor database setelan, tes kesehatan perangkat, resolusi dan FPS per game, serta menonaktifkan opsi developer</string>
     <string name="premium_feature_insights">Operasi aplikasi, bucket standby, riwayat aktivitas, batas data, penganalisis Wi-Fi, laporan baterai, dan alat NFC</string>
     <string name="premium_feature_required">%1$s memerlukan Premium.</string>
     <string name="premium_button_required">Tekan dua kali, tiga kali, dan tombol volume memerlukan Premium.</string>
