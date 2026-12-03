@@ -1,3 +1,14 @@
+## 206 - 4.3
+- Opsi developer: aktifkan atau nonaktifkan opsi developer dari tab Developer, pencarian, atau tile setelan cepat. Menonaktifkannya memerlukan Premium.
+- Lebar Per Aplikasi kini fitur Premium dan mengizinkan lebar hingga 2048 dp.
+- Hotspot: mulai dengan lebih andal, menjelaskan alasan gagal dimulai, dan memperbarui perangkat yang terhubung secara langsung. Perangkat disembunyikan saat hotspot mati.
+- Aturan notifikasi: Always On Display menyala setelah layar bangun dan mengikuti mode AOD One UI serta setelan AOD kamu sendiri.
+- Filter notifikasi: keluar dengan perubahan yang belum disimpan kini meminta konfirmasi sebelum membuangnya.
+- Fitur per aplikasi mendeteksi aplikasi di layar dengan lebih andal dan lebih hemat baterai.
+- Sandi Wi-Fi, Kesehatan Baterai, notifikasi baterai langsung, dan panduan penyiapan kini diperbarui lewat peristiwa sistem, bukan pemeriksaan berulang.
+- Debloater: tata letak lebih ringkas dengan daftar aplikasi berkelompok dan bilah pilihan beranimasi.
+- Aturan pembersihan tautan diperbarui, panel bergeser turun dengan gestur kembali, dan crash saat Shizuku berhenti di tengah perintah telah diperbaiki.
+
 ## 205 - 4.2
 - Kesehatan Baterai: notifikasi baterai langsung dengan level, arus, suhu, kecepatan pengisian, dan pemakaian sejak pengisian terakhir, dengan interval pembaruan yang dapat diatur.
 - Pemeliharaan (Premium): opsi untuk menyegarkan pustaka media setelah Pembersihan Cepat dan Pemeliharaan Penuh, sehingga galeri dan aplikasi musik langsung menampilkan perubahan.

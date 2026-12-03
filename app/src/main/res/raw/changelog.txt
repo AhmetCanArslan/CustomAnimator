@@ -1,3 +1,14 @@
+## 206 - 4.3
+- Developer options: turn developer options on or off from the Developer tab, search or a quick settings tile. Turning them off needs Premium.
+- Per-App Width is now a Premium feature and allows widths up to 2048 dp.
+- Hotspot: starts more reliably, explains why it failed to start, and updates connected devices live. Devices are hidden while the hotspot is off.
+- Notification rules: Always On Display turns on after the screen wakes and respects the One UI AOD mode and your own AOD setting.
+- Notification filters: leaving a filter with unsaved changes now asks before discarding them.
+- Per-app features detect the app on screen more reliably and use less battery.
+- Wi-Fi Passwords, Battery Health, the live battery notification and the setup guide now update on system events instead of checking repeatedly.
+- Debloater: a more compact layout with a grouped app list and an animated selection bar.
+- Link cleaning rules are updated, sheets slide down with the back gesture, and a crash when Shizuku stopped mid-command is fixed.
+
 ## 205 - 4.2
 - Battery Health: a live battery notification with level, current, temperature, charging speed and usage since the last charge, with an adjustable update interval.
 - Maintenance (Premium): optionally refresh the media library after Quick Clean and Full Maintenance, so the gallery and music apps show changes right away.

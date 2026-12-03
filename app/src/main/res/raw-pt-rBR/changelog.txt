@@ -1,3 +1,14 @@
+## 206 - 4.3
+- Opções do desenvolvedor: ative ou desative as opções do desenvolvedor pela aba Desenvolvedor, pela busca ou por um bloco de configurações rápidas. Desativá-las exige Premium.
+- A largura por app agora é um recurso Premium e permite larguras de até 2048 dp.
+- Hotspot: inicia de forma mais confiável, explica por que não iniciou e atualiza os dispositivos conectados ao vivo. Os dispositivos ficam ocultos enquanto o hotspot está desligado.
+- Regras de notificação: o Always On Display liga depois que a tela acorda e respeita o modo AOD da One UI e a sua própria configuração.
+- Filtros de notificação: sair com alterações não salvas agora pede confirmação antes de descartá-las.
+- Os recursos por app detectam o app na tela de forma mais confiável e usam menos bateria.
+- Senhas de Wi-Fi, Saúde da bateria, a notificação de bateria ao vivo e o guia de configuração agora atualizam por eventos do sistema em vez de verificar repetidamente.
+- Debloater: um layout mais compacto com lista de apps agrupada e barra de seleção animada.
+- As regras de limpeza de links foram atualizadas, os painéis deslizam para baixo com o gesto de voltar e foi corrigido um travamento quando o Shizuku parava no meio de um comando.
+
 ## 205 - 4.2
 - Saúde da bateria: notificação de bateria ao vivo com nível, corrente, temperatura, velocidade de carregamento e uso desde a última carga, com intervalo de atualização ajustável.
 - Manutenção (Premium): opção para atualizar a biblioteca de mídia após a Limpeza rápida e a Manutenção completa, para que a galeria e os apps de música mostrem as mudanças na hora.

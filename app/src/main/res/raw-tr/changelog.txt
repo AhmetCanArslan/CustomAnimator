@@ -1,3 +1,14 @@
+## 206 - 4.3
+- Geliştirici seçenekleri: Geliştirici sekmesinden, aramadan veya hızlı ayarlar kutucuğundan açıp kapatın. Kapatmak için Premium gerekir.
+- Uygulama Başına Genişlik artık Premium özelliği ve 2048 dp'ye kadar genişliğe izin veriyor.
+- Hotspot: daha güvenilir başlıyor, başlamadığında nedenini açıklıyor ve bağlı cihazları canlı güncelliyor. Hotspot kapalıyken cihazlar gizlenir.
+- Bildirim kuralları: Always On Display ekran uyandıktan sonra açılıyor; One UI AOD modunu ve kendi AOD ayarınızı dikkate alıyor.
+- Bildirim filtreleri: kaydedilmemiş değişikliklerle çıkarken silmeden önce soruluyor.
+- Uygulama başına özellikler ekrandaki uygulamayı daha güvenilir algılıyor ve daha az pil kullanıyor.
+- Wi-Fi Şifreleri, Pil Sağlığı, canlı pil bildirimi ve kurulum rehberi artık sürekli kontrol etmek yerine sistem olaylarıyla güncelleniyor.
+- Debloater: gruplanmış uygulama listesi ve animasyonlu seçim çubuğuyla daha derli toplu bir görünüm.
+- Bağlantı temizleme kuralları güncellendi, paneller geri hareketiyle aşağı kayıyor ve Shizuku komut ortasında durduğunda oluşan çökme düzeltildi.
+
 ## 205 - 4.2
 - Pil Sağlığı: seviye, akım, sıcaklık, şarj hızı ve son şarjdan beri kullanımı gösteren canlı pil bildirimi; güncelleme aralığı ayarlanabilir.
 - Bakım (Premium): Hızlı Temizlik ve Tam Bakım sonrasında medya kitaplığını isteğe bağlı yenile, galeri ve müzik uygulamaları değişiklikleri hemen gösterir.

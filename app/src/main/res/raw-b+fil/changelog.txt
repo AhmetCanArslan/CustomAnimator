@@ -1,3 +1,14 @@
+## 206 - 4.3
+- Developer options: i-on o i-off ang developer options mula sa Developer tab, search o isang quick settings tile. Kailangan ng Premium para i-off ang mga ito.
+- Premium feature na ang Per-App Width at pinapayagan ang lapad hanggang 2048 dp.
+- Hotspot: mas maaasahang nagsisimula, ipinapaliwanag kung bakit hindi ito nagsimula, at live na ina-update ang mga nakakonektang device. Nakatago ang mga device habang naka-off ang hotspot.
+- Notification rules: bumubukas ang Always On Display pagkagising ng screen at sinusunod ang One UI AOD mode at ang sarili mong AOD setting.
+- Notification filters: nagtatanong na muna bago itapon ang mga hindi na-save na pagbabago kapag umalis ka.
+- Mas maaasahang natutukoy ng per-app features ang app na nasa screen at mas kaunti ang gamit sa baterya.
+- Ang Wi-Fi Passwords, Battery Health, live battery notification at setup guide ay nag-a-update na sa mga system event sa halip na paulit-ulit na pagsusuri.
+- Debloater: mas siksik na layout na may naka-grupong listahan ng app at animated na selection bar.
+- Na-update ang link cleaning rules, dumudulas pababa ang mga sheet sa back gesture, at naayos ang crash kapag huminto ang Shizuku sa gitna ng command.
+
 ## 205 - 4.2
 - Battery Health: live na notification ng baterya na may level, current, temperatura, bilis ng pag-charge at paggamit mula sa huling charge, na may naaayos na update interval.
 - Maintenance (Premium): opsyonal na i-refresh ang media library pagkatapos ng Quick Clean at Full Maintenance, para agad makita ng gallery at music apps ang mga pagbabago.
