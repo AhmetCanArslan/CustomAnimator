@@ -1658,7 +1658,6 @@ Animatör Süresi: %3$.2f</string>
     <string name="debloater_desc">Önceden yüklü uygulamaları bu kullanıcı için kaldırın veya devre dışı bırakın, istediğiniz zaman geri yükleyin.</string>
     <string name="debloater_info">Değişiklikler yalnızca bu kullanıcıyı etkiler ve istediğiniz zaman geri alınabilir. Bazıları yeniden başlatma gerektirir.</string>
     <string name="debloater_status">Custom Animator tarafından %1$d uygulama değiştirildi</string>
-    <string name="debloater_status_clean">Henüz hiçbir şey kaldırılmadı veya devre dışı bırakılmadı.</string>
     <string name="debloater_list_title">Topluluk paket listesi</string>
     <string name="debloater_list_missing">Henüz indirilmedi. Risk seviyeleri liste indirilince görünür.</string>
     <string name="debloater_list_ready">%1$d paket, %2$s tarihinde güncellendi</string>

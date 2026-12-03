@@ -1689,7 +1689,6 @@
     <string name="debloater_desc">أزل التطبيقات المثبتة مسبقًا أو عطّلها لهذا المستخدم، ثم استعدها متى شئت.</string>
     <string name="debloater_info">التغييرات تخص هذا المستخدم فقط ويمكن التراجع عنها في أي وقت. بعضها يحتاج إلى إعادة تشغيل.</string>
     <string name="debloater_status">غيّر Custom Animator %1$d تطبيقًا</string>
-    <string name="debloater_status_clean">لم تتم إزالة أو تعطيل أي شيء بعد.</string>
     <string name="debloater_list_title">قائمة الحزم المجتمعية</string>
     <string name="debloater_list_missing">لم تُنزَّل بعد. تظهر مستويات الخطورة بعد تنزيلها.</string>
     <string name="debloater_list_ready">%1$d حزمة، آخر تحديث %2$s</string>

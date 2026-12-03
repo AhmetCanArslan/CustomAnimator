@@ -1652,7 +1652,6 @@
     <string name="debloater_desc">Удаляйте или отключайте предустановленные приложения для этого пользователя и восстанавливайте их когда угодно.</string>
     <string name="debloater_info">Изменения касаются только этого пользователя, их можно отменить в любой момент. Некоторым нужна перезагрузка.</string>
     <string name="debloater_status">Приложений, изменённых Custom Animator: %1$d</string>
-    <string name="debloater_status_clean">Пока ничего не удалено и не отключено.</string>
     <string name="debloater_list_title">Список пакетов сообщества</string>
     <string name="debloater_list_missing">Ещё не загружен. Уровни риска появятся после загрузки.</string>
     <string name="debloater_list_ready">Пакетов: %1$d, обновлён %2$s</string>

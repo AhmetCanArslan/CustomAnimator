@@ -1650,7 +1650,6 @@ Tagal ng Animator: %3$.2f</string>
     <string name="debloater_desc">Alisin o i-disable ang mga preinstalled na app para sa user na ito, at ibalik ang mga ito anumang oras.</string>
     <string name="debloater_info">Sa user na ito lang may epekto ang mga pagbabago at maibabalik anumang oras. Kailangan ng restart ang ilan.</string>
     <string name="debloater_status">%1$d na app ang binago ng Custom Animator</string>
-    <string name="debloater_status_clean">Wala pang inaalis o dini-disable.</string>
     <string name="debloater_list_title">Listahan ng package ng komunidad</string>
     <string name="debloater_list_missing">Hindi pa na-download. Lalabas ang mga risk level kapag na-download na ito.</string>
     <string name="debloater_list_ready">%1$d na package, na-update noong %2$s</string>

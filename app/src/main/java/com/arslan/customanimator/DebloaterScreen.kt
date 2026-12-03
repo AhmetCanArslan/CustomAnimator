@@ -210,12 +210,14 @@ fun DebloaterScreen(
                 }
             }
 
-            item(key = "summary") {
-                DebloatSummaryCard(
-                    changedCount = changedCount,
-                    enabled = hasShizukuPermission && !isWorking,
-                    onRestoreAll = { confirmRestoreAll = true }
-                )
+            if (changedCount > 0) {
+                item(key = "summary") {
+                    DebloatSummaryCard(
+                        changedCount = changedCount,
+                        enabled = hasShizukuPermission && !isWorking,
+                        onRestoreAll = { confirmRestoreAll = true }
+                    )
+                }
             }
 
             item(key = "list") {
@@ -441,34 +443,23 @@ private fun DebloatSelectionBar(
 @Composable
 private fun DebloatSummaryCard(changedCount: Int, enabled: Boolean, onRestoreAll: () -> Unit) {
     AppCard(contentPadding = 0.dp) {
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = if (changedCount == 0) {
-                    stringResource(R.string.debloater_status_clean)
-                } else {
-                    stringResource(R.string.debloater_status, changedCount)
-                },
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                text = stringResource(R.string.debloater_status, changedCount),
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.weight(1f)
             )
-            if (changedCount > 0) {
-                FilledTonalButton(
-                    onClick = onRestoreAll,
-                    enabled = enabled,
-                    shapes = ButtonDefaults.shapes(),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.Restore,
-                        contentDescription = null,
-                        modifier = Modifier.size(ButtonDefaults.IconSize)
-                    )
-                    Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
-                    Text(stringResource(R.string.debloater_restore_all), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
+            FilledTonalButton(onClick = onRestoreAll, enabled = enabled, shapes = ButtonDefaults.shapes()) {
+                Icon(
+                    imageVector = Icons.Filled.Restore,
+                    contentDescription = null,
+                    modifier = Modifier.size(ButtonDefaults.IconSize)
+                )
+                Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
+                Text(stringResource(R.string.debloater_restore_all), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }

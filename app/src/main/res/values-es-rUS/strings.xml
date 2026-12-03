@@ -1650,7 +1650,6 @@ Duración del Animador: %3$.2f</string>
     <string name="debloater_desc">Quita o desactiva apps preinstaladas para este usuario y restáuralas cuando quieras.</string>
     <string name="debloater_info">Los cambios solo afectan a este usuario y se pueden revertir en cualquier momento. Algunos requieren reiniciar.</string>
     <string name="debloater_status">%1$d apps modificadas por Custom Animator</string>
-    <string name="debloater_status_clean">Todavía no se ha quitado ni desactivado nada.</string>
     <string name="debloater_list_title">Lista comunitaria de paquetes</string>
     <string name="debloater_list_missing">Aún no se descarga. Los niveles de riesgo aparecen cuando se descargue.</string>
     <string name="debloater_list_ready">%1$d paquetes, actualizada el %2$s</string>

@@ -1670,7 +1670,6 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="debloater_desc">Rimuovi o disattiva le app preinstallate per questo utente, poi ripristinale quando vuoi.</string>
     <string name="debloater_info">Le modifiche riguardano solo questo utente e si possono annullare in qualsiasi momento. Alcune richiedono un riavvio.</string>
     <string name="debloater_status">%1$d app modificate da Custom Animator</string>
-    <string name="debloater_status_clean">Non è ancora stato rimosso o disattivato nulla.</string>
     <string name="debloater_list_title">Elenco pacchetti della community</string>
     <string name="debloater_list_missing">Non ancora scaricato. I livelli di rischio compaiono dopo il download.</string>
     <string name="debloater_list_ready">%1$d pacchetti, aggiornato il %2$s</string>
