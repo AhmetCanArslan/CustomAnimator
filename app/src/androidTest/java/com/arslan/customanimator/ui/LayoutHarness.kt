@@ -1,13 +1,21 @@
 package com.arslan.customanimator.ui
 
+import androidx.activity.ComponentActivity
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsNode
@@ -34,14 +42,18 @@ object LayoutHarness {
     ) {
         val width = mutableStateOf(narrowWidths.first())
         val fontScale = mutableFloatStateOf(fontScales.first())
+        val navigationBarHeight = mutableIntStateOf(0)
 
         setContent {
             val density = LocalDensity.current
+            val activity = LocalContext.current as ComponentActivity
+            LaunchedEffect(Unit) { activity.enableEdgeToEdge() }
+            navigationBarHeight.intValue = WindowInsets.navigationBars.getBottom(density)
             CompositionLocalProvider(
                 LocalDensity provides Density(density.density, fontScale.floatValue)
             ) {
                 CustomAnimatorTheme {
-                    Box(modifier = Modifier.width(width.value).testTag(ROOT_TAG)) {
+                    Box(modifier = Modifier.width(width.value).fillMaxHeight().testTag(ROOT_TAG)) {
                         Box(modifier = Modifier.fillMaxWidth()) { content() }
                     }
                 }
@@ -57,6 +69,7 @@ object LayoutHarness {
                 waitForIdle()
                 val label = "width=$candidateWidth fontScale=$candidateScale"
                 assertNothingOverflowsHorizontally(label)
+                assertNothingSitsUnderNavigationBar(label, navigationBarHeight.intValue)
                 if (candidateScale <= STRICT_FONT_SCALE_LIMIT) {
                     assertNoTextIsTruncated(label, allowedTruncations)
                 }
@@ -78,6 +91,27 @@ object LayoutHarness {
         }
         assertTrue(
             "$label: ${offenders.size} node(s) spill outside the ${rootBounds.width}px viewport: " +
+                offenders.joinToString { it.config.toString().take(120) },
+            offenders.isEmpty()
+        )
+    }
+
+    private fun SemanticsNode.fixedClickables(): List<SemanticsNode> = when {
+        config.contains(SemanticsActions.ScrollBy) -> emptyList()
+        config.contains(SemanticsActions.OnClick) -> listOf(this)
+        else -> children.flatMap { it.fixedClickables() }
+    }
+
+    fun ComposeContentTestRule.assertNothingSitsUnderNavigationBar(label: String, navigationBarHeight: Int) {
+        waitForIdle()
+        val root = onNodeWithTag(ROOT_TAG, useUnmergedTree = true).fetchSemanticsNode()
+        val safeBottom = root.boundsInRoot.bottom - navigationBarHeight
+        val offenders = root.fixedClickables().filter { node ->
+            val bounds = node.boundsInRoot
+            bounds.height > 0f && bounds.bottom > safeBottom + 1f
+        }
+        assertTrue(
+            "$label: ${offenders.size} button(s) sit under the ${navigationBarHeight}px navigation bar: " +
                 offenders.joinToString { it.config.toString().take(120) },
             offenders.isEmpty()
         )

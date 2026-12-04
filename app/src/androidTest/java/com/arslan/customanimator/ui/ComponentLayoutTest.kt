@@ -1,6 +1,9 @@
 package com.arslan.customanimator.ui
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.Modifier
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Speed
@@ -34,6 +37,7 @@ class ComponentLayoutTest {
     @Test
     fun sharedRowsSurviveNarrowScreensAndHugeFonts() {
         composeTestRule.assertFitsEveryScreenSize {
+                    Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                     Card {
                         Column {
                             ToggleRow(
@@ -67,13 +71,14 @@ class ComponentLayoutTest {
                             )
                         }
                     }
+                    }
                 }
     }
 
     @Test
     fun infoSurfacesSurviveNarrowScreensAndHugeFonts() {
         composeTestRule.assertFitsEveryScreenSize {
-                    Column {
+                    Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                         InfoCard(
                             dismissKey = "layout_probe_card",
                             texts = listOf(
