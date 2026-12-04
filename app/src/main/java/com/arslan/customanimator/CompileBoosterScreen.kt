@@ -390,6 +390,7 @@ private fun CompileActionButton(
         colors = ButtonDefaults.buttonColors(containerColor = containerColor, contentColor = contentColor),
         modifier = Modifier
             .fillMaxWidth()
+            .navigationBarsPadding()
             .padding(horizontal = 16.dp, vertical = 8.dp),
         shapes = ButtonDefaults.shapes()
     ) {
