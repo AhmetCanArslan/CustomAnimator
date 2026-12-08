@@ -6,13 +6,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import com.arslan.customanimator.ui.components.AppCard
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -22,15 +20,9 @@ import androidx.compose.ui.unit.sp
 import com.arslan.customanimator.ui.theme.AppShapes
 import com.arslan.customanimator.utils.BatteryHealthManager
 import com.arslan.customanimator.utils.BatteryHealthSnapshot
-import com.arslan.customanimator.utils.formatMah
-import com.arslan.customanimator.utils.reportRows
-import com.arslan.customanimator.utils.BatteryUsageManager
-import com.arslan.customanimator.utils.BatteryUsageSnapshot
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import android.content.Intent
-import android.os.BatteryManager
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import com.arslan.customanimator.ui.components.BroadcastEffect
 import kotlinx.coroutines.withContext
@@ -39,7 +31,6 @@ import com.arslan.customanimator.utils.LocalShizukuPermission
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import com.arslan.customanimator.ui.components.ScreenTopBar
 import com.arslan.customanimator.ui.components.screenContentPadding
-import com.arslan.customanimator.ui.components.AppCard
 
 
 private class BatteryMetric(
@@ -79,26 +70,6 @@ private val POWER_SOURCES = linkedMapOf(
     "USB powered" to R.string.bh_power_usb,
     "Wireless powered" to R.string.bh_power_wireless,
     "Dock powered" to R.string.bh_power_dock
-)
-
-private val USAGE_LABELS = linkedMapOf(
-    "Battery time remaining" to R.string.bh_time_remaining,
-    "Charge time remaining" to R.string.bh_charge_time_remaining,
-    "Time on battery" to R.string.bh_time_on_battery,
-    "Time on battery screen off" to R.string.bh_time_screen_off,
-    "Time on battery screen doze" to R.string.bh_time_screen_doze,
-    "Total run time" to R.string.bh_total_run_time,
-    "Discharge" to R.string.bh_discharge,
-    "Screen on discharge" to R.string.bh_discharge_screen_on,
-    "Screen off discharge" to R.string.bh_discharge_screen_off,
-    "Screen doze discharge" to R.string.bh_discharge_screen_doze,
-    "Device light doze discharge" to R.string.bh_discharge_light_doze,
-    "Device deep doze discharge" to R.string.bh_discharge_deep_doze,
-    BatteryUsageManager.KEY_COMPUTED_DRAIN to R.string.bh_computed_drain,
-    BatteryUsageManager.KEY_ACTUAL_DRAIN to R.string.bh_actual_drain,
-    "Estimated battery capacity" to R.string.bh_estimated_capacity,
-    "Min learned battery capacity" to R.string.bh_min_learned_capacity,
-    "Max learned battery capacity" to R.string.bh_max_learned_capacity
 )
 
 private val DOZE_LABELS = linkedMapOf(
@@ -152,10 +123,10 @@ private fun overviewRows(resources: Resources, snapshot: BatteryHealthSnapshot):
             ?.let { value -> resources.getString(metric.labelRes) to value }
     }
 
-private fun labeledRows(resources: Resources, labels: Map<String, Int>, values: Map<String, String>): List<Pair<String, String>> =
+internal fun labeledRows(resources: Resources, labels: Map<String, Int>, values: Map<String, String>): List<Pair<String, String>> =
     labels.mapNotNull { (key, res) -> values[key]?.let { resources.getString(res) to it } }
 
-private fun prettifyKey(key: String): String =
+internal fun prettifyKey(key: String): String =
     key.lowercase(Locale.ROOT).replace('_', ' ').replaceFirstChar { it.titlecase(Locale.ROOT) }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -165,22 +136,14 @@ fun BatteryHealthScreen(
     hasShizukuPermission: Boolean = LocalShizukuPermission.current,
     listState: LazyListState = rememberLazyListState()
 ) {
-    val context = LocalContext.current
     val resources = LocalResources.current
     val openSetup = LocalOpenSetupGuide.current
-    val isPremium by rememberIsPremium()
     var snapshot by remember { mutableStateOf<BatteryHealthSnapshot?>(null) }
-    var usage by remember { mutableStateOf<BatteryUsageSnapshot?>(null) }
 
     val scope = rememberCoroutineScope()
-    var usageLevel by remember(hasShizukuPermission) { mutableIntStateOf(-1) }
-    BroadcastEffect(Intent.ACTION_BATTERY_CHANGED, key = hasShizukuPermission) { intent ->
+    BroadcastEffect(Intent.ACTION_BATTERY_CHANGED, key = hasShizukuPermission) {
         if (!hasShizukuPermission) return@BroadcastEffect
         scope.launch { snapshot = withContext(Dispatchers.IO) { BatteryHealthManager.readSnapshot() } }
-        val level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
-        if (level == usageLevel) return@BroadcastEffect
-        usageLevel = level
-        scope.launch { usage = withContext(Dispatchers.IO) { BatteryUsageManager.readUsage(context) } }
     }
 
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
@@ -229,8 +192,6 @@ fun BatteryHealthScreen(
                 metricsItem(R.string.bh_section_overview) { overviewRows(resources, current) }
             }
 
-            usage?.let { batteryUsageItems(resources, it, isPremium) }
-
             if (current != null && !current.isEmpty) {
                 batteryDetailItems(resources, current)
             }
@@ -240,21 +201,10 @@ fun BatteryHealthScreen(
     }
 }
 
-private fun LazyListScope.metricsItem(titleRes: Int, rows: () -> List<Pair<String, String>>) {
+internal fun LazyListScope.metricsItem(titleRes: Int, rows: () -> List<Pair<String, String>>) {
     val resolved = rows()
     if (resolved.isEmpty()) return
     item { BatteryMetricsCard(title = stringResource(titleRes), rows = resolved) }
-}
-
-private fun LazyListScope.batteryUsageItems(resources: Resources, usage: BatteryUsageSnapshot, isPremium: Boolean) {
-    usage.report?.let { report ->
-        if (isPremium) metricsItem(R.string.bh_section_report) { reportRows(resources, report) } else item { LockedReportCard() }
-    }
-    metricsItem(R.string.bh_section_usage) { labeledRows(resources, USAGE_LABELS, usage.summary) }
-    metricsItem(R.string.bh_section_components) { usage.components.map { (name, value) -> prettifyKey(name) to formatMah(value) } }
-    metricsItem(R.string.bh_section_apps) { usage.apps.map { (name, value) -> name to formatMah(value) } }
-    metricsItem(R.string.bh_section_app_wakelocks) { usage.appWakelocks }
-    metricsItem(R.string.bh_section_kernel_wakelocks) { usage.kernelWakelocks }
 }
 
 private fun LazyListScope.batteryDetailItems(resources: Resources, snapshot: BatteryHealthSnapshot) {
@@ -275,7 +225,7 @@ private fun LazyListScope.batteryDetailItems(resources: Resources, snapshot: Bat
 }
 
 @Composable
-private fun BatteryLoadingIndicator() {
+internal fun BatteryLoadingIndicator() {
     Box(modifier = Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
         LoadingIndicator()
     }
@@ -321,21 +271,7 @@ private fun BatteryHealthHero(snapshot: BatteryHealthSnapshot) {
 }
 
 @Composable
-private fun LockedReportCard() {
-    val context = LocalContext.current
-    val message = premiumFeatureRequired(context, R.string.bh_section_report)
-    AppCard(contentPadding = 0.dp) {
-        NavigationRow(
-            icon = Icons.Filled.Lock,
-            title = stringResource(R.string.bh_section_report),
-            description = message,
-            onClick = { PremiumPaywall.show(message) }
-        )
-    }
-}
-
-@Composable
-private fun BatteryMetricsCard(title: String, rows: List<Pair<String, String>>) {
+internal fun BatteryMetricsCard(title: String, rows: List<Pair<String, String>>) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         LabelSectionTitle(title)
         AppCard(contentPadding = 0.dp) {

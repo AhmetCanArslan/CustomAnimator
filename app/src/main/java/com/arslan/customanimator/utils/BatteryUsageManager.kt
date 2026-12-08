@@ -8,8 +8,7 @@ data class BatteryUsageSnapshot(
     val components: List<Pair<String, Double>>,
     val apps: List<Pair<String, Double>>,
     val appWakelocks: List<Pair<String, String>>,
-    val kernelWakelocks: List<Pair<String, String>>,
-    val report: BatteryReport?
+    val kernelWakelocks: List<Pair<String, String>>
 )
 
 object BatteryUsageManager {
@@ -69,8 +68,7 @@ object BatteryUsageManager {
             components = parseComponents(raw),
             apps = parseApps(raw, names::resolve),
             appWakelocks = parseAppWakelocks(raw, names::resolve),
-            kernelWakelocks = parseKernelWakelocks(raw),
-            report = BatteryReportManager.parse(raw, BatteryReportManager.readUnplugHistory())
+            kernelWakelocks = parseKernelWakelocks(raw)
         )
     }
 
