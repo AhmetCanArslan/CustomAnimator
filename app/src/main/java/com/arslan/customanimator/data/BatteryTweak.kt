@@ -43,14 +43,7 @@ sealed class BatteryTweak {
     ) : BatteryTweak()
 }
 
-data class BatterySaverPreset(
-    val id: String,
-    @StringRes val titleRes: Int,
-    @StringRes val descriptionRes: Int,
-    val constants: Map<String, String>
-)
-
-data class DozePreset(
+data class BatteryPreset(
     val id: String,
     @StringRes val titleRes: Int,
     @StringRes val descriptionRes: Int,

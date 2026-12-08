@@ -4,9 +4,8 @@ import android.content.ContentResolver
 import android.content.Context
 import android.provider.Settings
 import com.arslan.customanimator.R
-import com.arslan.customanimator.data.BatterySaverPreset
+import com.arslan.customanimator.data.BatteryPreset
 import com.arslan.customanimator.data.BatteryTweak
-import com.arslan.customanimator.data.DozePreset
 
 object BatteryTweaksManager {
 
@@ -104,11 +103,11 @@ object BatteryTweaksManager {
         )
     )
 
-    val saverPresets: List<BatterySaverPreset> = listOf(
-        BatterySaverPreset(
+    val saverPresets: List<BatteryPreset> = listOf(
+        BatteryPreset(
             "default", R.string.bt_preset_default, R.string.bt_preset_default_desc, emptyMap()
         ),
-        BatterySaverPreset(
+        BatteryPreset(
             "light", R.string.bt_preset_light, R.string.bt_preset_light_desc, mapOf(
                 "disable_vibration" to "false",
                 "disable_animation" to "false",
@@ -124,7 +123,7 @@ object BatteryTweaksManager {
                 "enable_brightness_adjustment" to "false"
             )
         ),
-        BatterySaverPreset(
+        BatteryPreset(
             "balanced", R.string.bt_preset_balanced, R.string.bt_preset_balanced_desc, mapOf(
                 "disable_vibration" to "false",
                 "disable_animation" to "true",
@@ -141,7 +140,7 @@ object BatteryTweaksManager {
                 "adjust_brightness_factor" to "0.7"
             )
         ),
-        BatterySaverPreset(
+        BatteryPreset(
             "aggressive", R.string.bt_preset_aggressive, R.string.bt_preset_aggressive_desc, mapOf(
                 "disable_vibration" to "true",
                 "disable_animation" to "true",
@@ -162,7 +161,7 @@ object BatteryTweaksManager {
                 "adjust_brightness_factor" to "0.5"
             )
         ),
-        BatterySaverPreset(
+        BatteryPreset(
             "extreme", R.string.bt_preset_extreme, R.string.bt_preset_extreme_desc, mapOf(
                 "disable_vibration" to "true",
                 "disable_animation" to "true",
@@ -185,9 +184,9 @@ object BatteryTweaksManager {
         )
     )
 
-    val dozePresets: List<DozePreset> = listOf(
-        DozePreset("default", R.string.bt_doze_default, R.string.bt_doze_default_desc, emptyMap()),
-        DozePreset(
+    val dozePresets: List<BatteryPreset> = listOf(
+        BatteryPreset("default", R.string.bt_doze_default, R.string.bt_doze_default_desc, emptyMap()),
+        BatteryPreset(
             "aggressive", R.string.bt_doze_aggressive, R.string.bt_doze_aggressive_desc, mapOf(
                 "inactive_to" to "10000",
                 "light_after_inactive_to" to "60000",
@@ -202,7 +201,7 @@ object BatteryTweaksManager {
                 "motion_inactive_to" to "15000"
             )
         ),
-        DozePreset(
+        BatteryPreset(
             "extreme", R.string.bt_doze_extreme, R.string.bt_doze_extreme_desc, mapOf(
                 "inactive_to" to "5000",
                 "light_after_inactive_to" to "20000",
