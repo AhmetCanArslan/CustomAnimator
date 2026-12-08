@@ -24,7 +24,9 @@ import com.arslan.customanimator.ApkInstallerScreen
 import com.arslan.customanimator.AppThreadingScreen
 import com.arslan.customanimator.AutoForceStopScreen
 import com.arslan.customanimator.AutoPermissionDisablerScreen
+import com.arslan.customanimator.BatteryReportScreen
 import com.arslan.customanimator.BatteryScreenContent
+import com.arslan.customanimator.BatteryStatisticsScreen
 import com.arslan.customanimator.CloseAppsExclusionsScreen
 import com.arslan.customanimator.CompileBoosterScreen
 import com.arslan.customanimator.WhatsAppCleanerScreen
@@ -213,8 +215,20 @@ class ScreenLayoutTest {
         BatteryScreenContent(
             hasShizukuPermission = false,
             onNavigateToDozeWhitelist = {},
-            onNavigateToBatteryHealth = {}
+            onNavigateToBatteryHealth = {},
+            onNavigateToBatteryStatistics = {},
+            onNavigateToBatteryReport = {}
         )
+    }
+
+    @Test
+    fun batteryStatisticsScreenFitsSmallPhones() = screenFits(R.string.bt_statistics_title) {
+        BatteryStatisticsScreen(onBack = {}, hasShizukuPermission = false)
+    }
+
+    @Test
+    fun batteryReportScreenFitsSmallPhones() = screenFits(R.string.bh_section_report) {
+        BatteryReportScreen(onBack = {}, hasShizukuPermission = false)
     }
 
     @Test

@@ -18,6 +18,7 @@ object AppScreenShortcuts {
     private val destinations = listOf(
         Destination(SearchTarget.Tab(HomeTab.TOOLS), R.string.tools_title, R.drawable.ic_tile_handyman),
         Destination(SearchTarget.Screen(HomeScreen.SHORTCUTS), R.string.shortcuts, R.drawable.ic_tile_shortcut),
+        Destination(SearchTarget.Tab(HomeTab.BATTERY), R.string.nav_battery, R.drawable.ic_tile_battery_full),
         Destination(SearchTarget.Tab(HomeTab.OPTIMIZER), R.string.optimizer_title, R.drawable.ic_tile_bolt),
         Destination(SearchTarget.Tab(HomeTab.TERMINAL), R.string.nav_terminal, R.drawable.ic_tile_terminal)
     )

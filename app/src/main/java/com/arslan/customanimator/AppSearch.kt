@@ -62,6 +62,7 @@ import androidx.compose.material.icons.filled.Keyboard
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.LayersClear
+import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.MonitorHeart
 import androidx.compose.material.icons.filled.MyLocation
@@ -189,6 +190,8 @@ private fun searchEntries(): List<SearchEntry> = listOf(
     HomeTab.SYSTEM_METER.row(metricTitle(metric), metricDesc(metric), metricIcon(metric))
 } + listOf(
     HomeTab.BATTERY.row(R.string.nav_battery, null),
+    HomeTab.BATTERY.screen(HomeScreen.BATTERY_REPORT, R.string.bh_section_report, R.string.bt_report_nav_desc, Icons.Filled.Insights),
+    HomeTab.BATTERY.screen(HomeScreen.BATTERY_STATISTICS, R.string.bt_statistics_title, R.string.bt_statistics_nav_desc, Icons.Filled.BarChart),
     HomeTab.BATTERY.screen(HomeScreen.BATTERY_HEALTH, R.string.bh_title, R.string.bh_nav_desc, Icons.Filled.BatteryChargingFull),
     HomeTab.BATTERY.screen(HomeScreen.DOZE_WHITELIST, R.string.doze_whitelist, R.string.doze_whitelist_desc, Icons.Filled.Check),
     HomeTab.BATTERY.row(R.string.bt_low_power, R.string.bt_low_power_desc),
