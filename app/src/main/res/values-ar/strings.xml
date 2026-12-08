@@ -623,10 +623,7 @@
     <string name="bt_charging_vibration_desc">اهتزاز عند توصيل الشاحن</string>
 
     <!-- Safety / risk notices -->
-    <string name="bt_info_title">قبل تغيير أي شيء</string>
     <string name="bt_info_body">هذه إعدادات على مستوى النظام. ما تفعله فعليًا يعتمد على إصدار أندرويد والشركة المصنعة، وبعض الهواتف تتجاهلها أو تستعيدها. تبقى التغييرات حتى تلغيها أو تعيد الضبط.</string>
-    <string name="bt_info_shizuku_active">شيزوكو متصل، لذلك تُطبق التحسينات بالطريقة الموثوقة.</string>
-    <string name="bt_info_shizuku_missing">شيزوكو غير متصل. قد تفشل بعض التحسينات بصمت. يُنصح بشدة بتوصيل شيزوكو.</string>
     <string name="bt_requires_android10">تحسينات وضع توفير الطاقة تتطلب أندرويد 10 أو أحدث. جهازك يعمل بنظام أندرويد %1$s، حيث تستخدم هذه الإعدادات أسماء أقدم لم يعد النظام يقبلها.</string>
     <string name="bt_doze_warning">يمكن أن يؤخر Doze الصارم المنبهات والإشعارات والرسائل والمزامنة في الخلفية. إذا توقف شيء عن الوصول في وقته، أعد هذا إلى إعداد النظام الافتراضي.</string>
 
@@ -1598,6 +1595,19 @@
     <string name="optimizer_clean_done">انتهى التنظيف</string>
     <string name="bh_title">صحة البطارية</string>
     <string name="bh_nav_desc">السعة ودورات الشحن ودرجة الحرارة والجهد وكل مقياس يبلغ عنه النظام.</string>
+    <string name="bt_statistics_title">إحصاءات البطارية</string>
+    <string name="bt_statistics_nav_desc">التطبيقات والمكونات وأقفال التنبيه التي تستهلك البطارية كما يحسبها النظام.</string>
+    <string name="bt_report_nav_desc">منذ آخر شحن، وآخر 7 أيام، والاستخدام يومًا بيوم.</string>
+    <string name="bt_report_since_charge">منذ آخر شحن</string>
+    <string name="bt_report_short">التقرير</string>
+    <string name="bt_report_week">آخر 7 أيام</string>
+    <string name="bt_report_days">يومًا بيوم</string>
+    <string name="bt_report_no_history">لا يوجد لدى النظام سجل يومي للبطارية بعد. عد غدًا.</string>
+    <string name="bt_report_discharged">المستهلك</string>
+    <string name="bt_report_charged">المشحون</string>
+    <string name="bt_report_daily_average">متوسط الاستهلاك اليومي</string>
+    <string name="bt_report_screen_on_daily">مدة تشغيل الشاشة يوميًا</string>
+    <string name="bt_report_day_screen_on">الشاشة قيد التشغيل %1$s · استُخدم %2$d%%</string>
     <string name="bh_needs_shizuku">تتم قراءة مقاييس صحة البطارية عبر شيزوكو. قم بتوصيل شيزوكو لعرضها.</string>
     <string name="bh_empty">لم يُرجع هذا الجهاز أي بيانات عن البطارية.</string>
     <string name="bh_health_label">الصحة المقدّرة</string>

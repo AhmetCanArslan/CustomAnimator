@@ -635,10 +635,7 @@ Animator Duration: %3$.2f</string>
     <string name="bt_charging_vibration_desc">Vibrate when the charger is connected</string>
 
     <!-- Safety / risk notices -->
-    <string name="bt_info_title">Before you change anything</string>
     <string name="bt_info_body">These are system-level settings. What they actually do depends on your Android version and manufacturer, and some phones ignore or restore them. Changes stay until you undo them or reset.</string>
-    <string name="bt_info_shizuku_active">Shizuku is connected, so tweaks are applied the reliable way.</string>
-    <string name="bt_info_shizuku_missing">Shizuku is not connected. Some tweaks may silently fail. Connecting Shizuku is strongly recommended.</string>
     <string name="bt_requires_android10">Power Save Mode tweaks need Android 10 or newer. Your device runs Android %1$s, where these settings use older names the system no longer accepts.</string>
     <string name="bt_doze_warning">Aggressive Doze can delay alarms, notifications, messages and background sync. If something stops arriving on time, set this back to System default.</string>
 
@@ -1367,6 +1364,19 @@ What you run is entirely your responsibility. The developer of this app cannot b
     <string name="doze_whitelist_desc">Let selected apps ignore battery optimizations while the device is idle.</string>
     <string name="bh_title">Battery health</string>
     <string name="bh_nav_desc">Capacity, charge cycles, temperature, voltage and every metric the system reports.</string>
+    <string name="bt_statistics_title">Battery statistics</string>
+    <string name="bt_statistics_nav_desc">Apps, components and wakelocks using the battery, as counted by the system.</string>
+    <string name="bt_report_nav_desc">Since last charge, the last 7 days and day by day usage.</string>
+    <string name="bt_report_since_charge">Since last charge</string>
+    <string name="bt_report_short">Report</string>
+    <string name="bt_report_week">Last 7 days</string>
+    <string name="bt_report_days">Day by day</string>
+    <string name="bt_report_no_history">The system has no daily battery history yet. Check back tomorrow.</string>
+    <string name="bt_report_discharged">Discharged</string>
+    <string name="bt_report_charged">Charged</string>
+    <string name="bt_report_daily_average">Average drain per day</string>
+    <string name="bt_report_screen_on_daily">Screen on per day</string>
+    <string name="bt_report_day_screen_on">Screen on %1$s · %2$d%% used</string>
     <string name="bh_needs_shizuku">Battery health metrics are read through Shizuku. Connect Shizuku to see them.</string>
     <string name="bh_empty">This device did not return any battery data.</string>
     <string name="bh_health_label">Estimated health</string>

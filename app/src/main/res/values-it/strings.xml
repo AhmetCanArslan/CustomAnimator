@@ -437,10 +437,7 @@ Durata animatore: %3$.2f</string>
     <string name="bt_charging_vibration_desc">Vibra quando colleghi il caricabatterie</string>
 
     <!-- Safety / risk notices -->
-    <string name="bt_info_title">Prima di modificare qualcosa</string>
     <string name="bt_info_body">Queste sono impostazioni di sistema. Il loro effetto reale dipende dalla versione di Android e dal produttore, e alcuni telefoni le ignorano o le ripristinano. Le modifiche restano finché non le annulli o esegui un reset.</string>
-    <string name="bt_info_shizuku_active">Shizuku è connesso: le modifiche vengono applicate nel modo affidabile.</string>
-    <string name="bt_info_shizuku_missing">Shizuku non è connesso. Alcune modifiche potrebbero fallire silenziosamente. È fortemente consigliato connettere Shizuku.</string>
     <string name="bt_requires_android10">Le modifiche alla modalità di risparmio richiedono Android 10 o versioni successive. Il tuo dispositivo usa Android %1$s, dove queste impostazioni hanno nomi obsoleti che il sistema non accetta più.</string>
     <string name="bt_doze_warning">Un Doze aggressivo può ritardare sveglie, notifiche, messaggi e sincronizzazioni in background. Se qualcosa non arriva in tempo, riporta questa opzione su Predefinito di sistema.</string>
 
@@ -1579,6 +1576,19 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="optimizer_clean_done">Pulizia completata</string>
     <string name="bh_title">Salute della batteria</string>
     <string name="bh_nav_desc">Capacità, cicli di ricarica, temperatura, tensione e ogni metrica riportata dal sistema.</string>
+    <string name="bt_statistics_title">Statistiche batteria</string>
+    <string name="bt_statistics_nav_desc">App, componenti e wakelock che usano la batteria, secondo il sistema.</string>
+    <string name="bt_report_nav_desc">Dall\'ultima ricarica, ultimi 7 giorni e uso giorno per giorno.</string>
+    <string name="bt_report_since_charge">Dall\'ultima ricarica</string>
+    <string name="bt_report_short">Report</string>
+    <string name="bt_report_week">Ultimi 7 giorni</string>
+    <string name="bt_report_days">Giorno per giorno</string>
+    <string name="bt_report_no_history">Il sistema non ha ancora una cronologia giornaliera della batteria. Riprova domani.</string>
+    <string name="bt_report_discharged">Scaricata</string>
+    <string name="bt_report_charged">Caricata</string>
+    <string name="bt_report_daily_average">Consumo medio al giorno</string>
+    <string name="bt_report_screen_on_daily">Schermo acceso al giorno</string>
+    <string name="bt_report_day_screen_on">Schermo acceso %1$s · %2$d%% usato</string>
     <string name="bh_needs_shizuku">Le metriche della batteria vengono lette tramite Shizuku. Collega Shizuku per vederle.</string>
     <string name="bh_empty">Questo dispositivo non ha restituito dati sulla batteria.</string>
     <string name="bh_health_label">Salute stimata</string>
