@@ -8,6 +8,42 @@ data class BatteryDrain(val durationMs: Long, val percent: Int, val mah: Double?
     val mahPerHour: Double? get() = mah?.let { BatteryReportManager.perHour(it, durationMs) }
 }
 
+data class BatteryDay(
+    val startMs: Long?,
+    val dischargedPercent: Int,
+    val dischargeMs: Long,
+    val screenOnPercent: Int,
+    val screenOnMs: Long,
+    val chargedPercent: Int
+)
+
+private class BatteryDayBuilder(val startMs: Long?) {
+    var dischargedPercent = 0
+    var dischargeMs = 0L
+    var screenOnPercent = 0
+    var screenOnMs = 0L
+    var chargedPercent = 0
+
+    fun addStep(charging: Boolean, durationMs: Long, modes: String) {
+        if (charging) {
+            chargedPercent++
+            return
+        }
+        dischargedPercent++
+        dischargeMs += durationMs
+        if (SCREEN_ON_MODE in modes) {
+            screenOnPercent++
+            screenOnMs += durationMs
+        }
+    }
+
+    fun build() = BatteryDay(startMs, dischargedPercent, dischargeMs, screenOnPercent, screenOnMs, chargedPercent)
+
+    private companion object {
+        const val SCREEN_ON_MODE = "screen-on"
+    }
+}
+
 data class BatteryReport(
     val unpluggedAtMs: Long?,
     val unpluggedLevel: Int?,
@@ -27,7 +63,32 @@ object BatteryReportManager {
     private val START_CLOCK_REGEX = Regex("""Start clock time: (\d{4}-\d{2}-\d{2}-\d{2}-\d{2}-\d{2})""")
     private val TIME_ON_BATTERY_REGEX = Regex("""Time on battery: (.+?) \(""")
     private val TIME_SCREEN_OFF_REGEX = Regex("""Time on battery screen off: (.+?) \(""")
+    private val DAY_START_REGEX = Regex("""^\s*(?:Current start time:|Daily from) (\d{4}-\d{2}-\d{2}-\d{2}-\d{2}-\d{2})""")
+    private val STEP_REGEX = Regex("""^\s*#\d+: \+(\S+) to \d+ \((.*)\)""")
+    private const val STEP_HEADER = "step durations:"
+    private const val WEEK_DAYS = 7
     private val HISTORY_LEVEL_REGEX = Regex("""^\s*\S+ \(\d+\) (\d{1,3}) """, RegexOption.MULTILINE)
+
+    fun readReport(): BatteryReport? =
+        parse(BatteryHealthManager.runForOutput(arrayOf("dumpsys", "batterystats", "--charged")), readUnplugHistory())
+
+    fun readWeek(): List<BatteryDay> =
+        parseDaily(BatteryHealthManager.runForOutput(arrayOf("dumpsys", "batterystats", "--daily")))
+
+    fun parseDaily(raw: String): List<BatteryDay> {
+        val days = mutableListOf<BatteryDayBuilder>()
+        var charging = false
+        raw.lineSequence().forEach { line ->
+            val start = DAY_START_REGEX.find(line)
+            val step = STEP_REGEX.find(line)
+            when {
+                start != null -> days += BatteryDayBuilder(parseClock(start.groupValues[1]))
+                line.trimEnd().endsWith(STEP_HEADER) -> charging = !line.contains("ischarge")
+                step != null -> days.lastOrNull()?.addStep(charging, AppOpsAuditManager.parseDuration(step.groupValues[1]), step.groupValues[2])
+            }
+        }
+        return days.map { it.build() }.sortedByDescending { it.startMs ?: 0L }.take(WEEK_DAYS)
+    }
 
     fun readUnplugHistory(): String =
         BatteryHealthManager.runForOutput(arrayOf("sh", "-c", RESET_HISTORY_SCRIPT))

@@ -78,4 +78,32 @@ class BatteryReportManagerTest {
     }
 
     private fun parsed(resetHistory: String): BatteryReport = BatteryReportManager.parse(charged, resetHistory)!!
+
+    @Test
+    fun parseDailyCountsStepsPerDayNewestFirst() {
+        val daily = """
+            Daily stats:
+              Current start time: 2026-12-08-03-00-00
+              Next min deadline: 2026-12-09-01-00-00
+              Current daily discharge step durations:
+                #0: +10m0s0ms to 80 (screen-on, power-save-off, device-idle-off)
+                #1: +30m0s0ms to 81 (screen-off, power-save-off, device-idle-on)
+              Current daily charge step durations:
+                #0: +1m0s0ms to 60 (screen-off, power-save-off, device-idle-off)
+              Daily from 2026-12-07-03-00-00 to 2026-12-08-03-00-00:
+                Discharge step durations:
+                  #0: +5m0s0ms to 50 (screen-on, power-save-off, device-idle-off)
+        """.trimIndent()
+
+        val days = BatteryReportManager.parseDaily(daily)
+
+        assertEquals(2, days.size)
+        assertEquals(2, days[0].dischargedPercent)
+        assertEquals(40 * 60_000L, days[0].dischargeMs)
+        assertEquals(1, days[0].screenOnPercent)
+        assertEquals(10 * 60_000L, days[0].screenOnMs)
+        assertEquals(1, days[0].chargedPercent)
+        assertEquals(1, days[1].dischargedPercent)
+        assertEquals(0, days[1].chargedPercent)
+    }
 }
