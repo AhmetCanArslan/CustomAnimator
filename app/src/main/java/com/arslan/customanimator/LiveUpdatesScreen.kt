@@ -67,7 +67,10 @@ fun LiveUpdatesScreen(
     ) { paddingValues ->
         LazyColumn(
             state = listState,
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .consumeWindowInsets(paddingValues)
+                .imePadding(),
             contentPadding = screenContentPadding(paddingValues),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
