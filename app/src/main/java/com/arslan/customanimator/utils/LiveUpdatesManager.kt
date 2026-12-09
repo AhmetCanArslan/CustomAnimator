@@ -53,6 +53,7 @@ object LiveUpdatesManager {
     data class Options(val progress: Boolean, val navigation: Boolean)
 
     private val mirroredKeys = ConcurrentHashMap.newKeySet<String>()
+    @Volatile private var codeSourceKey: String? = null
 
     private fun prefs(context: Context) =
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -117,12 +118,17 @@ object LiveUpdatesManager {
     }
 
     fun onRemoved(context: Context, sbn: StatusBarNotification, reason: Int) {
+        if (sbn.key == codeSourceKey) {
+            codeSourceKey = null
+            notificationManager(context).cancel(CODE_ID)
+        }
         if (sbn.key !in mirroredKeys) return
         if (reason == NotificationListenerService.REASON_LISTENER_CANCEL && isHideOriginalEnabled(context)) return
         cancelMirror(context, sbn.key)
     }
 
     data class CodeSource(
+        val key: String,
         val packageName: String,
         val notification: Notification,
         val appLabel: String,
@@ -134,6 +140,7 @@ object LiveUpdatesManager {
         if (source.packageName in getExcludedApps(context)) return
         NotificationChannels.ensure(context)
         notificationManager(context).notify(CODE_ID, buildCodeNotification(context, code, source))
+        codeSourceKey = source.key.takeUnless { source.wasDismissed }
     }
 
     fun reconcile(listener: NotificationListenerService, active: Array<out StatusBarNotification>) {
