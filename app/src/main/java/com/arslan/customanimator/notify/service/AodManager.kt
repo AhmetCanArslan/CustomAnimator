@@ -21,6 +21,7 @@ class AodManager(private val context: Context) {
     private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
     private val powerManager = context.getSystemService(Context.POWER_SERVICE) as PowerManager
     private var aodJob: Job? = null
+    private var stopJob: Job? = null
     private var unlockReceiver: BroadcastReceiver? = null
     private var currentAodReason: Int = 0
 
@@ -57,6 +58,7 @@ class AodManager(private val context: Context) {
 
     fun triggerAod(durationSeconds: Int, screenWake: Job? = null) {
         aodJob?.cancel()
+        stopJob?.cancel()
         aodJob = scope.launch {
             unregisterUnlockReceiver()
             try {
@@ -122,7 +124,9 @@ class AodManager(private val context: Context) {
     }
 
     fun stopAodForReason(reason: Int) {
-        scope.launch {
+        stopJob?.cancel()
+        stopJob = scope.launch {
+            delay(STOP_GRACE_MS)
             if (currentAodReason == reason) {
                 aodJob?.cancel()
                 unregisterUnlockReceiver()
@@ -168,6 +172,7 @@ class AodManager(private val context: Context) {
     fun stop() {
         context.contentResolver.unregisterContentObserver(aodObserver)
         aodJob?.cancel()
+        stopJob?.cancel()
         unregisterUnlockReceiver()
         turnOffAod()
         currentAodReason = 0
@@ -177,5 +182,6 @@ class AodManager(private val context: Context) {
         const val PREFS_NAME = "notify_aod_state"
         const val KEY_OWNS_AOD = "owns_aod"
         const val WAKE_LOCK_MARGIN_MS = 5_000L
+        const val STOP_GRACE_MS = 1_500L
     }
 }
